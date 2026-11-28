@@ -2089,8 +2089,12 @@ function vouAccPtyPool(it){
   const ans=vouAccPtyAns(it);
   const out=[]; const add=n=>{ if(n&&out.indexOf(n)<0) out.push(n); };
   add(ans); add(it.pty);
-  ['국민카드','하나카드','신한카드','삼성카드','비씨카드','현대카드','우리카드'].forEach(add);
-  return out.slice(0,5);
+  if(/카드/.test(ans)){
+    ['국민카드','하나카드','신한카드','삼성카드','비씨카드','현대카드','우리카드'].forEach(add);
+  } else {
+    ['㈜대한상사','㈜한빛물산','서울상회'].forEach(add);
+  }
+  return out.slice(0,4);
 }
 function vouAccToggle(side,n){
   const v=ui.vou; if(v.accChecked) return;
