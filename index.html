@@ -571,6 +571,14 @@ nav.tabbar svg{width:20px;height:20px}
 .paircmp .pairk{font-size:11.5px;color:#7fa8dd;font-weight:800;margin-bottom:5px}
 .paircmp .prow{border-top:0;padding:3px 0}
 .paircmp .prow b{width:40%;color:#dbe9fb}
+
+/* 23) 별표 → 노란 별 하나로 통일(켜짐/꺼짐은 밝기로 구분) */
+.accstar{filter:grayscale(1);opacity:.45}
+.accstar.on{filter:none;opacity:1}
+.star{filter:grayscale(1);opacity:.5}
+.star.on{filter:none;opacity:1}
+.favbtn{filter:grayscale(1);opacity:.55}
+.favbtn.on{filter:none;opacity:1}
 </style>
 </head>
 <body>
@@ -1061,7 +1069,7 @@ function viewSpeedQuiz(){
   const s=ui.sq, q=sqCur();
   const list=sqPool();
   const st={n:list.length, done:list.filter(i=>SQREC[sqKeyOf(i)]).length, ok:list.filter(i=>SQREC[sqKeyOf(i)]&&SQREC[sqKeyOf(i)].ok).length};
-  const filters=`<div class="filterrow">${[['전체','전체'],['오답만','오답만'],['별표','☆ 별표']].map(([v,l])=>
+  const filters=`<div class="filterrow">${[['전체','전체'],['오답만','오답만'],['별표','⭐']].map(([v,l])=>
     `<button class="chipbtn ${s.filter===v?'on':''}" data-act="sq-filter" data-v="${v}">${l}${v==='별표'?' '+Object.keys(SQSTAR).filter(k=>SQSTAR[k]).length:(v==='오답만'?' '+Object.keys(SQREC).filter(k=>SQREC[k]&&!SQREC[k].ok).length:'')}</button>`).join('')}</div>`;
   if(!q) return filters + `<div class="card" style="text-align:center;color:#9db0c5;font-size:12.5px">${s.filter==='오답만'?'틀린 문제가 없어요!':'이 조건에 맞는 문제가 없어요.'}</div>`
     + statLine(st);
@@ -1076,7 +1084,7 @@ function viewSpeedQuiz(){
   return `${filters}
   <div class="sqcard">
     <div class="sqtop"><span class="sqstreak">🔥 ${s.streak}연승</span><span class="sqbest">최고 ${SQBEST}연승</span>
-      <button class="accstar ${SQSTAR[k]?'on':''}" data-act="sq-star" aria-label="별표">${SQSTAR[k]?'★':'☆'}</button></div>
+      <button class="accstar ${SQSTAR[k]?'on':''}" data-act="sq-star" aria-label="별표">${SQSTAR[k]?'⭐':'⭐'}</button></div>
     <div class="sqacct">${esc(q.q)}</div>
     ${q.ex?`<div class="sqex">예) ${esc(q.ex)}</div>`:''}
     <div class="sqask">어느 요소이고, 차변일까요 대변일까요?</div>
@@ -1170,13 +1178,13 @@ function viewAcctQuiz(){
   const a=ui.acct;
   const pool=acctPool();
   const q=acctCur();
-  const fqc=[['전체','전체',acctQuizTotal()],['15+','🔥 15회+',acctFqCount('15+')],['8-14','8~14회',acctFqCount('8-14')],['4-7','4~7회',acctFqCount('4-7')],['rare','4회 미만',acctFqCount('rare')],['오답','오답만',acctFqCount('오답')],['별표','☆ 별표',acctFqCount('별표')]];
+  const fqc=[['전체','전체',acctQuizTotal()],['15+','🔥 15회+',acctFqCount('15+')],['8-14','8~14회',acctFqCount('8-14')],['4-7','4~7회',acctFqCount('4-7')],['rare','4회 미만',acctFqCount('rare')],['오답','오답만',acctFqCount('오답')],['별표','⭐',acctFqCount('별표')]];
   const one=fqc.filter(x=>x[0]===a.fq)[0]||fqc[0];
   const fqBar=`<div class="filterrow"><button class="selbar ${a.fqOpen?'on':''}" data-act="acq-bar">빈도: <b>${one[1]}</b> <span class="cv">${one[2]}</span> ▾</button></div>`;
   const chips=a.fqOpen?`<div class="chips filterchips">${fqc.map(([v,l,n])=>
     `<button class="chipbtn ${a.fq===v?'on':''}" data-act="acq-filter" data-v="${v}">${l} <span class="unitcount">${n}</span></button>`).join('')}</div>`:'';
   const head=fqBar+chips;
-  if(!q) return head + `<div class="card" style="text-align:center;color:#9db0c5">${a.fq==='오답'?'틀린 계정과목이 없어요!':(a.fq==='별표'?'별표한 계정과목이 없어요. 카드 옆 ☆를 눌러 모아 보세요.':'이 조건에 맞는 문제가 없어요.')}</div>`;
+  if(!q) return head + `<div class="card" style="text-align:center;color:#9db0c5">${a.fq==='오답'?'틀린 계정과목이 없어요!':(a.fq==='별표'?'⭐ 표시한 계정과목이 없어요. 카드 옆 ⭐를 눌러 모아 보세요.':'이 조건에 맞는 문제가 없어요.')}</div>`;
   const ok=a.checked==='ok', bad=a.checked==='bad';
   const revealed=!a.checked && !!a.reveal;
   const idx=pool[a.pos % pool.length];
@@ -1185,7 +1193,7 @@ function viewAcctQuiz(){
   <div class="qcard acqcard">
     <div class="acqbadge"><span class="ebadge ${elemCls(q.e)}">${q.e} · ${q.s}</span>
       <span class="badge b">기출 ${q.f||0}회</span>
-      <button class="accstar ${AC.star[idx]?'on':''}" data-act="acq-star" aria-label="별표">${AC.star[idx]?'★':'☆'}</button></div>
+      <button class="accstar ${AC.star[idx]?'on':''}" data-act="acq-star" aria-label="별표">${AC.star[idx]?'⭐':'⭐'}</button></div>
     <div class="acqdesc">${hlDesc(q.d)}</div>
     ${q.ex?`<div class="acqex"><b>기출 예</b>${esc(q.ex)}</div>`:''}
     <div class="acqq">이 설명의 계정과목은?</div>
@@ -1324,7 +1332,7 @@ function viewSolve(){
   <div class="btnrow" style="margin-bottom:10px">
     <button class="btn sm ghost" data-act="wrong" ${wrong?'':'disabled'}>오답 다시 풀기 (${wrong})</button>
     <button class="btn sm ghost" data-act="daily">랜덤 5분개</button>
-    <button class="btn sm ghost" data-act="fav-start">⭐ 별표 (푼 ${queueSolved(favQueue())}/${favQueue().length})</button>
+    <button class="btn sm ghost" data-act="fav-start">⭐ (푼 ${queueSolved(favQueue())}/${favQueue().length})</button>
     <button class="btn sm ghost stockbtn" data-act="stock">주식·유가증권 모아풀기 (푼 ${queueSolved(stockQueue())}/${stockQueue().length})</button>
   </div>
   <div class="card" style="padding:8px 12px 10px">
@@ -1410,7 +1418,7 @@ function viewQuiz(){
     </div>
     <div class="l">${modeName(Q.mode)} · <span class="qnum">${esc(qcap)} ${qinfo}</span></div>
     <div style="display:flex;align-items:center;gap:6px">
-      <button class="favbtn ${(S.fav&&S.fav[favKey(Q.mode,Q.idx)])?'on':''}" data-act="toggle-fav" aria-label="즐겨찾기">${(S.fav&&S.fav[favKey(Q.mode,Q.idx)])?'★':'☆'}</button>
+      <button class="favbtn ${(S.fav&&S.fav[favKey(Q.mode,Q.idx)])?'on':''}" data-act="toggle-fav" aria-label="즐겨찾기">${(S.fav&&S.fav[favKey(Q.mode,Q.idx)])?'⭐':'⭐'}</button>
       <span class="badge ${p.diff==='기본'?'g':p.diff==='중급'?'a':'b'}">${p.diff}</span>
     </div>
   </div>
@@ -1683,9 +1691,9 @@ function openIntro(){
     <p><b>채점하고 나면</b> — 내가 적은 내용은 위 입력칸에 그대로 남아 있으니 따로 보여 주지 않습니다. 대신 <b>모범 답안</b> 표와 함께 <b>왜 이렇게 분개할까요</b>(계정별로 차변·대변에 오는 이유), <b>계산 과정</b>(월할·금액 계산식), <b>함정 포인트</b>를 보여 줍니다.</p>
     <p><b>문제 출처</b> — 분개·결산 249문제는 기존에 정리해 둔 유형별 분개 연습, 오답 분석 유사 분개, 헷갈리는 계정과목 14쌍, 결산 집중 연습·최근 경향 예상문제, 그리고 2026-11-26에 올린 결산 기출 사진 8장(19문제)입니다. 필기 기출 420문항은 한국세무사회 전산회계 1급 공개 기출(제101~128회)을 양윤석 회계자격증(classmedia.co.kr) 회차별 정리본에서 옮겨 담았고, 해설은 공식 해설을 쉬운 말로 다듬은 뒤 비유와 도식을 붙였습니다. 실무기출(매입매출전표·장부조회) 문항도 같은 정리본의 실무 기출 문제3·문제6에서 옮겼습니다.</p>
     <p><b>8요소 탭</b> — 개념 카드로 자산·부채·자본·수익·비용의 차변·대변 규칙을 익힌 뒤, 실제 계정과목 30문제로 <b>스피드 퀴즈</b>(연승 기록)를 풀 수 있습니다.</p>
-    <p><b>계정과목 탭</b> — <b>깜빡이 암기</b> 안에 <b>핵심 계정 115개</b>와 <b>헷갈리는 14쌍</b> 탭이 나란히 있고, <b>계정과목 입력</b> 퀴즈가 있습니다. 14쌍에는 실제 기출·유형 문장에서 계정명만 가린 <b>예시 문제 풀기</b>와, 77제를 무작위로 내는 <b>랜덤 구분 퀴즈</b>가 붙어 있어요. 계정과목 입력은 설명을 보고 계정과목을 맞히는 방식으로, 기출 빈도는 <b>[빈도: … ▾]</b> 선택 바를 눌러(🔥 15회+ / 8~14회 / 4~7회 / 4회 미만) 고르고, 오답만·☆ 별표로도 골라 풀 수 있으며 초성 힌트와 맞힌 개수·시도 횟수를 이 기기에 저장합니다.</p>
+    <p><b>계정과목 탭</b> — <b>깜빡이 암기</b> 안에 <b>핵심 계정 115개</b>와 <b>헷갈리는 14쌍</b> 탭이 나란히 있고, <b>계정과목 입력</b> 퀴즈가 있습니다. 14쌍에는 실제 기출·유형 문장에서 계정명만 가린 <b>예시 문제 풀기</b>와, 77제를 무작위로 내는 <b>랜덤 구분 퀴즈</b>가 붙어 있어요. 계정과목 입력은 설명을 보고 계정과목을 맞히는 방식으로, 기출 빈도는 <b>[빈도: … ▾]</b> 선택 바를 눌러(🔥 15회+ / 8~14회 / 4~7회 / 4회 미만) 고르고, 오답만·⭐로도 골라 풀 수 있으며 초성 힌트와 맞힌 개수·시도 횟수를 이 기기에 저장합니다.</p>
     <p><b>필기 기출 탭</b> — 제101회~제128회(2022~2026) 이론 15문항씩 <b>${THEORY.length}문항</b>을 담았습니다. <b>📖 핵심 이론</b>(11단원 아코디언: 비유·함정·T계정 도식), <b>📝 기출</b>(<b>[단원: … ▾]</b>·<b>[회차: … ▾]</b> 선택 바로 11개 단원·101~128회), <b>🧮 계산·공식</b>(공식 빈칸 ${CALCF.length} · T계정 빈칸 ${TACC.length} · 숫자 계산 ${CALCN.length} 4지선다)으로 나뉘어 있어요. 기출 문제에는 <b>하·중·상 난이도 배지</b>와 난이도 필터가 붙고, 답을 고르기 전 <b>‹ 이전 · 정답 보기 · 다음 ›</b> 버튼 아래 <b>💡 힌트 보기</b>로 한 줄 비유·도식을 먼저 볼 수 있습니다. 채점 뒤에는 결과 바로 아래 <b>다시 풀기</b>로 같은 문제를 바로 다시 풀 수 있어요. <b>단원 칩에는 푼 단원의 정답률</b>이 붙어서 약한 단원이 바로 보입니다(70% 미만 주황·50% 미만 빨강).</p>
-    <p><b>실무기출 탭</b> — 제101~128회 실제 기출 <b>문제3(매입매출전표입력) ${VOUCH.length}제</b>와 <b>문제6(장부조회) ${LEDG.length}제</b>를 담았습니다. 매입매출전표는 <b>유형코드(매출 10·20번대 / 매입 50·60번대)·전자 여부·분개구분</b> 3가지를 고르면 채점되고, <b>📋 유형·함정 정리</b> 탭에서 3줄 공식·증빙별 코드·영세/면세·세부 함정을 먼저 볼 수 있고, <b>[계정과목도 맞춰보기]</b>는 <b>채점 전에도</b> 펼쳐 차·대변 계정(후보 4개)과 계정 아래 거래처(카드사)까지 터치로 연습할 수 있어요. 장부조회는 지문을 보고 <b>어느 장부로 들어가야 하는지</b> 고르는 문제입니다. 둘 다 즐겨찾기(★)·난이도 필터·오답 모아보기·힌트가 붙습니다.</p>
+    <p><b>실무기출 탭</b> — 제101~128회 실제 기출 <b>문제3(매입매출전표입력) ${VOUCH.length}제</b>와 <b>문제6(장부조회) ${LEDG.length}제</b>를 담았습니다. 매입매출전표는 <b>유형코드(매출 10·20번대 / 매입 50·60번대)·전자 여부·분개구분</b> 3가지를 고르면 채점되고, <b>📋 유형·함정 정리</b> 탭에서 3줄 공식·증빙별 코드·영세/면세·세부 함정을 먼저 볼 수 있고, <b>[계정과목도 맞춰보기]</b>는 <b>채점 전에도</b> 펼쳐 차·대변 계정(후보 4개)과 계정 아래 거래처(카드사)까지 터치로 연습할 수 있어요. 장부조회는 지문을 보고 <b>어느 장부로 들어가야 하는지</b> 고르는 문제입니다. 둘 다 즐겨찾기(⭐)·난이도 필터·오답 모아보기·힌트가 붙습니다.</p>
     <p><b>편의 기능</b> — 거래처 칸을 누르면 거래처 이름이 자동완성되고(문제에 나온 거래처를 먼저 보여 줍니다), 머리말의 <b>D-day</b>를 누르면 시험일을 직접 바꿀 수 있어요. 채점하면 결과 바로 아래에 이전·다시 풀기·다음 버튼이 나옵니다.</p>
     <p style="color:#7f93a9">학습 기록은 이 기기의 브라우저 저장소에만 남습니다.</p>
     <button class="btn block close" data-act="close">닫기</button>
@@ -1826,7 +1834,7 @@ function viewTheory(){
         ${['전체','하','중','상'].map(d=>`<button class="chipbtn ${t.diff===d?'on':''}" data-act="th-diff" data-v="${d}">${d==='전체'?'전체 난이도':d} <span class="unitcount">${thDiffCount(d)}</span></button>`).join('')}
       </div>` : '';
   const filterRow=`<div class="filterrow">${unitBar}${roundBar}${diffBar}
-    <button class="chipbtn ${t.onlyStar?'on':''}" data-act="th-starfilter">☆ 별표 ${starCount()}</button>
+    <button class="chipbtn ${t.onlyStar?'on':''}" data-act="th-starfilter">⭐ ${starCount()}</button>
     <button class="chipbtn ${t.onlyWrong?'on':''}" data-act="th-wrongfilter">오답만</button>
     <button class="chipbtn" data-act="th-restart">처음부터</button></div>`;
   if(!q) return subs + filterRow + areaChips + diffChips + `<div class="card" style="text-align:center;color:#9db0c5">
@@ -1861,7 +1869,7 @@ function viewTheory(){
       <div style="display:flex;align-items:center;gap:6px">
         <button class="thunit${(t.scope==='unit'&&t.unit===q.u)?' on':''}" data-act="th-jump-unit" data-unit="${esc(q.u)}" aria-label="${(t.scope==='unit'&&t.unit===q.u)?'전체 단원 보기':esc(q.u)+' 단원만 보기'}">${esc(q.u)}</button>
         <button class="tdiff ${lvCls(q.diff)}${t.diff===q.diff?' on':''}" data-act="th-jump-diff" data-diff="${q.diff}" aria-label="${t.diff===q.diff?'전체 난이도 보기':q.diff+' 난이도만 보기'}">${q.diff}</button>
-        <button class="star ${TH.star[q.id]?'on':''}" data-act="th-star" aria-label="별표">${TH.star[q.id]?'★':'☆'}</button>
+        <button class="star ${TH.star[q.id]?'on':''}" data-act="th-star" aria-label="별표">${TH.star[q.id]?'⭐':'⭐'}</button>
       </div>
     </div>
     <div class="thstem">${esc(q.q)}</div>
@@ -1877,7 +1885,7 @@ function viewTheory(){
   <div class="tipbox"><b>한 줄 비유</b>${esc(q.tip)}</div>
   ${diagHTML(TH_DIAG[q.dk])}`:''}
   ${statLine(st)}
-  <div class="foot">${ui.th.idx+1} / ${st.n} · 단원·난이도 배지를 눌러도 바로 걸러져요 · 채점 기록과 ☆는 이 기기에 저장됩니다</div>`;
+  <div class="foot">${ui.th.idx+1} / ${st.n} · 단원·난이도 배지를 눌러도 바로 걸러져요 · 채점 기록과 ⭐는 이 기기에 저장됩니다</div>`;
 }
 
 /* ---------------- 📖 핵심 이론 (11단원 아코디언) ---------------- */
@@ -1905,14 +1913,14 @@ function viewNotes(){
       <button class="btn sm ghost" data-act="note-all">${anyOpen?'모두 접기':'모두 펼치기'}</button>
     </div>`;
   if(!list.length) return head + `<div class="card" style="text-align:center;color:#9db0c5;font-size:12.5px">
-      별표한 단원이 아직 없어요. 단원 오른쪽 ☆를 누르면 여기에 모아 볼 수 있어요.</div>`;
+      ⭐ 표시한 단원이 아직 없어요. 단원 오른쪽 ⭐를 누르면 여기에 모아 볼 수 있어요.</div>`;
   return head + list.map(x=>{
     const on=!!n.open[x.u];
     return `<div class="nc ${on?'on':''}">
       <div class="nch" data-act="note-toggle" data-u="${esc(x.u)}">
         <span class="ncr">${on?'▾':'▸'}</span>
         <div class="nct"><b>${esc(x.u)}</b><small>${esc(x.sub)}</small></div>
-        <button class="star ${NOTE.star[x.u]?'on':''}" data-act="note-star" data-u="${esc(x.u)}" aria-label="별표">${NOTE.star[x.u]?'★':'☆'}</button>
+        <button class="star ${NOTE.star[x.u]?'on':''}" data-act="note-star" data-u="${esc(x.u)}" aria-label="별표">${NOTE.star[x.u]?'⭐':'⭐'}</button>
       </div>
       ${on?`<div class="ncb">
         <div class="analog"><b>🧸 이렇게 생각하면 쉬워요</b>${esc(x.analog)}</div>
@@ -1922,7 +1930,7 @@ function viewNotes(){
         ${x.f?fboxHTML(x.f):''}
       </div>`:''}
     </div>`;
-  }).join('') + `<div class="foot">단원을 누르면 펼쳐지고 다시 누르면 접혀요 · ☆ 별표는 이 기기에 저장됩니다</div>`;
+  }).join('') + `<div class="foot">단원을 누르면 펼쳐지고 다시 누르면 접혀요 · ⭐는 이 기기에 저장됩니다</div>`;
 }
 
 /* ---------------- 계산·공식 · T계정 · 숫자계산 퀴즈 ---------------- */
@@ -2342,7 +2350,7 @@ function viewVou(){
     <button class="chipbtn ${v.filter==='전체'?'on':''}" data-act="vou-filter" data-v="전체">전체 ${VOUCH.length}</button>
     <button class="chipbtn ${v.filter==='함정'?'on':''}" data-act="vou-filter" data-v="함정">⚠️ 함정만 ${vouTrapCount()}</button>
     <button class="chipbtn ${v.filter==='오답'?'on':''}" data-act="vou-filter" data-v="오답">오답만 ${vouWrongCount()}</button>
-    <button class="chipbtn ${v.filter==='별표'?'on':''}" data-act="vou-filter" data-v="별표">☆ 별표 ${vouStarCount()}</button>
+    <button class="chipbtn ${v.filter==='별표'?'on':''}" data-act="vou-filter" data-v="별표">⭐ ${vouStarCount()}</button>
     ${diffBar}
   </div>`;
   const it=vouCur();
@@ -2380,7 +2388,7 @@ function viewVou(){
       <span class="thround">제${it.r}회 ${it.n}번</span>
       <div style="display:flex;align-items:center;gap:6px">
         <span class="tdiff ${dcls(it.diff)}">${it.diff}</span>
-        <button class="star ${VQ.star[it.id]?'on':''}" data-act="vou-star" aria-label="즐겨찾기">${VQ.star[it.id]?'★':'☆'}</button>
+        <button class="star ${VQ.star[it.id]?'on':''}" data-act="vou-star" aria-label="즐겨찾기">${VQ.star[it.id]?'⭐':'⭐'}</button>
       </div>
     </div>
     <div class="thstem">${esc(it.q)}</div>
@@ -2495,7 +2503,7 @@ function viewLedg(){
   const diffChips_ = l.chipOpen==='diff' ? diffChips('ledg-diff',l.diff,ledgDiffCount) : '';
   const filt=`<div class="filterrow">${catBar}${diffBar}
     <button class="chipbtn ${l.filter==='오답'?'on':''}" data-act="ledg-filter" data-v="오답">오답만 ${ledgWrongCount()}</button>
-    <button class="chipbtn ${l.filter==='별표'?'on':''}" data-act="ledg-filter" data-v="별표">☆ 별표 ${ledgStarCount()}</button>
+    <button class="chipbtn ${l.filter==='별표'?'on':''}" data-act="ledg-filter" data-v="별표">⭐ ${ledgStarCount()}</button>
     <button class="chipbtn ${l.filter==='전체'?'on':''}" data-act="ledg-filter" data-v="전체">전체</button>
   </div>`;
   const it=ledgCur();
@@ -2517,7 +2525,7 @@ function viewLedg(){
       <span class="thround">제${it.r}회 ${it.n}번</span>
       <div style="display:flex;align-items:center;gap:6px">
         <span class="tdiff ${dcls(it.diff)}">${it.diff}</span>
-        <button class="star ${LQ.star[it.id]?'on':''}" data-act="ledg-star" aria-label="즐겨찾기">${LQ.star[it.id]?'★':'☆'}</button>
+        <button class="star ${LQ.star[it.id]?'on':''}" data-act="ledg-star" aria-label="즐겨찾기">${LQ.star[it.id]?'⭐':'⭐'}</button>
       </div>
     </div>
     <div class="thstem">${esc(it.q)}</div>
@@ -2820,7 +2828,7 @@ document.addEventListener('click',e=>{
   }
   if(act==='fav-start'){
     const q=favQueue();
-    if(!q.length){ toast('문제 오른쪽 위 ☆를 눌러 즐겨찾기를 추가해 보세요'); return; }
+    if(!q.length){ toast('문제 오른쪽 위 ⭐를 눌러 즐겨찾기를 추가해 보세요'); return; }
     const p=queueFirstUnsolved(q);
     openQuiz(q[p].m, q[p].i, q, p, '⭐ 즐겨찾기'); return;
   }
@@ -2918,7 +2926,7 @@ document.addEventListener('click',e=>{
   }
   if(act==='import'){ $('#fileIn').click(); return; }
   if(act==='reset-wrong'){
-    if(!confirm('틀린 문제 기록만 지울까요? (분개·결산 · 필기 · 계산·공식 · 전표 · 장부 · 계정과목)\n맞힌 기록과 ☆ 별표는 남습니다.')) return;
+    if(!confirm('틀린 문제 기록만 지울까요? (분개·결산 · 필기 · 계산·공식 · 전표 · 장부 · 계정과목)\n맞힌 기록과 ⭐는 남습니다.')) return;
     ['general','closing'].forEach(m=>Object.keys(S.rec[m]).forEach(k=>{ if(!S.rec[m][k].ok) delete S.rec[m][k]; }));
     Object.keys(TH.rec).forEach(k=>{ if(!TH.rec[k].ok) delete TH.rec[k]; });
     Object.keys(CK.f).forEach(k=>{ if(!CK.f[k].ok) delete CK.f[k]; });
@@ -2932,7 +2940,7 @@ document.addEventListener('click',e=>{
     render(); toast('전 파트의 오답 기록을 지웠어요'); return;
   }
   if(act==='reset-all'){
-    if(!confirm('풀이 기록 · 오답 · ☆ 별표 · 출석을 모두 지웁니다. 되돌릴 수 없어요. 계속할까요?')) return;
+    if(!confirm('풀이 기록 · 오답 · ⭐ · 출석을 모두 지웁니다. 되돌릴 수 없어요. 계속할까요?')) return;
     S={rec:{general:{},closing:{}},days:{},mode:S.mode,last:{general:0,closing:0},fav:{},examDate:S.examDate};
     TH={star:{},rec:{}}; CK={f:{},n:{}}; TQ={star:{},rec:{}}; VQ={star:{},rec:{}}; LQ={star:{},rec:{}};
     NOTE={star:{}}; AC={right:0,tries:0,wrong:{},star:{}};
