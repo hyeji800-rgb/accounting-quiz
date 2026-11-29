@@ -579,6 +579,11 @@ nav.tabbar svg{width:20px;height:20px}
 .star.on{filter:none;opacity:1}
 .favbtn{filter:grayscale(1);opacity:.55}
 .favbtn.on{filter:none;opacity:1}
+
+/* 24) 난이도별·유형별·랜덤 5분개 한 줄 */
+.filterrow.solvetop{flex-wrap:nowrap;gap:5px;overflow:visible}
+.filterrow.solvetop>*{flex:0 0 auto;white-space:nowrap;padding:8px 9px;font-size:11.8px;line-height:1.15;letter-spacing:-.02em;min-width:0}
+.filterrow.solvetop .btn{border-radius:10px}
 </style>
 </head>
 <body>
@@ -1325,13 +1330,13 @@ function viewSolve(){
     <button data-act="mode" data-mode="general" class="${m==='general'?'on':''}">일반분개 ${DATA.general.length}</button>
     <button data-act="mode" data-mode="closing" class="${m==='closing'?'on':''}">결산정리 ${DATA.closing.length}</button>
   </div>
-  <div class="filterrow">
+  <div class="filterrow solvetop">
     <button class="selbar ${ui.solve.view==='diff'?'on':''}" data-act="solve-view" data-v="diff">난이도별</button>
     <button class="selbar ${ui.solve.view==='cat'?'on':''}" data-act="solve-view" data-v="cat">유형별</button>
+    <button class="btn ghost" data-act="daily">랜덤 5분개</button>
   </div>
   <div class="btnrow" style="margin-bottom:10px">
     <button class="btn sm ghost" data-act="wrong" ${wrong?'':'disabled'}>오답 다시 풀기 (${wrong})</button>
-    <button class="btn sm ghost" data-act="daily">랜덤 5분개</button>
     <button class="btn sm ghost" data-act="fav-start">⭐ (푼 ${queueSolved(favQueue())}/${favQueue().length})</button>
     <button class="btn sm ghost stockbtn" data-act="stock">주식·유가증권 모아풀기 (푼 ${queueSolved(stockQueue())}/${stockQueue().length})</button>
   </div>
@@ -1907,7 +1912,7 @@ function viewNotes(){
   const anyOpen=list.some(x=>n.open[x.u]);
   const head=`<div class="chips filterchips">
       <button class="chipbtn ${n.onlyStar?'':'on'}" data-act="note-starfilter" data-v="all">전체 <span class="unitcount">${THNOTES.length}</span></button>
-      <button class="chipbtn ${n.onlyStar?'on':''}" data-act="note-starfilter" data-v="star">⭐ 별표만 보기 <span class="unitcount">${starN}</span></button>
+      <button class="chipbtn ${n.onlyStar?'on':''}" data-act="note-starfilter" data-v="star">⭐만 보기 <span class="unitcount">${starN}</span></button>
     </div>
     <div class="btnrow" style="margin-bottom:9px">
       <button class="btn sm ghost" data-act="note-all">${anyOpen?'모두 접기':'모두 펼치기'}</button>
