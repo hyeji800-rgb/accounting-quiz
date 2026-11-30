@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
 <title>혜지의 전산회계 1급</title>
-<meta name="app-build" content="v9-2026-11-29">
+<meta name="app-build" content="v10-2026-11-30">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -744,14 +744,14 @@ const PAIRQ =[{"p":0,"q":"09월 18일 ㈜강남에 지급하여야 하는 ○○
 let S = {rec:{general:{},closing:{}},days:{},mode:'general',last:{general:0,closing:0},fav:{},examDate:'',vow:''};
 let Q = null;
 let TH = {star:{}, rec:{}};
-let CK = {f:{}, n:{}};
+let CK = {f:{}, n:{}, sf:{}, sn:{}};
 let NOTE = {star:{}};
 let ui = {tab:'home', pairOpen:{}, elem:{i:0,ans:null,score:0,total:0}, starter:null,
   acct:{sub:'cards', cardtab:'all', filter:'전체', fq:'전체', pool:[], pos:0, ans:'', checked:null, hint:false, reveal:false, fqOpen:false},
   learn:{sub:'concept'},
   th:{sub:'quiz', scope:'unit', unit:'전체', round:128, idx:0, sel:null, onlyWrong:false, onlyStar:false, order:[], label:'', diff:'전체', hint:false, reveal:false, chipOpen:null},
   note:{open:{}, onlyStar:false},
-  calc:{mode:'formula', idx:0, sel:null, ans:'', checked:null, order:[], onlyWrong:false, diff:'전체', reveal:false},
+  calc:{mode:'formula', idx:0, sel:null, ans:'', checked:null, order:[], onlyWrong:false, onlyStar:false, diff:'전체', reveal:false, chipOpen:null},
   solve:{view:'diff'},
   exec:{sub:'vou'},
   vou:{idx:0, filter:'전체', diff:'전체', hint:false, selT:null, selE:null, selB:null, graded:false, order:[], reveal:false, chipOpen:null,
@@ -789,7 +789,11 @@ function load(){
       S.last=Object.assign({general:0,closing:0},o.last||{});
       S.examDate=(typeof o.examDate==='string')?o.examDate:'';
       S.vow=(typeof o.vow==='string')?o.vow:'';
-      S.fav=(o.fav&&typeof o.fav==='object')?o.fav:{};}}}catch(e){}
+      S.fav=(o.fav&&typeof o.fav==='object')?o.fav:{};
+      /* v10: 마이그레이션 완료 표시를 함께 불러온다.
+         (v9까지는 표시를 저장만 하고 불러오지 않아, 앱을 열 때마다 MIG_V6·MIG_V7이 다시 돌아
+          풀이 기록·⭐가 엉뚱한 번호로 옮겨지거나 사라졌다.) */
+      S.v6=o.v6?1:0; S.v7=o.v7?1:0;}}}catch(e){}
 }
 /* v5 → v6 문항 재배열: 기본·변형 문제를 빼면서 번호가 밀렸다. 예전 풀이 기록·⭐를 새 번호로 옮긴다. */
 const MIG_V7={"general":[162,158,159,131,111,114,166,152,164,113,115,168,169,170,105,146,102,117,144,163,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,118],"closing":[50,67,76,60,-1,52,78,55,15,26,27,9,4,13,2,75,79,80,56,68,-1,74,66,7,33,48,71,3,64,23,43,32,34,69,28,45,58,61,0,63,73,25,35,53,65,8,16,51,44,-1,22,11,12,17,18,20,21,37,38,39,40,41,42,1,-1,46,47]};
@@ -846,8 +850,9 @@ function loadNOTE(){try{const r=localStorage.getItem(NOTEKEY);if(r){const o=JSON
   NOTE.star=(o&&o.star&&typeof o.star==='object')?o.star:{};}}catch(e){}}
 function saveNOTE(){try{localStorage.setItem(NOTEKEY,JSON.stringify(NOTE));}catch(e){}}
 function loadCK(){try{const r=localStorage.getItem(CKKEY);if(r){const o=JSON.parse(r);
-  CK.f=(o&&o.f&&typeof o.f==='object')?o.f:{};CK.n=(o&&o.n&&typeof o.n==='object')?o.n:{};}}catch(e){}}
-function saveCK(){try{localStorage.setItem(CKKEY,JSON.stringify(CK));}catch(e){}}
+  CK.f=(o&&o.f&&typeof o.f==='object')?o.f:{};CK.n=(o&&o.n&&typeof o.n==='object')?o.n:{};
+  CK.sf=(o&&o.sf&&typeof o.sf==='object')?o.sf:{};CK.sn=(o&&o.sn&&typeof o.sn==='object')?o.sn:{};}}catch(e){}}
+function saveCK(){try{localStorage.setItem(CKKEY,JSON.stringify({f:CK.f||{},n:CK.n||{},sf:CK.sf||{},sn:CK.sn||{}}));}catch(e){}}
 
 /* ---------------- 계정과목 입력 퀴즈 ---------------- */
 let AC = {right:0, tries:0, wrong:{}, star:{}};
@@ -1067,7 +1072,7 @@ function viewHome(){
       <div class="num">6</div><div class="tx"><b>장부조회 기출</b><small>제101~128회 ${LEDG.length}제 · 케이렙 메뉴판에서 장부 고르기</small></div><div class="go">›</div></button>
   </div>
   <div class="foot">학습 기록은 이 기기에 자동 저장됩니다</div>
-  <div class="ver">버전 : 261129.v9</div>`;
+  <div class="ver">버전 : 261130.v10</div>`;
 }
 function last10(){
   const out=[]; const names=['일','월','화','수','목','금','토'];
@@ -2030,9 +2035,10 @@ function calcFiltered(){
   let idx=src.map((x,i)=>i);
   if(m!=='formula' && d!=='전체') idx=idx.filter(i=>src[i].diff===d);
   if(ui.calc.onlyWrong) idx=idx.filter(i=>{const r=calcRec(i); return r&&!r.ok;});
+  if(ui.calc.onlyStar) idx=idx.filter(i=>calcStarOn(i));
   return idx;
 }
-function calcKey(){ const c=ui.calc; return c.mode+'|'+c.onlyWrong+'|'+(c.diff||'전체')+'|'+calcSrc().length; }
+function calcKey(){ const c=ui.calc; return c.mode+'|'+c.onlyWrong+'|'+(c.onlyStar?'star':'all')+'|'+(c.diff||'전체')+'|'+calcSrc().length; }
 function calcBuild(reset){
   const c=ui.calc, key=calcKey();
   if(reset||!c.order.length||c.order._key!==key){
@@ -2090,12 +2096,14 @@ function viewCalc(){
     <button data-act="calc-mode" data-v="tacc" class="${c.mode==='tacc'?'on':''}">T계정 빈칸 ${TACC.length}</button>
     <button data-act="calc-mode" data-v="num" class="${c.mode==='num'?'on':''}">숫자 계산 ${CALCN.length}</button>
   </div>`;
-  const dch = c.mode==='formula'?'' : diffChips('calc-diff', c.diff||'전체', calcDiffCount);
-  const tools = `<div class="filterrow">
+  const diffBar = c.mode==='formula' ? '' : `<button class="selbar ${c.chipOpen==='diff'?'on':''}" data-act="calc-bar" aria-label="난이도 선택">난이도: <b>${esc(c.diff||'전체')}</b> ▾</button>`;
+  const dch = (c.mode==='formula' || c.chipOpen!=='diff') ? '' : diffChips('calc-diff', c.diff||'전체', calcDiffCount);
+  const tools = `<div class="filterrow">${diffBar}
     <button class="chipbtn ${c.onlyWrong?'on':''}" data-act="calc-wrong" ${calcWrongCount()?'':'disabled'}>오답 다시 풀기 ${calcWrongCount()}</button>
+    <button class="chipbtn ${c.onlyStar?'on':''}" data-act="calc-starfilter">⭐ ${calcStarCount()}</button>
     <button class="chipbtn" data-act="calc-all">전체 다시 풀기</button>
   </div>`;
-  if(!item) return modes+dch+tools+`<div class="card" style="text-align:center;color:#9db0c5;font-size:12.5px">${c.onlyWrong?'오답이 없어요! 전체 다시 풀기로 넘어가 보세요.':'이 조건에 맞는 문제가 없어요.'}</div>`+statLine(st);
+  if(!item) return modes+dch+tools+`<div class="card" style="text-align:center;color:#9db0c5;font-size:12.5px">${c.onlyStar?'⭐ 표시한 문제가 아직 없어요. 문제 카드 오른쪽 ⭐를 누르면 여기에 모을 수 있어요.':(c.onlyWrong?'오답이 없어요! 전체 다시 풀기로 넘어가 보세요.':'이 조건에 맞는 문제가 없어요.')}</div>`+statLine(st);
   const revealed = !c.checked && !!c.reveal;
   const graded = c.checked!=null || revealed;
   const ok = c.checked==='ok';
@@ -2107,7 +2115,8 @@ function viewCalc(){
   if(c.mode==='formula'){
     const parts=String(item.f).split('( 빈칸 )');
     return modes+dch+tools+`<div class="thq">
-      <div class="thtop"><span class="thround">공식 ${c.idx+1} / ${st.n}</span><span class="thunit">${esc(item.t)}</span></div>
+      <div class="thtop"><span class="thround">공식 ${c.idx+1} / ${st.n}</span>
+        <div style="display:flex;align-items:center;gap:6px"><span class="thunit">${esc(item.t)}</span>${calcStarBtn()}</div></div>
       <div class="fmch" style="margin-top:0;margin-bottom:0;grid-template-columns:1fr">
         <div class="fmbox">${esc(parts[0])}<span class="fmblank">${graded?esc(item.a):'빈칸'}</span>${esc(parts[1]||'')}</div>
       </div>
@@ -2126,7 +2135,7 @@ function viewCalc(){
   if(c.mode==='tacc'){
     return modes+dch+tools+`<div class="thq">
       <div class="thtop"><span class="thround">T계정 ${c.idx+1} / ${st.n}</span>
-        <span class="tdiff ${dcls(item.diff)}">${item.diff}</span></div>
+        <div style="display:flex;align-items:center;gap:6px"><span class="tdiff ${dcls(item.diff)}">${item.diff}</span>${calcStarBtn()}</div></div>
       <div class="thstem">${esc(item.q)}</div>
       ${taccHTML(item,{checked:(graded?(ok?'ok':'bad'):null),sel:c.sel})}
       <div class="vchips" style="margin-top:10px">${item.o.map((o,i)=>{
@@ -2148,6 +2157,7 @@ function viewCalc(){
       <div style="display:flex;align-items:center;gap:6px">
         <span class="tdiff ${dcls(item.diff)}">${item.diff}</span>
         <span class="thunit">${esc(item.t)}</span>
+        ${calcStarBtn()}
       </div></div>
     <div class="thstem">${esc(item.q)}</div>
     ${item.tbl?tblHTML(item.tbl):(item.box?`<div class="thbox">${esc(item.box)}</div>`:'')}
@@ -2692,6 +2702,20 @@ function calcDiffCount(d){
   const src=calcSrc(); if(ui.calc.mode==='formula') return src.length;
   return d==='전체'?src.length:src.filter(x=>x.diff===d).length;
 }
+/* v10: 계산·공식 ⭐ — 공식(CK.sf)·T계정(TQ.star)·숫자계산(CK.sn) 별표를 이 기기에 저장한다 */
+function calcStarStore(mode){ const m=mode||ui.calc.mode; return m==='formula'?CK.sf:(m==='tacc'?TQ.star:CK.sn); }
+function calcStarKey(i){ return calcRecIdx(i); }
+function calcStarOn(i){ const s=calcStarStore(); return !!(s && s[calcStarKey(i)]); }
+function calcStarCount(){
+  const src=calcSrc(), s=calcStarStore()||{};
+  return src.map((x,i)=>i).filter(i=>s[calcStarKey(i)]).length;
+}
+function calcStarSave(){ if(ui.calc.mode==='tacc') saveTQ(); else saveCK(); }
+function calcStarBtn(){
+  const c=ui.calc, i=c.order[c.idx];
+  const on=(i!=null) && calcStarOn(i);
+  return `<button class="star ${on?'on':''}" data-act="calc-star" aria-label="즐겨찾기" title="${on?'⭐ 모아풀기에서 빼기':'⭐ 모아풀기에 담기'}">⭐</button>`;
+}
 function taccHTML(item,c){
   const g=c.checked!=null, rev=!!c.reveal, chosen=c.sel;
   const rowHTML=(row,side,idx)=>{
@@ -2752,7 +2776,7 @@ document.addEventListener('click',e=>{
   if(act==='ledg-star'){ const it=ledgCur(); if(!it) return; if(LQ.star[it.id]) delete LQ.star[it.id]; else LQ.star[it.id]=1; saveLQ(); render(); return; }
   if(act==='ledg-retry'){ const it=ledgCur(); if(!it) return; if(LQ.rec[it.id]) delete LQ.rec[it.id]; saveLQ(); ui.ledg.sel=null; ui.ledg.hint=false; ui.ledg.reveal=false; render(); window.scrollTo({top:0}); return; }
   /* 계산·공식 */
-  if(act==='calc-diff'){ ui.calc.diff=el.dataset.v; calcBuild(true); render(); return; }
+  if(act==='calc-diff'){ ui.calc.diff=el.dataset.v; ui.calc.chipOpen=null; calcBuild(true); render(); return; }
   if(act==='calc-nopt'){ calcPickN(+el.dataset.v); return; }
   if(act==='calc-topt'){ calcPickT(+el.dataset.v); return; }
   if(act==='report-cat'){ ui.report.catOpen=!ui.report.catOpen; render(); return; }
@@ -2900,13 +2924,24 @@ document.addEventListener('click',e=>{
   if(act==='th-starfilter'){ ui.th.onlyStar=!ui.th.onlyStar; ui.th.reveal=false; thBuild(true); render(); return; }
   if(act==='th-restart'){ ui.th.idx=0; ui.th.sel=null; ui.th.reveal=false; render(); window.scrollTo({top:0}); return; }
   if(act==='th-filter-reset'){ ui.th.onlyWrong=false; ui.th.onlyStar=false; ui.th.diff='전체'; ui.th.hint=false; ui.th.reveal=false; thBuild(true); render(); return; }
-  if(act==='calc-mode'){ ui.calc.mode=el.dataset.v; ui.calc.onlyWrong=false; ui.calc.reveal=false; calcBuild(true); render(); return; }
+  if(act==='calc-mode'){ ui.calc.mode=el.dataset.v; ui.calc.onlyWrong=false; ui.calc.onlyStar=false; ui.calc.chipOpen=null; ui.calc.reveal=false; calcBuild(true); render(); return; }
   if(act==='calc-retry'){ const c=ui.calc; c.sel=null; c.ans=''; c.checked=null; c.reveal=false; render(); return; }
   if(act==='calc-opt'){ calcPickF(+el.dataset.v); return; }
   if(act==='calc-next'){ calcGo(1); return; }
   if(act==='calc-prev'){ calcGo(-1); return; }
-  if(act==='calc-wrong'){ ui.calc.onlyWrong=true; calcBuild(true); render(); return; }
-  if(act==='calc-all'){ ui.calc.onlyWrong=false; calcBuild(true); render(); return; }
+  if(act==='calc-wrong'){ ui.calc.onlyWrong=true; ui.calc.onlyStar=false; calcBuild(true); render(); return; }
+  if(act==='calc-all'){ ui.calc.onlyWrong=false; ui.calc.onlyStar=false; calcBuild(true); render(); return; }
+  if(act==='calc-starfilter'){ ui.calc.onlyStar=!ui.calc.onlyStar; calcBuild(true); render(); window.scrollTo({top:0}); return; }
+  if(act==='calc-star'){
+    const c=ui.calc, i=c.order[c.idx]; if(i==null) return;
+    const s=calcStarStore(); if(!s) return;
+    const k=calcStarKey(i);
+    if(s[k]) delete s[k]; else s[k]=1;
+    calcStarSave(); render();
+    toast(s[k]?'⭐ 모아풀기에 담았어요':'⭐에서 뺐어요');
+    return;
+  }
+  if(act==='calc-bar'){ ui.calc.chipOpen=(ui.calc.chipOpen==='diff')?null:'diff'; render(); return; }
   if(act==='prev'){
     if(!Q) return;
     if(Q.queue && Q.qpos>0){
@@ -2983,7 +3018,9 @@ document.addEventListener('click',e=>{
     if(!S.fav) S.fav={};
     const k=favKey(Q.mode,Q.idx);
     if(S.fav[k]) delete S.fav[k]; else S.fav[k]=1;
-    save(); render(); return;
+    save(); render();
+    toast(S.fav[k]?'⭐ 모아풀기에 담았어요':'⭐에서 뺐어요');
+    return;
   }
   if(act==='open'){
     const i=+el.dataset.i, g=solveGroupOf(i);
@@ -3050,9 +3087,9 @@ document.addEventListener('click',e=>{
   if(act==='sq-side'){ if(!ui.sq.checked){ ui.sq.s=el.dataset.v; sqCheck(); } return; }
   if(act==='sq-next'){ sqNext(); return; }
   if(act==='export'){
-    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,examDate:S.examDate,vow:S.vow,v6:1,
+    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v10',
       th:TH,ck:CK,note:NOTE,ac:AC,vq:VQ,lq:LQ,tq:TQ,sq:{best:SQBEST,star:SQSTAR,rec:SQREC},
-      exportedAt:new Date().toISOString(),build:'v7-2026-11-29'};
+      exportedAt:new Date().toISOString(),build:'v10-2026-11-30'};
     const blob=new Blob([JSON.stringify(dump,null,1)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='전산회계-학습기록-'+todayKey()+'.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -3075,13 +3112,13 @@ document.addEventListener('click',e=>{
   }
   if(act==='reset-all'){
     if(!confirm('풀이 기록 · 오답 · ⭐ · 출석을 모두 지웁니다. 되돌릴 수 없어요. 계속할까요?')) return;
-    S={rec:{general:{},closing:{}},days:{},mode:S.mode,last:{general:0,closing:0},fav:{},examDate:S.examDate,vow:S.vow,v6:1};
-    TH={star:{},rec:{}}; CK={f:{},n:{}}; TQ={star:{},rec:{}}; VQ={star:{},rec:{}}; LQ={star:{},rec:{}};
+    S={rec:{general:{},closing:{}},days:{},mode:S.mode,last:{general:0,closing:0},fav:{},examDate:S.examDate,vow:S.vow,v6:1,v7:1};
+    TH={star:{},rec:{}}; CK={f:{},n:{},sf:{},sn:{}}; TQ={star:{},rec:{}}; VQ={star:{},rec:{}}; LQ={star:{},rec:{}};
     NOTE={star:{}}; AC={right:0,tries:0,wrong:{},star:{}};
     SQBEST=0; SQSTAR={}; SQREC={};
     ui.pos={th:{},calc:{},vou:{},ledg:{}};
     save(); saveTH(); saveCK(); saveTQ(); saveVQ(); saveLQ(); saveAC(); saveSQ(); saveNOTE();
-    Q=null; ui.th.order=[]; ui.th.idx=0; ui.calc.order=[]; ui.calc.idx=0; ui.vou.order=[]; ui.vou.idx=0; ui.ledg.order=[]; ui.ledg.idx=0;
+    Q=null; ui.th.order=[]; ui.th.idx=0; ui.calc.order=[]; ui.calc.idx=0; ui.calc.onlyStar=false; ui.calc.chipOpen=null; ui.vou.order=[]; ui.vou.idx=0; ui.ledg.order=[]; ui.ledg.idx=0;
     ui.acct.pool=[]; ui.acct.pos=0; ui.acct.ans=''; ui.acct.checked=null;
     ui.sq.order=[]; ui.sq.pos=0;
     render(); toast('모든 학습 기록을 초기화했어요'); return;
@@ -3095,11 +3132,31 @@ document.addEventListener('change',e=>{
       const o=JSON.parse(fr.result);
       if(!o||!o.rec){ toast('백업 파일 형식이 아니에요'); return; }
       S.rec={general:o.rec.general||{},closing:o.rec.closing||{}}; S.days=o.days||{}; S.last=Object.assign({general:0,closing:0},o.last||{});
-      if(o.v6){ S.rec={general:remapRec(S.rec.general,'general'),closing:remapRec(S.rec.closing,'closing')}; }
+      S.fav=(o.fav&&typeof o.fav==='object')?o.fav:{};
+      /* v10: 백업 파일이 어느 버전 기록인지 보고 한 번만 번호를 옮긴다(예전 파일은 v7 이전 기록일 수 있음) */
+      const remapBy=(rec,map,md)=>{
+        const out={}; Object.keys(rec||{}).forEach(k=>{ const n=(map[md]||[])[+k]; if(n!==undefined&&n>=0) out[n]=rec[k]; }); return out;
+      };
+      const remapFavBy=(fav,map)=>{
+        const out={}; Object.keys(fav||{}).forEach(k=>{
+          const m=/^(general|closing)-(\d+)$/.exec(k);
+          if(!m){ out[k]=fav[k]; return; }
+          const n=(map[m[1]]||[])[+m[2]]; if(n!==undefined&&n>=0) out[m[1]+'-'+n]=fav[k];
+        }); return out;
+      };
+      if(!o.v7){
+        const maps = o.v6 ? [MIG_V7] : [MIG_V6, MIG_V7];
+        maps.forEach(map=>{
+          S.rec.general=remapBy(S.rec.general,map,'general');
+          S.rec.closing=remapBy(S.rec.closing,map,'closing');
+          S.fav=remapFavBy(S.fav,map);
+        });
+      }
+      S.v6=1; S.v7=1;
       if(typeof o.vow==='string') S.vow=o.vow;
-      if(o.fav) S.fav=o.fav; if(o.examDate) S.examDate=o.examDate;
+      if(o.examDate) S.examDate=o.examDate;
       if(o.th) TH={star:o.th.star||{},rec:o.th.rec||{}};
-      if(o.ck) CK={f:o.ck.f||{},n:o.ck.n||{}};
+      if(o.ck) CK={f:o.ck.f||{},n:o.ck.n||{},sf:o.ck.sf||{},sn:o.ck.sn||{}};
       if(o.note) NOTE={star:o.note.star||{}};
       if(o.ac) AC={right:o.ac.right||0,tries:o.ac.tries||0,wrong:o.ac.wrong||{},star:o.ac.star||{}};
       if(o.vq) VQ={star:o.vq.star||{},rec:o.vq.rec||{}};
