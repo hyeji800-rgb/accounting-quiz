@@ -2924,7 +2924,7 @@ document.addEventListener('click',e=>{
   if(act==='th-starfilter'){ ui.th.onlyStar=!ui.th.onlyStar; ui.th.reveal=false; thBuild(true); render(); return; }
   if(act==='th-restart'){ ui.th.idx=0; ui.th.sel=null; ui.th.reveal=false; render(); window.scrollTo({top:0}); return; }
   if(act==='th-filter-reset'){ ui.th.onlyWrong=false; ui.th.onlyStar=false; ui.th.diff='전체'; ui.th.hint=false; ui.th.reveal=false; thBuild(true); render(); return; }
-  if(act==='calc-mode'){ ui.calc.mode=el.dataset.v; ui.calc.onlyWrong=false; ui.calc.onlyStar=false; ui.calc.chipOpen=null; ui.calc.reveal=false; calcBuild(true); render(); return; }
+  if(act==='calc-mode'){ ui.calc.mode=el.dataset.v; ui.calc.onlyWrong=false; ui.calc.onlyStar=false; ui.calc.diff='전체'; ui.calc.chipOpen=null; ui.calc.reveal=false; calcBuild(true); render(); return; }
   if(act==='calc-retry'){ const c=ui.calc; c.sel=null; c.ans=''; c.checked=null; c.reveal=false; render(); return; }
   if(act==='calc-opt'){ calcPickF(+el.dataset.v); return; }
   if(act==='calc-next'){ calcGo(1); return; }
