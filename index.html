@@ -2587,6 +2587,7 @@ function viewReport(){
 }
 
 function openDday(){
+  navModalOpened();
   $('#modal').classList.remove('hidden');
   $('#modal').innerHTML=`<div class="sheet">
     <h3>시험일 바꾸기</h3>
@@ -2602,6 +2603,7 @@ function openDday(){
 
 /* ---------------- 모달 ---------------- */
 function openIntro(){
+  navModalOpened();
   $('#modal').classList.remove('hidden');
   $('#modal').innerHTML=`<div class="sheet">
     <h3>전산회계 1급 정복</h3>
@@ -3709,7 +3711,7 @@ document.addEventListener('click',e=>{
     const inp=$('#ddayIn');
     const v=inp?String(inp.value||''):'';
     if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){ toast('날짜를 골라 주세요'); return; }
-    S.examDate=v; save(); $('#modal').classList.add('hidden'); render();
+    S.examDate=v; save(); $('#modal').classList.add('hidden'); navModalClosed(); render();
     toast('시험일을 '+v+'로 바꿨어요'); return;
   }
   if(act==='dday-reset'){ S.examDate=''; save(); render(); openDday(); toast('2026-12-05로 되돌렸어요'); return; }
@@ -3812,7 +3814,7 @@ document.addEventListener('click',e=>{
   if(act==='sync-now'){ syncDoNow(); return; }
   if(act==='sync-off'){ syncOff(); try{ toast('이 기기 기록은 그대로 남아 있어요'); }catch(e){} openSync(); return; }
   if(act==='sync-undo'){ const okk=syncUndo(); try{ toast(okk?'이전 기기 기록으로 되돌렸어요':'되돌릴 기록이 없어요'); }catch(e){} openSync(); return; }
-  if(act==='close'){ $('#modal').classList.add('hidden'); return; }
+  if(act==='close'){ $('#modal').classList.add('hidden'); navModalClosed(); return; }
   if(act==='mode'){ S.mode=el.dataset.mode; Q=null; save(); ui.tab='solve'; render(); window.scrollTo({top:0}); return; }
   if(act==='resume'){
     const m=S.mode; const wrong=wrongList(m);
@@ -4660,6 +4662,7 @@ function openSync(keepErr){
   if(!keepErr) SYNC.err='';
   const on=!!(SYNC.on&&SYNC.token&&SYNC.gistId);
   const err=SYNC.err?'<p class="syncmsg syncbad">'+esc(SYNC.err)+'</p>':'';
+  navModalOpened();
   m.classList.remove('hidden');
   if(!on){
     m.innerHTML=`<div class="sheet">
@@ -4718,9 +4721,9 @@ async function syncDoNow(){
 /* 뒤로가기가 앱을 바로 닫지 않도록, 화면이 바뀔 때마다 그 직전 화면(탭·필터·보던 문항)을
    스택에 쌓고 히스토리 항목 하나를 함께 만든다. 뒤로가기가 오면
    ① 열린 창(모달)이 있으면 창만 닫고 ② 없으면 스택에서 한 장을 꺼내 그 화면을 그대로 되살린다.
-   되살릴 화면이 없으면 아무것도 하지 않아, 한 번 더 누르면 브라우저가 앱을 닫는다.
+   바닥(홈)에서는 감시 항목 하나만 남아 아무 일도 일어나지 않고, 한 번 더 누르면 브라우저가 앱을 닫는다.
    (히스토리는 이 기기 메모리에만 남고 서버와 주고받지 않는다 — 데이터 사용 없음) */
-const NAV={stack:[], sig:null, cur:null, restoring:false};
+const NAV={stack:[], sig:null, cur:null, restoring:false, modal:0, silent:0};
 /* 화면을 구분하는 서명 — 이 값이 바뀌면 '화면 이동'으로 본다 */
 function navSig(){
   const q=Q ? ('q|'+Q.mode+'|'+Q.idx+'|'+Q.qpos+'|'+(Q.queue?'s':'n')) : '-';
@@ -4741,6 +4744,8 @@ function navSnap(){
   return JSON.stringify({mode:S.mode, ui:ui, q:Q, keys:keys});
 }
 function navRestore(json){
+  backCloseModal();
+  NAV.modal=0;
   const o=JSON.parse(json);
   S.mode=o.mode||S.mode;
   ui=o.ui;
@@ -4767,6 +4772,10 @@ function navAfterRender(){
 function backCan(){
   try{ return !!(typeof window!=='undefined' && window.history && typeof history.pushState==='function'); }catch(e){ return false; }
 }
+function backModalOpen(){
+  const m=(typeof $==='function')?$('#modal'):null;
+  return !!(m && m.classList && !m.classList.contains('hidden'));
+}
 function backCloseModal(){
   const m=(typeof $==='function')?$('#modal'):null;
   if(!m || !m.classList || m.classList.contains('hidden')) return false;
@@ -4774,13 +4783,36 @@ function backCloseModal(){
   try{ m.innerHTML=''; }catch(e){}
   return true;
 }
-function backReArm(){
-  try{ if(backCan()) history.pushState({jhBack:1},''); }catch(e){}
+/* 감시 항목 하나를 항상 위에 둔다 — 이게 없으면 홈에서 뒤로가기가 앱을 닫아 버린다 */
+function backGuard(){
+  try{ if(backCan()) history.pushState({guard:1},''); }catch(e){}
+}
+function backIsGuard(){
+  try{ return !!(history.state && (history.state.guard===1||history.state.modal===1||history.state.nav===1)); }catch(e){ return false; }
+}
+/* 창(모달)을 열 때 — 뒤로가기 한 번으로 이 창만 닫히도록 항목을 하나 둔다 */
+function navModalOpened(){
+  if(NAV.modal) return;
+  NAV.modal=1;
+  try{ if(backCan()) history.pushState({modal:1},''); }catch(e){}
+}
+/* 창을 닫기 버튼·저장으로 닫았을 때 — 창 몫 항목을 조용히 되돌린다 */
+function navModalClosed(){
+  if(!NAV.modal) return;
+  NAV.modal=0;
+  try{
+    if(backCan() && history.state && history.state.modal===1){ NAV.silent++; history.back(); }
+  }catch(e){}
 }
 /* 뒤로가기 한 번 처리 — 창 닫기 / 화면 한 단계 되돌리기 */
 function backOnPop(){
   try{
-    if(backCloseModal()){ backReArm(); return; }
+    if(NAV.silent>0){ NAV.silent--; return; }
+    if(NAV.modal || backModalOpen()){
+      NAV.modal=0;
+      backCloseModal();
+      return;                       /* 창 몫 항목을 소비했다 — 화면은 그대로 */
+    }
     if(NAV.stack.length){
       const s=NAV.stack.pop();
       NAV.restoring=true;
@@ -4789,6 +4821,7 @@ function backOnPop(){
   }catch(e){}
 }
 function backBoot(){
+  backGuard();
   try{ if(window && window.addEventListener) window.addEventListener('popstate', backOnPop); }catch(e){}
 }
 /* ---------------- 시작 ---------------- */
