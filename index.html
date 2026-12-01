@@ -4141,7 +4141,6 @@ function vouGridHTML(){
   if(!o.length) return `<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
   return `<div class="btnrow" style="margin-bottom:9px">
       <button class="btn" data-act="vou-go">${st.done>=st.n?'처음부터 다시 풀기':'이어서 풀기'}</button>
-      <button class="btn ghost" data-act="vou-view" data-v="guide">📋 유형·함정 정리</button>
     </div>
     <div class="card ordgrid" style="padding:8px 12px 10px">
       ${gs.map(g=>cellSectionHTML(g)).join('')}
