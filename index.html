@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
 <title>혜지의 전산회계 1급</title>
-<meta name="app-build" content="v13-2026-12-01">
+<meta name="app-build" content="v14-2026-12-01">
 <script>try{var t=localStorage.getItem("jh_theme_v1");if(t==="light"){document.documentElement.className="light";document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1073,6 +1073,31 @@ html.light input,html.light textarea{color:#16202b}
 html.light ::placeholder{color:#8a99a9}
 html.light .ln .amt,html.light .ln .acc,html.light .ln .pty{background:#f7fafd}
 
+/* ── v14: 번호표 보조 라벨 · ⭐ 배지 · PC 직사각형 번호표 ── */
+.cell{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.cellnum{display:block;line-height:1.06}
+.cellsub{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;letter-spacing:-.02em}
+.cellfav{position:absolute;top:0;right:1px;font-size:8px;line-height:1;pointer-events:none}
+.cell.hasub{aspect-ratio:auto;min-height:34px;flex-direction:column;gap:0;padding:2px 1px}
+.cell.hasub .cellnum{font-size:13px;line-height:1.1}
+.cell.hasub .cellsub{display:block;font-size:9px;line-height:1.2}
+.cellsub.d-basic{color:#4ade80}
+.cellsub.d-mid{color:#fbbf24}
+.cellsub.d-hard{color:#c084fc}
+:where(html.light) .cellsub{color:#5c6c7e}
+:where(html.light) .cellsub.d-basic{color:#15803d}
+:where(html.light) .cellsub.d-mid{color:#b45309}
+:where(html.light) .cellsub.d-hard{color:#7c3aed}
+@media(min-width:600px){
+  #app{max-width:980px}
+  nav.tabbar{max-width:980px}
+  .grid5{grid-template-columns:repeat(12,1fr);gap:6px}
+  .pgrid{grid-template-columns:repeat(12,1fr);gap:6px}
+  .grid5 .cell,.pgrid .cell{aspect-ratio:auto;height:46px;border-radius:9px;flex-direction:column;gap:1px;padding:2px 4px}
+  .grid5 .cell .cellnum,.pgrid .cell .cellnum{font-size:13px;line-height:1.05}
+  .grid5 .cell .cellsub,.pgrid .cell .cellsub{display:block;font-size:9.5px;line-height:1.15}
+  .grid5 .cell .cellfav,.pgrid .cell .cellfav{font-size:8.5px;top:1px;right:2px}
+}
 </style>
 </head>
 <body>
@@ -1533,7 +1558,7 @@ function viewHome(){
       <div class="num">6</div><div class="tx"><b>장부조회 기출</b><small>제101~128회 ${LEDG.length}제 · 케이렙 메뉴판에서 장부 고르기</small></div><div class="go">›</div></button>
   </div>
   <div class="foot">학습 기록은 이 기기에 자동 저장됩니다</div>
-  <div class="ver">버전 : 261201.v13</div>`;
+  <div class="ver">버전 : 261201.v14</div>`;
 }
 function last10(){
   const out=[]; const names=['일','월','화','수','목','금','토'];
@@ -1749,9 +1774,9 @@ function viewAcctQuiz(){
 }
 /* ---------------- 13쌍 풀이 기록 (v11) ---------------- */
 const PAIRKEY='jh_pair_v1';
-let PR={rec:{},right:0,tries:0};
-function loadPR(){try{const r=localStorage.getItem(PAIRKEY);if(r){const o=JSON.parse(r);PR={rec:(o&&o.rec&&typeof o.rec==='object')?o.rec:{},right:(o&&o.right)||0,tries:(o&&o.tries)||0};}}catch(e){}}
-function savePR(){try{localStorage.setItem(PAIRKEY,JSON.stringify({rec:PR.rec,right:PR.right,tries:PR.tries}));}catch(e){}}
+let PR={rec:{},right:0,tries:0,star:{}};
+function loadPR(){try{const r=localStorage.getItem(PAIRKEY);if(r){const o=JSON.parse(r);PR={rec:(o&&o.rec&&typeof o.rec==='object')?o.rec:{},right:(o&&o.right)||0,tries:(o&&o.tries)||0,star:(o&&o.star&&typeof o.star==='object')?o.star:{}};}}catch(e){}}
+function savePR(){try{localStorage.setItem(PAIRKEY,JSON.stringify({rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star}));}catch(e){}}
 function prMark(qi,okNow){ PR.rec[qi]=okNow?1:0; PR.tries++; if(okNow) PR.right++; savePR(); }
 function prDone(){ return Object.keys(PR.rec).length; }
 function prRight(){ return Object.keys(PR.rec).filter(k=>PR.rec[k]===1).length; }
@@ -1774,7 +1799,8 @@ function pairGridHTML(P){
   const cells=P.order.map((qi,k)=>{
     const r=PR.rec[qi];
     const c=r===1?'ok':(r===0?'no':'');
-    return `<button class="cell ${c}${k===P.pos?' cur':''}" data-act="pair-jump" data-v="${k}" aria-label="${k+1}번 문제">${k+1}</button>`;
+    const on=!!(PR.star&&PR.star[qi]);
+    return `<button class="cell ${c}${k===P.pos?' cur':''}" data-act="pair-jump" data-v="${k}" data-favstore="p" data-favkey="${qi}" aria-label="${k+1}번 문제">${on?'<span class="cellfav" aria-hidden="true">⭐</span>':''}<span class="cellnum">${k+1}</span></button>`;
   }).join('');
   return `<div class="card" style="padding:10px 12px 12px">
     <div class="pghead"><b>번호표</b><span>푼 ${solved} / ${n}</span></div>
@@ -1891,6 +1917,25 @@ function stockQueue(){
 }
 
 /* ---------------- 분개·결산 목록 ---------------- */
+/* v14: 번호표 보조 라벨 — PC는 유형명, 유형별 목록은 난이도(기본·중급·심화) */
+const CAT_SHORT={
+  '채권·채무':'채권채무','비용구분(제·판)':'비용구분','현금·예금·수표':'현금예금','자본·사채':'자본사채',
+  '유가증권':'유가증권','유형·무형자산':'유형자산','퇴직급여':'퇴직급여','대손충당금':'대손',
+  '매입·부가세':'매입부가세','매출·부가세':'매출부가세','선급·선수':'선급선수','외화환산':'외화환산',
+  '법인세':'법인세','미수·미지급':'미수미지급','오류수정':'오류수정','임시계정':'임시계정',
+  '유가증권평가':'증권평가','소모품':'소모품','현금과부족':'현금과부족','부가세정리':'부가세',
+  '감가·무형상각':'감가상각','유동성대체':'유동성대체','재고감모':'재고감모'
+};
+function catShort(c){
+  const s=String(c||'');
+  if(CAT_SHORT[s]) return CAT_SHORT[s];
+  const t=s.replace(/\([^)]*\)/g,'').replace(/[·\-\s]/g,'');
+  return t.length>5?t.slice(0,5):t;
+}
+const DIFF_TEXT={기본:'기본',중급:'중급',고급:'심화'};
+const DIFF_CLS={기본:'d-basic',중급:'d-mid',고급:'d-hard'};
+function diffShort(d){ return DIFF_TEXT[d]||String(d||''); }
+function diffCls(d){ return DIFF_CLS[d]||''; }
 function viewSolve(){
   const m=S.mode, list=DATA[m];
   const ok=okCount(m), wrong=wrongList(m).length;
@@ -1920,8 +1965,12 @@ function viewSolve(){
           <span class="dcount">${cnt(g)}/${g.items.length}</span>
         </div>
         <div class="grid5">${g.items.map((i,k)=>{
-          const r=recOf(m,i); const c=r?(r.ok?'ok':'no'):'';
-          return `<button class="cell ${c}" data-act="open" data-i="${i}" aria-label="${k+1}번 문제">${k+1}</button>`;
+          const p=list[i]; const r=recOf(m,i); const c=r?(r.ok?'ok':'no'):'';
+          const byCat=(ui.solve.view==='cat');
+          const sub=byCat?diffShort(p.diff):catShort(p.cat);
+          const subCls='cellsub'+(byCat&&diffCls(p.diff)?' '+diffCls(p.diff):'');
+          const fk=favKey(m,i), on=!!(S.fav&&S.fav[fk]);
+          return `<button class="cell ${c}${byCat?' hasub':''}" data-act="open" data-i="${i}" data-favstore="s" data-favkey="${fk}" aria-label="${k+1}번 문제">${on?'<span class="cellfav" aria-hidden="true">⭐</span>':''}<span class="cellnum">${k+1}</span><span class="${subCls}">${esc(sub)}</span></button>`;
         }).join('')}</div>
       </div>`).join('')}
     <div class="legend">
@@ -1931,7 +1980,7 @@ function viewSolve(){
     </div>
   </div>
   ${statLine({n:list.length, done:done, ok:ok})}
-  <div class="foot">번호는 지금 묶음 순서대로 1, 2, 3… 이에요 · 번호를 누르면 그 묶음 순서대로 이어서 풀 수 있어요</div>`;
+  <div class="foot">번호는 지금 묶음 순서대로 1, 2, 3… 이에요 · 번호를 누르면 그 묶음 순서대로 이어서 풀 수 있어요<br>번호를 길게 누르거나(PC는 오른쪽 클릭) ⭐를 켜고 끌 수 있어요</div>`;
 }
 function solveGroups(){
   const m=S.mode, list=DATA[m];
@@ -2985,8 +3034,9 @@ function vouList(){
           <span class="dcount">${g.items.filter(i=>VQ.rec[VOUCH[i].id]).length}/${g.items.length}</span>
         </div>
         <div class="grid5">${g.items.map((i,k)=>{
-          const r=VQ.rec[VOUCH[i].id]; const c=r?(r.ok?'ok':'no'):'';
-          return `<button class="cell ${c}" data-act="vou-open" data-i="${g.from+k}" aria-label="${g.from+k+1}번 문제">${g.from+k+1}</button>`;
+          const it=VOUCH[i]; const r=it?VQ.rec[it.id]:null; const c=r?(r.ok?'ok':'no'):'';
+          const vid=it?it.id:''; const on=!!(vid&&VQ.star&&VQ.star[vid]);
+          return `<button class="cell ${c}" data-act="vou-open" data-i="${g.from+k}" data-favstore="v" data-favkey="${vid}" aria-label="${g.from+k+1}번 문제">${on?'<span class="cellfav" aria-hidden="true">⭐</span>':''}<span class="cellnum">${g.from+k+1}</span></button>`;
         }).join('')}</div>
       </div>`).join('')}
     <div class="legend">
@@ -3629,9 +3679,9 @@ document.addEventListener('click',e=>{
   if(act==='sq-side'){ if(!ui.sq.checked){ ui.sq.s=el.dataset.v; sqCheck(); } return; }
   if(act==='sq-next'){ sqNext(); return; }
   if(act==='export'){
-    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v13',
-      th:TH,ck:CK,note:NOTE,ac:AC,vq:VQ,lq:LQ,tq:TQ,sq:{best:SQBEST,star:SQSTAR,rec:SQREC},pr:{rec:PR.rec,right:PR.right,tries:PR.tries},
-      exportedAt:new Date().toISOString(),build:'v13-2026-12-01'};
+    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v14',
+      th:TH,ck:CK,note:NOTE,ac:AC,vq:VQ,lq:LQ,tq:TQ,sq:{best:SQBEST,star:SQSTAR,rec:SQREC},pr:{rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star},
+      exportedAt:new Date().toISOString(),build:'v14-2026-12-01'};
     const blob=new Blob([JSON.stringify(dump,null,1)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='전산회계-학습기록-'+todayKey()+'.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -3659,7 +3709,7 @@ document.addEventListener('click',e=>{
     TH={star:{},rec:{}}; CK={f:{},n:{},sf:{},sn:{}}; TQ={star:{},rec:{}}; VQ={star:{},rec:{}}; LQ={star:{},rec:{}};
     NOTE={star:{}}; AC={right:0,tries:0,wrong:{},star:{}};
     SQBEST=0; SQSTAR={}; SQREC={};
-    PR={rec:{},right:0,tries:0};
+    PR={rec:{},right:0,tries:0,star:{}};
     ui.pos={th:{},calc:{},vou:{},ledg:{}};
     save(); saveTH(); saveCK(); saveTQ(); saveVQ(); saveLQ(); saveAC(); saveSQ(); saveNOTE(); savePR();
     Q=null; ui.th.order=[]; ui.th.idx=0; ui.calc.order=[]; ui.calc.idx=0; ui.calc.onlyStar=false; ui.calc.chipOpen=null; ui.vou.order=[]; ui.vou.idx=0; ui.ledg.order=[]; ui.ledg.idx=0;
@@ -3707,7 +3757,7 @@ document.addEventListener('change',e=>{
       if(o.lq) LQ={star:o.lq.star||{},rec:o.lq.rec||{}};
       if(o.tq) TQ={star:o.tq.star||{},rec:o.tq.rec||{}};
       if(o.sq){ SQBEST=o.sq.best||0; SQSTAR=o.sq.star||{}; SQREC=o.sq.rec||{}; }
-      if(o.pr) PR={rec:(o.pr.rec&&typeof o.pr.rec==='object')?o.pr.rec:{},right:o.pr.right||0,tries:o.pr.tries||0};
+      if(o.pr) PR={rec:(o.pr.rec&&typeof o.pr.rec==='object')?o.pr.rec:{},right:o.pr.right||0,tries:o.pr.tries||0,star:(o.pr.star&&typeof o.pr.star==='object')?o.pr.star:{}};
       save(); saveTH(); saveCK(); saveTQ(); saveVQ(); saveLQ(); saveAC(); saveSQ(); saveNOTE(); savePR();
       render(); toast('전체 기록을 불러왔어요');
     }catch(err){ toast('파일을 읽지 못했어요'); } };
@@ -3956,6 +4006,97 @@ function setTheme(t){
   try{ localStorage.setItem(THEMEKEY,t); }catch(e){}
   applyTheme(t);
 }
+
+/* ── v14: 번호표에서 바로 별표 토글 — PC 오른쪽 클릭 · 폰 450ms 롱프레스 ── */
+const CELL_PRESS_MS=450, CELL_MOVE_MAX=8;
+let cellPress=null, cellBlockClick=false, cellBlockTimer=null;
+function cellFavCell(el){
+  if(!el||!el.closest) return null;
+  const c=el.closest('.cell[data-favstore]');
+  return (c&&c.dataset&&c.dataset.favkey!=null&&c.dataset.favkey!=='')?c:null;
+}
+function cellFavStoreOf(kind){
+  if(kind==='v') return VQ.star;
+  if(kind==='p') return PR.star;
+  return (S.fav=S.fav||{});
+}
+function cellFavSaveOf(kind){
+  if(kind==='v') saveVQ();
+  else if(kind==='p') savePR();
+  else save();
+}
+function cellFavMsg(kind,on){
+  if(kind==='p') return on?'⭐ 별표를 켰어요':'⭐ 별표를 껐어요';
+  return on?'⭐ 모아풀기에 담았어요':'⭐에서 뺐어요';
+}
+function cellFavToggle(el){
+  const c=cellFavCell(el); if(!c) return -1;
+  const kind=c.dataset.favstore, key=c.dataset.favkey;
+  const st=cellFavStoreOf(kind);
+  const was=!!st[key];
+  if(was) delete st[key]; else st[key]=1;
+  cellFavSaveOf(kind);
+  render();
+  toast(cellFavMsg(kind,!was));
+  return was?0:1;
+}
+function cellBlockNextClick(){
+  cellBlockClick=true;
+  if(cellBlockTimer) clearTimeout(cellBlockTimer);
+  cellBlockTimer=setTimeout(()=>{ cellBlockClick=false; }, 700);
+}
+function cellPressPoint(e){ return {x:(e&&e.clientX)||0, y:(e&&e.clientY)||0}; }
+function cellPressStart(e){
+  const c=cellFavCell(e&&e.target); if(!c) return;
+  if(e&&e.pointerType==='mouse'&&e.button) return;   /* 오른쪽 버튼은 contextmenu가 받는다 */
+  const p=cellPressPoint(e);
+  if(cellPress&&cellPress.timer) clearTimeout(cellPress.timer);
+  cellPress={el:c,x:p.x,y:p.y};
+  cellPress.timer=setTimeout(cellPressFire, CELL_PRESS_MS);
+}
+function cellPressFire(){
+  if(!cellPress) return;
+  const el=cellPress.el; cellPress=null;
+  cellBlockNextClick();   /* 토글 직후 들어오는 click으로 문제가 열리지 않게 */
+  cellFavToggle(el);
+}
+function cellPressMove(e){
+  if(!cellPress) return;
+  const p=cellPressPoint(e);
+  if(Math.abs(p.x-cellPress.x)>CELL_MOVE_MAX || Math.abs(p.y-cellPress.y)>CELL_MOVE_MAX){
+    if(cellPress.timer) clearTimeout(cellPress.timer);
+    cellPress=null;   /* 스크롤하면 롱프레스 취소 */
+  }
+}
+function cellPressEnd(){
+  if(cellPress&&cellPress.timer) clearTimeout(cellPress.timer);
+  cellPress=null;
+}
+function cellClickSuppress(e){
+  if(!cellBlockClick) return false;
+  cellBlockClick=false;
+  if(e&&e.preventDefault) e.preventDefault();
+  if(e&&e.stopPropagation) e.stopPropagation();
+  return true;
+}
+function cellContextMenu(e){
+  const c=cellFavCell(e&&e.target); if(!c) return false;
+  if(e&&e.preventDefault) e.preventDefault();   /* 브라우저 기본 메뉴는 항상 막는다 */
+  if(cellBlockClick) return true;                /* 방금 롱프레스로 토글됨 — 중복 토글 금지 */
+  const touch=!!(cellPress || (e&&e.pointerType==='touch'));
+  if(cellPress&&cellPress.timer) clearTimeout(cellPress.timer);
+  cellPress=null;
+  if(touch) cellBlockNextClick();
+  cellFavToggle(c);
+  return true;
+}
+document.addEventListener('pointerdown', cellPressStart);
+document.addEventListener('pointermove', cellPressMove);
+document.addEventListener('pointerup', cellPressEnd);
+document.addEventListener('pointercancel', cellPressEnd);
+document.addEventListener('touchmove', cellPressMove);
+document.addEventListener('contextmenu', cellContextMenu);
+document.addEventListener('click', cellClickSuppress, true);
 
 /* ---------------- 시작 ---------------- */
 applyTheme(themeNow());
