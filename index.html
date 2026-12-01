@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
 <title>혜지의 전산회계 1급</title>
-<meta name="app-build" content="v18-2026-12-01">
+<meta name="app-build" content="v19-2026-12-01">
 <script>try{var t=localStorage.getItem("jh_theme_v1");if(t==="light"){document.documentElement.className="light";document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1121,6 +1121,39 @@ html.light .ln .amt,html.light .ln .acc,html.light .ln .pty{background:#f7fafd}
   .syncbtn svg{width:14px;height:14px}
   .dday{padding:5px 8px;font-size:11.5px;white-space:nowrap}
 }
+/* ===== v19: 리포트 합격 예상 점수 · 약점 TOP 3 ===== */
+.examcard .exrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:var(--dim2);letter-spacing:-.01em}
+.examcard .exrow .excap{font-size:10px;font-weight:700;color:var(--dim);flex:none}
+.examcard .exbig{display:flex;align-items:baseline;gap:5px;margin:6px 0 10px}
+.examcard .exbig b{font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--txt);font-variant-numeric:tabular-nums}
+.examcard .exbig span{font-size:12.5px;font-weight:800;color:var(--dim)}
+.examcard .exbar{position:relative;height:9px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:visible}
+.examcard .exbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--blue-l))}
+.examcard .exbar i.pass{background:linear-gradient(90deg,#15803d,#22c55e)}
+.examcard .exbar u{position:absolute;left:70%;top:-4px;width:2px;height:15px;border-radius:2px;background:var(--dim);opacity:.7}
+.examcard .exneed{font-size:12.5px;font-weight:800;color:var(--txt2);margin-top:9px;letter-spacing:-.01em}
+.examcard .exneed b{color:var(--blue-l)}
+.examcard .exneed.pass b{color:#4ade80}
+.examcard .exparts{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:10.5px;font-weight:700;color:var(--dim2)}
+.examcard .exparts b{color:var(--txt);font-weight:800;font-variant-numeric:tabular-nums}
+.examcard .exnote{font-size:10px;line-height:1.5;color:var(--dim);margin-top:5px}
+.weakcard .wkhead{font-size:12.5px;font-weight:800;color:var(--txt);letter-spacing:-.01em}
+.weakcard .wkrow{padding:10px 0;border-bottom:1px solid var(--line)}
+.weakcard .wkrow:first-of-type{padding-top:11px}
+.weakcard .wkrow:last-child{border-bottom:0;padding-bottom:4px}
+.weakcard .wktop{display:flex;align-items:center;gap:7px}
+.weakcard .wkrank{width:18px;height:18px;border-radius:50%;flex:none;background:var(--blue-soft);border:1px solid var(--blue-softb);color:var(--blue-l);font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.weakcard .wkpath{font-size:12.5px;font-weight:800;color:var(--txt);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+.weakcard .wkgo{margin-left:auto;flex:none;padding:6px 10px;font-size:11px;border-radius:9px}
+.weakcard .wksub{font-size:11px;font-weight:700;color:var(--dim2);margin-top:5px;padding-left:25px}
+.weakcard .wksub b{color:var(--blue-l);font-weight:800}
+.weakcard .wkbar{margin:6px 0 0 25px;height:5px;border-radius:99px;background:var(--card2);overflow:hidden}
+.weakcard .wkbar i{display:block;height:100%;border-radius:99px}
+:where(html.light) .examcard .exneed b,
+:where(html.light) .weakcard .wksub b,
+:where(html.light) .weakcard .wkrank{color:#1d4ed8}
+:where(html.light) .examcard .exneed.pass b{color:#15803d}
+:where(html.light) .examcard .exbar u{opacity:.55}
 </style>
 </head>
 <body>
@@ -1583,7 +1616,7 @@ function viewHome(){
       <div class="num">6</div><div class="tx"><b>장부조회 기출</b><small>제101~128회 ${LEDG.length}제 · 케이렙 메뉴판에서 장부 고르기</small></div><div class="go">›</div></button>
   </div>
   <div class="foot">학습 기록은 이 기기에 자동 저장됩니다</div>
-  <div class="ver">버전 : 261201.v18</div>`;
+  <div class="ver">버전 : 261201.v19</div>`;
 }
 function last10(){
   const out=[]; const names=['일','월','화','수','목','금','토'];
@@ -2287,6 +2320,186 @@ function catAgg(list){
   return Object.keys(m).map(k=>({k:k,seen:m[k].seen,ok:m[k].ok,rate:Math.round(m[k].ok/m[k].seen*100)}))
     .sort((a,b)=>a.rate-b.rate||b.seen-a.seen);
 }
+/* ---------------- v19: 합격 예상 점수 · 약점 TOP 3 ---------------- */
+/* 전산회계 1급 100점 배점: 필기 15×2=30 · 일반분개 6×3=18 · 매입매출전표 6×3=18 · 결산정리 3×3=9 · 기초정보·수정·장부조회 25 */
+const EXAM_PARTS=[
+  {id:'theory',  name:'필기 기출',             short:'필기', max:30},
+  {id:'general', name:'일반분개',              short:'분개', max:18},
+  {id:'vouch',   name:'매입매출전표',           short:'전표', max:18},
+  {id:'closing', name:'결산정리',              short:'결산', max:9},
+  {id:'ledg',    name:'기초정보·수정·장부조회',  short:'장부', max:25}
+];
+const EXAM_PASS_LINE=70;      /* 합격선 */
+const EXAM_LEDG_BASE=0.7;     /* 장부조회 기록이 없을 때 기본 기준치(70%) */
+const EXAM_SMALL=5;           /* 표본이 적다고 보는 문항 수 */
+function examRecOf(id){
+  if(id==='theory') return TH.rec;
+  if(id==='vouch') return VQ.rec;
+  if(id==='ledg') return LQ.rec;
+  if(id==='general'||id==='closing') return S.rec[id]||{};
+  return {};
+}
+function examStatOf(id){
+  const rec=examRecOf(id);
+  let seen=0, ok=0;
+  Object.keys(rec).forEach(k=>{ const r=rec[k]; if(!r||typeof r!=='object') return; seen++; if(r.ok) ok++; });
+  return {seen:seen, ok:ok};
+}
+function examPartsNow(){
+  /* 장부조회 기본 기준치는 다른 영역을 하나라도 풀었을 때만 쓴다(기록이 아예 없으면 '—') */
+  const anyOther=EXAM_PARTS.some(p=>p.id!=='ledg' && examStatOf(p.id).seen>0);
+  return EXAM_PARTS.map(p=>{
+    const st=examStatOf(p.id);
+    const assumed=(!st.seen && p.id==='ledg' && anyOther);
+    const raw=st.seen ? p.max*st.ok/st.seen : (assumed ? p.max*EXAM_LEDG_BASE : 0);
+    return {id:p.id, name:p.name, short:p.short, max:p.max, seen:st.seen, ok:st.ok, assumed:assumed,
+      rate: st.seen ? Math.round(st.ok/st.seen*100) : (assumed ? Math.round(EXAM_LEDG_BASE*100) : null),
+      score: Math.round(raw)};
+  });
+}
+function examEstimate(){
+  const parts=examPartsNow();
+  /* 영역별 점수를 반올림해 더한다 — 카드의 영역 점수 합이 큰 숫자와 똑같이 맞는다 */
+  const total=parts.reduce((a,p)=>a+p.score,0);
+  return {parts:parts, total:total, totalR:total,
+    any:parts.some(p=>p.seen>0),
+    small:parts.filter(p=>p.seen>0 && p.seen<EXAM_SMALL),
+    empty:parts.filter(p=>!p.seen && !p.assumed)};
+}
+/* 점수를 가장 빨리 올릴 수 있는 곳: (칸의 배점) × (1 − 정답률)이 큰 순서 */
+function examWeakNow(){
+  const out=[];
+  ['closing','general'].forEach(m=>{
+    const p=EXAM_PARTS.filter(x=>x.id===m)[0], st=examStatOf(m);
+    if(!st.seen || st.ok>=st.seen) return;
+    out.push({key:m, name:p.name, path:'분개·결산 → '+p.name, kind:m, v:'',
+      seen:st.seen, ok:st.ok, rate:Math.round(st.ok/st.seen*100), max:p.max,
+      wrong:st.seen-st.ok, gain:p.max*(1-st.ok/st.seen)});
+  });
+  if(Object.keys(TH.rec).length){
+    const us=thUnitStats();
+    THUNIT.forEach(u=>{
+      const s=us[u]; if(!s || !s.seen || s.ok>=s.seen) return;
+      const mx=30*s.n/THEORY.length;
+      out.push({key:'th:'+u, name:u, path:'필기기출 → '+u, kind:'theory', v:u,
+        seen:s.seen, ok:s.ok, rate:Math.round(s.ok/s.seen*100), max:mx, total:s.n,
+        wrong:s.seen-s.ok, gain:mx*(1-s.ok/s.seen)});
+    });
+  }
+  [['vouch','매입매출전표','실무기출 → 매입매출전표',18],
+   ['ledg','장부조회','실무기출 → 장부조회',25]].forEach(a=>{
+    const st=examStatOf(a[0]);
+    if(!st.seen || st.ok>=st.seen) return;
+    out.push({key:a[0], name:a[1], path:a[2], kind:a[0], v:'',
+      seen:st.seen, ok:st.ok, rate:Math.round(st.ok/st.seen*100), max:a[3],
+      wrong:st.seen-st.ok, gain:a[3]*(1-st.ok/st.seen)});
+  });
+  return out.sort((a,b)=>b.gain-a.gain || a.rate-b.rate || b.seen-a.seen);
+}
+/* 풀이 기록이 모자랄 때의 기본 추천 — 전산회계 1급 핵심 취약 구역 */
+function examDefaults(){
+  const u='원가회계', n=THEORY.filter(x=>x.u===u).length;
+  return [
+    {key:'closing', name:'결산정리', path:'분개·결산 → 결산정리', kind:'closing', v:'',
+      def:1, note:'시험 3문항 · 9점'},
+    {key:'th:'+u, name:u, path:'필기기출 → '+u, kind:'theory', v:u,
+      def:1, note:'기출 '+n+'문항 · 약 '+Math.round(30*n/THEORY.length)+'점'},
+    {key:'vouch', name:'매입매출전표', path:'실무기출 → 매입매출전표', kind:'vouch', v:'',
+      def:1, note:'시험 6문항 · 18점'}
+  ];
+}
+function examTop3(){
+  const out=examWeakNow().slice(0,3);
+  if(out.length<3){
+    examDefaults().forEach(d=>{
+      if(out.length>=3) return;
+      if(out.some(x=>x.key===d.key)) return;
+      out.push(d);
+    });
+  }
+  return out;
+}
+function examScoreHTML(){
+  const e=examEstimate();
+  const pass=e.any && e.totalR>=EXAM_PASS_LINE;
+  const gap=Math.abs(EXAM_PASS_LINE-e.totalR);
+  const w=e.any ? Math.max(0,Math.min(100,e.totalR)) : 0;
+  const need=e.any
+    ? (pass ? `<div class="exneed pass">합격권 <b>(+${gap}점 여유)</b></div>`
+            : `<div class="exneed">합격선 ${EXAM_PASS_LINE}점까지 <b>+${gap}점</b> 필요</div>`)
+    : `<div class="exneed">아직 푼 기록이 없어 예상 점수를 낼 수 없어요 — 5문제만 풀면 바로 계산돼요</div>`;
+  const parts=e.parts.map(p=>`<span>${p.short} <b>${(p.seen||p.assumed)?p.score:'—'}</b>/${p.max}${p.assumed?'*':''}</span>`).join('');
+  const notes=[];
+  if(e.any && e.empty.length) notes.push(`아직 안 푼 ${e.empty.map(p=>p.short).join('·')}은 0점으로 계산했어요`);
+  const asm=e.parts.filter(p=>p.assumed);
+  if(asm.length) notes.push(`* ${asm.map(p=>p.short).join('·')}은 푼 기록이 없어 기본 ${Math.round(EXAM_LEDG_BASE*100)}%로 잡았어요`);
+  if(e.small.length) notes.push(`표본이 적어 임시 예상치예요 (${e.small.map(p=>p.short+' '+p.seen+'문제').join(' · ')})`);
+  return `<div class="card examcard">
+    <div class="exrow"><span>합격 예상 점수</span><span class="excap">전산회계 1급 100점 배점</span></div>
+    <div class="exbig"><b>${e.any?e.totalR:'—'}</b><span>/ 100점</span></div>
+    <div class="exbar" title="합격선 ${EXAM_PASS_LINE}점"><i class="${pass?'pass':''}" style="width:${w}%"></i><u title="합격선 ${EXAM_PASS_LINE}점"></u></div>
+    ${need}
+    <div class="exparts">${parts}</div>
+    ${notes.map(n=>`<div class="exnote">${n}</div>`).join('')}
+  </div>`;
+}
+function examWeakHTML(){
+  const items=examTop3();
+  if(!items.length) return '';
+  const rows=items.map((x,i)=>{
+    const sub=x.def
+      ? `아직 기록 없음 · ${x.note}`
+      : `정답률 ${x.rate}% · <b>+${x.wrong}문제(+${Math.max(1,Math.round(x.gain))}점)</b>`;
+    const bar=x.def ? '' :
+      `<div class="wkbar"><i style="width:${Math.max(4,Math.min(100,x.rate))}%;background:${x.rate<50?'#ef4444':x.rate<70?'#f59e0b':'#22c55e'}"></i></div>`;
+    return `<div class="wkrow">
+      <div class="wktop">
+        <span class="wkrank">${i+1}</span>
+        <span class="wkpath" title="${esc(x.path)}">${esc(x.path)}</span>
+        <button class="btn ghost wkgo" data-act="exam-jump" data-kind="${x.kind}" data-v="${esc(x.v||'')}">바로 풀기</button>
+      </div>
+      <div class="wksub">${sub}</div>
+      ${bar}
+    </div>`;
+  }).join('');
+  return `<div class="card weakcard">
+    <div class="wkhead">🎯 지금 잡으면 제일 빠른 곳 TOP ${items.length}</div>
+    ${rows}
+  </div>`;
+}
+/* 바로 풀기 — 누르면 그 탭·단원/유형 화면으로 실제 이동한다 */
+function examJump(kind,v){
+  if(kind==='theory'){
+    ui.tab='theory'; Q=null;
+    ui.th.sub='quiz'; ui.th.scope='unit'; ui.th.unit=v||'전체'; ui.th.round=ui.th.round||128;
+    ui.th.diff='전체'; ui.th.onlyWrong=false; ui.th.onlyStar=false; ui.th.chipOpen=null;
+    ui.th.hint=false; ui.th.reveal=false;
+    thBuild(true); render(); return;
+  }
+  if(kind==='vouch'){
+    ui.tab='exec'; ui.exec.sub='vou'; Q=null;
+    ui.vou.filter='전체'; ui.vou.diff='전체';
+    vouBuild(true); render(); return;
+  }
+  if(kind==='ledg'){
+    ui.tab='exec'; ui.exec.sub='ledg'; Q=null;
+    ui.ledg.filter='전체'; ui.ledg.diff='전체'; ui.ledg.cat='전체';
+    ledgBuild(true); render(); return;
+  }
+  if(kind==='closing'||kind==='general'){ examOpenSolve(kind,''); }
+}
+/* 분개·결산: 그 유형의 '안 푼 문제'부터 바로 연다 */
+function examOpenSolve(mode,cat){
+  const list=DATA[mode]||[], items=[];
+  list.forEach((p,i)=>{ if(!cat || p.cat===cat) items.push(i); });
+  if(!items.length) return;
+  const rec=S.rec[mode]||{};
+  let pick=items.filter(i=>!rec[i]||typeof rec[i]!=='object')[0];
+  if(pick===undefined) pick=items.filter(i=>rec[i]&&!rec[i].ok)[0];
+  if(pick===undefined) pick=items[0];
+  ui.solve.view=cat?'cat':'diff';
+  openQuiz(mode, pick, items, items.indexOf(pick), cat || modeName(mode));
+}
 function viewReport(){
   const r=ui.report;
   const gSeen=seenCount('general'), gOk=okCount('general');
@@ -2337,7 +2550,9 @@ function viewReport(){
     +cfIds.filter(k=>CK.f[k]&&!CK.f[k].ok).length+cnIds.filter(k=>CK.n[k]&&!CK.n[k].ok).length+tqIds.filter(k=>TQ.rec[k]&&!TQ.rec[k].ok).length;
 
   return `
-  <h2 class="sec">리포트 <span class="mut">파트별 현황</span></h2>
+  <h2 class="sec">리포트 <span class="mut">합격 예상 · 약점</span></h2>
+  ${examScoreHTML()}
+  ${examWeakHTML()}
   <div class="card">
     ${gAll.map(g=>`
       <div class="rgrp2">
@@ -3414,6 +3629,7 @@ document.addEventListener('click',e=>{
   if(act==='calc-nopt'){ calcPickN(+el.dataset.v); return; }
   if(act==='calc-topt'){ calcPickT(+el.dataset.v); return; }
   if(act==='report-cat'){ ui.report.catOpen=!ui.report.catOpen; render(); return; }
+  if(act==='exam-jump'){ examJump(el.dataset.kind, el.dataset.v||''); window.scrollTo({top:0}); return; }
 });
 
 
@@ -3740,9 +3956,9 @@ document.addEventListener('click',e=>{
   if(act==='sq-side'){ if(!ui.sq.checked){ ui.sq.s=el.dataset.v; sqCheck(); } return; }
   if(act==='sq-next'){ sqNext(); return; }
   if(act==='export'){
-    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v18',
+    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v19',
       th:TH,ck:CK,note:NOTE,ac:AC,vq:VQ,lq:LQ,tq:TQ,sq:{best:SQBEST,star:SQSTAR,rec:SQREC},pr:{rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star},
-      exportedAt:new Date().toISOString(),build:'v18-2026-12-01'};
+      exportedAt:new Date().toISOString(),build:'v19-2026-12-01'};
     const blob=new Blob([JSON.stringify(dump,null,1)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='전산회계-학습기록-'+todayKey()+'.json'; a.click(); URL.revokeObjectURL(a.href);
