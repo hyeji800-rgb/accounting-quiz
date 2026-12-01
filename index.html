@@ -3645,6 +3645,7 @@ function render(){
   else if(ui.tab==='exec') html=viewExec();
   else if(ui.tab==='report') html=viewReport();
   $('#view').innerHTML=html;
+  navAfterRender();
 }
 
 /* ---------------- 이벤트 ---------------- */
@@ -4713,6 +4714,83 @@ async function syncDoNow(){
   openSync(true);
 }
 
+/* ---------------- v19: 기기 뒤로가기 ---------------- */
+/* 뒤로가기가 앱을 바로 닫지 않도록, 화면이 바뀔 때마다 그 직전 화면(탭·필터·보던 문항)을
+   스택에 쌓고 히스토리 항목 하나를 함께 만든다. 뒤로가기가 오면
+   ① 열린 창(모달)이 있으면 창만 닫고 ② 없으면 스택에서 한 장을 꺼내 그 화면을 그대로 되살린다.
+   되살릴 화면이 없으면 아무것도 하지 않아, 한 번 더 누르면 브라우저가 앱을 닫는다.
+   (히스토리는 이 기기 메모리에만 남고 서버와 주고받지 않는다 — 데이터 사용 없음) */
+const NAV={stack:[], sig:null, cur:null, restoring:false};
+/* 화면을 구분하는 서명 — 이 값이 바뀌면 '화면 이동'으로 본다 */
+function navSig(){
+  const q=Q ? ('q|'+Q.mode+'|'+Q.idx+'|'+Q.qpos+'|'+(Q.queue?'s':'n')) : '-';
+  return [ui.tab, q, ui.exec.sub, ui.learn.sub, ui.solve.view,
+    ui.th.sub, ui.th.scope, ui.th.unit, ui.th.round, ui.th.idx, ui.th.diff, ui.th.onlyWrong?1:0, ui.th.onlyStar?1:0,
+    ui.acct.sub, ui.acct.cardtab, ui.acct.filter, ui.acct.fq, ui.acct.pos,
+    ui.vou.idx, ui.vou.filter, ui.vou.diff, ui.vou.view,
+    ui.ledg.idx, ui.ledg.filter, ui.ledg.diff, ui.ledg.cat,
+    ui.calc.mode, ui.calc.idx, ui.calc.diff,
+    ui.sq.pos, ui.sq.filter, ui.pair.mode, ui.pair.pos, ui.report.catOpen?1:0].join('|');
+}
+/* 스냅샷 — ui·Q·S.mode를 통째로 담는다. 배열에 붙은 _key(순서 서명)는 JSON에 안 남으니 따로 담는다 */
+function navSnap(){
+  const keys={};
+  const add=(name,arr)=>{ if(arr && arr._key!==undefined) keys[name]=arr._key; };
+  ['th','calc','vou','ledg','sq'].forEach(k=>{ const o=ui[k]; if(!o) return; add(k+'.order',o.order); add(k+'.pool',o.pool); });
+  if(ui.acct) add('acct.pool',ui.acct.pool);
+  return JSON.stringify({mode:S.mode, ui:ui, q:Q, keys:keys});
+}
+function navRestore(json){
+  const o=JSON.parse(json);
+  S.mode=o.mode||S.mode;
+  ui=o.ui;
+  Q=o.q||null;
+  Object.keys(o.keys||{}).forEach(k=>{
+    const p=k.split('.');
+    const arr=(p[0]==='acct') ? (ui.acct&&ui.acct.pool) : (ui[p[0]]&&ui[p[0]][p[1]]);
+    if(arr) arr._key=o.keys[k];
+  });
+  render();
+  try{ window.scrollTo({top:0}); }catch(e){}
+}
+/* render() 끝에서 부른다 — 화면이 바뀌었으면 직전 화면을 쌓고 히스토리 항목을 하나 만든다 */
+function navAfterRender(){
+  const s=navSig(), snap=navSnap();
+  if(NAV.sig===null){ NAV.sig=s; NAV.cur=snap; return; }
+  if(NAV.restoring){ NAV.restoring=false; NAV.sig=s; NAV.cur=snap; return; }
+  if(s===NAV.sig){ NAV.cur=snap; return; }        /* 채점·힌트·칩 열기처럼 같은 화면 안의 변화 */
+  if(NAV.cur) NAV.stack.push(NAV.cur);
+  if(NAV.stack.length>60) NAV.stack.shift();
+  NAV.sig=s; NAV.cur=snap;
+  try{ if(history && typeof history.pushState==='function') history.pushState({nav:1},''); }catch(e){}
+}
+function backCan(){
+  try{ return !!(typeof window!=='undefined' && window.history && typeof history.pushState==='function'); }catch(e){ return false; }
+}
+function backCloseModal(){
+  const m=(typeof $==='function')?$('#modal'):null;
+  if(!m || !m.classList || m.classList.contains('hidden')) return false;
+  m.classList.add('hidden');
+  try{ m.innerHTML=''; }catch(e){}
+  return true;
+}
+function backReArm(){
+  try{ if(backCan()) history.pushState({jhBack:1},''); }catch(e){}
+}
+/* 뒤로가기 한 번 처리 — 창 닫기 / 화면 한 단계 되돌리기 */
+function backOnPop(){
+  try{
+    if(backCloseModal()){ backReArm(); return; }
+    if(NAV.stack.length){
+      const s=NAV.stack.pop();
+      NAV.restoring=true;
+      navRestore(s);
+    }
+  }catch(e){}
+}
+function backBoot(){
+  try{ if(window && window.addEventListener) window.addEventListener('popstate', backOnPop); }catch(e){}
+}
 /* ---------------- 시작 ---------------- */
 applyTheme(themeNow());
 syncLoad();
@@ -4729,6 +4807,7 @@ ui.tab='home';
 if(!ui.pairOpen['0-0']) PAIRS.forEach((p,pi)=>p.rows.forEach((r,ri)=>{ui.pairOpen[pi+'-'+ri]=true;}));
 ui.elem.i=Math.floor(Math.random()*ELEMS.length);
 render();
+backBoot();
 /* v15: 연결돼 있으면 켜진 표시 + 앱을 열 때 원격 기록 먼저 확인 */
 syncHeaderDot();
 syncAutoPull();
