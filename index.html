@@ -3735,6 +3735,22 @@ document.addEventListener('keydown',e=>{
   const i=lines.indexOf(t.closest('.ln').querySelector('.acc'));
   if(i>=0 && lines[i+1]){ lines[i+1].focus(); }
 });
+/* 금액 칸에서 + 키 → 끝에 000 붙이기 (+000 버튼과 같은 동작) */
+document.addEventListener('keydown',e=>{
+  const t=e.target;
+  if(!t || !t.matches || !t.matches('input.amt')) return;
+  if(e.key!=='+' && e.code!=='NumpadAdd' && e.keyCode!==107) return;
+  if(e.isComposing || e.keyCode===229) return;
+  if(e.preventDefault) e.preventDefault();
+  if(!Q || Q.graded) return;
+  const side=t.dataset.side, i=+t.dataset.i;
+  if(!Q[side] || !Q[side][i]) return;
+  const cv=num(Q[side][i].v);
+  if(!(cv>0)){ t.value=''; return; }
+  Q[side][i].v = Math.min(cv*1000, 1e12);
+  t.value = fmt(Q[side][i].v);
+  updateTotals();
+});
 /* ↑↓ 로 자동완성 항목 고르기 */
 document.addEventListener('keydown',e=>{
   const t=e.target;
