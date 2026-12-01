@@ -2872,15 +2872,15 @@ document.addEventListener('click',e=>{
   }
   if(act==='pair-one'){ const pi=+el.dataset.p; const ord=PAIRQ.map((x,i)=>i).filter(i=>PAIRQ[i].p===pi); ui.pair={mode:'quiz', pair:pi, order:ord, pos:pairFirstUnsolved(ord), sel:null, right:0, tries:0, grid:ord.length<=10}; render(); window.scrollTo({top:0}); return; }
   if(act==='pair-grid'){ const P=ui.pair; P.grid=!P.grid; render(); return; }
-  if(act==='pair-jump'){ const P=ui.pair, k=+el.dataset.v; if(!(k>=0&&k<P.order.length)) return; P.pos=k; P.sel=null; P.reveal=false; P.grid=false; P.autoTok=(P.autoTok||0)+1; render(); toCard('.thq'); return; }
+  if(act==='pair-jump'){ const P=ui.pair, k=+el.dataset.v; if(!(k>=0&&k<P.order.length)) return; P.pos=k; P.sel=null; P.reveal=(PR.rec[P.order[k]]!==undefined); P.grid=false; P.autoTok=(P.autoTok||0)+1; render(); toCard('.thq'); return; }
   if(act==='pair-reveal'){ const P=ui.pair; if(P.sel!=null) return; P.reveal=true; render(); return; }
   if(act==='pair-retry'){ const P=ui.pair; P.sel=null; P.reveal=false; P.autoTok=(P.autoTok||0)+1; render(); return; }
   if(act==='pair-opt'){ const P=ui.pair; if(P.sel!=null) return; const qi=P.order[P.pos], q=PAIRQ[qi]; if(!q) return; const v=+el.dataset.v; P.sel=v; P.tries++; const okNow=(v===q.a); if(okNow) P.right++; prMark(qi, okNow); render();
     if(okNow){ const tok=(P.autoTok=(P.autoTok||0)+1), pos=P.pos;
       setTimeout(()=>{ if(ui.pair===P && P.sel!=null && P.pos===pos && P.autoTok===tok && P.pos+1<P.order.length){ P.pos++; P.sel=null; P.reveal=false; render(); window.scrollTo({top:0}); } }, 900); }
     return; }
-  if(act==='pair-next'){ const P=ui.pair; if(!P.order.length) return; P.pos=(P.pos+1)%P.order.length; P.sel=null; P.reveal=false; P.autoTok=(P.autoTok||0)+1; render(); window.scrollTo({top:0}); return; }
-  if(act==='pair-prev'){ const P=ui.pair; if(!P.order.length) return; P.pos=(P.pos-1+P.order.length)%P.order.length; P.sel=null; P.reveal=false; P.autoTok=(P.autoTok||0)+1; render(); window.scrollTo({top:0}); return; }
+  if(act==='pair-next'){ const P=ui.pair; if(!P.order.length) return; P.pos=(P.pos+1)%P.order.length; P.sel=null; P.reveal=(PR.rec[P.order[P.pos]]!==undefined); P.autoTok=(P.autoTok||0)+1; render(); window.scrollTo({top:0}); return; }
+  if(act==='pair-prev'){ const P=ui.pair; if(!P.order.length) return; P.pos=(P.pos-1+P.order.length)%P.order.length; P.sel=null; P.reveal=(PR.rec[P.order[P.pos]]!==undefined); P.autoTok=(P.autoTok||0)+1; render(); window.scrollTo({top:0}); return; }
   if(act==='pair-back'){ ui.pair.mode='list'; render(); window.scrollTo({top:0}); return; }
   if(act==='th-bar'){ const v=el.dataset.v; ui.th.chipOpen=(ui.th.chipOpen===v)?null:v; if(v==='unit'||v==='round'){ ui.th.scope=v; ui.th.reveal=false; thBuild(true); } render(); return; }
   if(act==='th-answer'){ ui.th.reveal=true; render(); toCard('.thq'); return; }
