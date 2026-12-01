@@ -1714,7 +1714,7 @@ function loadTH(){try{const r=localStorage.getItem(THKEY);if(r){const o=JSON.par
   TH.rec=(o&&o.rec&&typeof o.rec==='object')?o.rec:{};
   TH.memo=(o&&o.memo&&typeof o.memo==='object')?o.memo:{};
   TH.memoAt=(o&&o.memoAt&&typeof o.memoAt==='object')?o.memoAt:{};}}catch(e){}}
-function saveTH(){ if(!BULK) mergeStoreFromDisk(THKEY,TH); try{localStorage.setItem(THKEY,JSON.stringify(savePayload(TH)));}catch(e){} syncTouch();}
+function saveTH(){ if(!BULK) mergeStoreFromDisk(THKEY,TH); try{localStorage.setItem(THKEY,JSON.stringify(savePayload(TH,1)));}catch(e){} syncTouch();}
 function loadNOTE(){try{const r=localStorage.getItem(NOTEKEY);if(r){const o=JSON.parse(r);
   NOTE.star=(o&&o.star&&typeof o.star==='object')?o.star:{};}}catch(e){}}
 function saveNOTE(){ if(!BULK) mergeStoreFromDisk(NOTEKEY,NOTE); try{localStorage.setItem(NOTEKEY,JSON.stringify(savePayload(NOTE)));}catch(e){} syncTouch();}
@@ -3816,7 +3816,7 @@ function wonStr(s){
   return (neg?'−':'')+fmt(num(s))+'원';
 }
 function loadStore(k,o){ try{const r=localStorage.getItem(k); if(r){const p=JSON.parse(r); o.star=p.star||{}; o.rec=p.rec||{}; o.memo=p.memo||{}; o.memoAt=p.memoAt||{};}}catch(e){} }
-function saveStore(k,o){ if(!BULK) mergeStoreFromDisk(k,o); try{localStorage.setItem(k,JSON.stringify(savePayload({star:o.star,rec:o.rec,memo:o.memo||{},memoAt:o.memoAt||{}})));}catch(e){} syncTouch(); }
+function saveStore(k,o){ if(!BULK) mergeStoreFromDisk(k,o); try{localStorage.setItem(k,JSON.stringify(savePayload({star:o.star,rec:o.rec,memo:o.memo||{},memoAt:o.memoAt||{}},1)));}catch(e){} syncTouch(); }
 function saveVQ(){ saveStore(VQKEY,VQ); }
 function saveLQ(){ saveStore(LQKEY,LQ); }
 function saveTQ(){ saveStore(TQKEY,TQ); }
