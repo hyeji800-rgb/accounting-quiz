@@ -4160,7 +4160,7 @@ function syncSort(keys){ const o={}; Object.keys(keys||{}).sort().forEach(k=>{ o
 function syncHashKeys(keys){ return syncHash(JSON.stringify(syncSort(keys))); }
 function syncCollect(){
   const keys={};
-  syncKeys().forEach(k=>{ let v=null; try{ v = (k===THEMEKEY? localStorage.getItem(k) : localStorage.getItem(k)); }catch(e){} if(v!=null&&v!=='') keys[k]=String(v); });
+  syncKeys().forEach(k=>{ let v=null; try{ v=localStorage.getItem(k); }catch(e){} if(v!=null&&v!=='') keys[k]=String(v); });
   return keys;
 }
 /* 저장이 일어나면 1.3초 뒤 한 번만 원격과 맞춘다(연타·채점 연속에도 요청이 몰리지 않게). */
