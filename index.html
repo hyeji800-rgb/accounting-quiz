@@ -1556,7 +1556,7 @@ function viewQuiz(){
   <div class="qcard">
     <div class="qmeta"><span class="qlabel">${esc(p.cat)}</span><span class="qsrc">${esc(p.src||'')}</span></div>
     <div class="qtext">${esc(p.q)}</div>
-    ${p.led?`<div class="ledbox"><b>🖥 전산 조회</b>${[].concat(p.led).map(l=>`<span>${esc(l)}</span>`).join('')}</div>`:''}
+    ${p.led?`<div class="ledbox"><b>💻 전산 조회</b>${[].concat(p.led).map(l=>`<span>${esc(l)}</span>`).join('')}</div>`:''}
     ${p.tbl?tblHTML(p.tbl):''}
     ${p.photo?'<div class="badges"><span class="badge b">기출 사진</span></div>':''}
   </div>
