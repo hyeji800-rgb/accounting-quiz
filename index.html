@@ -3716,15 +3716,18 @@ document.addEventListener('keydown',e=>{
   if(e.preventDefault) e.preventDefault();
   const list=acList(t);
   const field=t.dataset.f;
+  /* 빈 칸에서 Enter는 추천을 넣지 않고 다음 칸으로만 간다.
+     (글자를 쳤거나 ↑↓로 고른 경우에만 목록 항목을 확정) */
+  const useList = list.length && (String(t.value||'').trim() || acTouched);
   if(field==='a'){
-    if(list.length) pickACItem(list[Math.min(acIdx,list.length-1)]||list[0], t, true);
+    if(useList) pickACItem(list[Math.min(acIdx,list.length-1)]||list[0], t, true);
     else focusField(t,'pty');
-    acIdx=0; return;
+    acIdx=0; acTouched=false; return;
   }
   if(field==='p'){
-    if(list.length) pickACItem(list[0], t, true);
+    if(useList) pickACItem(list[0], t, true);
     else focusField(t,'amt');
-    acIdx=0; return;
+    acIdx=0; acTouched=false; return;
   }
   /* 금액: 차=대가 맞으면 채점, 아니면 다음 줄 계정과목으로 */
   if(Q && !Q.graded){
@@ -3760,7 +3763,7 @@ document.addEventListener('keydown',e=>{
   if(!list.length) return;
   if(e.preventDefault) e.preventDefault();
   acIdx=(acIdx+(e.key==='ArrowDown'?1:list.length-1))%list.length;
-  acMark(list);
+  acTouched=true; acMark(list);
 });
 
 function updateTotals(){
@@ -3796,7 +3799,7 @@ let acTarget=null;function showAC(input,side,i){
   box.className='acbox';
   box.innerHTML=list.map(a=>`<div class="acitem ${a.c?'':'nocode'}" data-pick="${esc(a.n)}" data-side="${side}" data-i="${i}"><span>${esc(a.n)}</span><b>${esc(a.c||'—')}</b></div>`).join('');
   input.closest('.ln').appendChild(box);
-  acIdx=0; acMark(Array.prototype.slice.call(box.querySelectorAll('.acitem')));
+  acIdx=0; acTouched=false; acMark(Array.prototype.slice.call(box.querySelectorAll('.acitem')));
 }
 function hideAC(){ document.querySelectorAll('.acbox').forEach(b=>b.remove()); acTarget=null; }
 /* ---- 거래처 자동완성 ---- */
@@ -3871,7 +3874,7 @@ function acList(input){
   const box=input.closest('.ln');
   return box ? Array.prototype.slice.call(box.querySelectorAll('.acbox .acitem')) : [];
 }
-let acIdx=0;
+let acIdx=0, acTouched=false;
 function acMark(list){
   list.forEach((x,i)=>x.classList.toggle('on', i===acIdx));
 }
