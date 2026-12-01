@@ -4400,8 +4400,9 @@ function syncHelpHtml(){
     <p style="margin-top:6px">토큰은 이 기기 브라우저에만 저장되고 앱 파일에는 들어가지 않아요. 잃어버리면 GitHub에서 지우고 새로 만들면 돼요.</p>
   </details>`;
 }
-function openSync(){
+function openSync(keepErr){
   const m=(typeof $==='function')?$('#modal'):null; if(!m) return;
+  if(!keepErr) SYNC.err='';
   const on=!!(SYNC.on&&SYNC.token&&SYNC.gistId);
   const err=SYNC.err?'<p class="syncmsg syncbad">'+esc(SYNC.err)+'</p>':'';
   m.classList.remove('hidden');
@@ -4442,11 +4443,11 @@ async function syncDoConnect(){
     const res=await syncConnect(code);
     SYNC.err='';
     try{ toast(syncResultMsg(res)); }catch(e){}
-    openSync();
+    openSync(true);
   }catch(e){
     SYNC.err=SYNC_ERRTXT(e);
     try{ toast('연결하지 못했어요 · '+SYNC.err); }catch(e2){}
-    openSync();
+    openSync(true);
   }
 }
 async function syncDoNow(){
@@ -4455,7 +4456,7 @@ async function syncDoNow(){
   const res=await syncNow({manual:1});
   if(res&&res.ok){ SYNC.err=''; try{ toast(syncResultMsg(res)); }catch(e){} }
   else { SYNC.err=SYNC_ERRTXT(res&&(res.error||res.reason)); try{ toast(SYNC.err); }catch(e){} }
-  openSync();
+  openSync(true);
 }
 
 /* ---------------- 시작 ---------------- */
