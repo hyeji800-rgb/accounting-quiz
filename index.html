@@ -3211,6 +3211,10 @@ function costFlowHTML(){
   <div class="ugn">당기총제조비용(원가) = 직접재료비 + 직접노무비 + 제조간접비 → 재공품 → 완성되면 제품 → <b>팔린 만큼만</b> 매출원가. 왼쪽(제조원가명세서)과 오른쪽(재무제표)을 나누는 선이 제품 앞에 있어요.</div>
 </div>`;
 }
+/* ---- ⑤-b 전표 번호표 맨 앞: 접히는 유형·함정 정리(증빙 3열 표) ---- */
+function v3CollapseHTML(){
+  return `<details class="ug"><summary><span class="ar">▸</span>유형·함정 정리 — 매출·증빙·매입 3열 표<span class="mut">눌러서 펼치기</span></summary><div class="ugb">${v3TableHTML({jump:true})}</div></details>`;
+}
 /* ---- ⑥ 접히는 단원 핵심표 (기본 접힘) ---- */
 function unitNoteOf(u){ return THNOTES.filter(x=>x.u===u)[0]||null; }
 function unitDiagHTML(u,opt){
@@ -4174,7 +4178,7 @@ function viewVou(){
     <button class="selbar ${v.cls==='unit'?'on':''}" data-act="vou-cls" data-v="unit" aria-pressed="${v.cls==='unit'}">유형별</button>
     <button class="selbar ${v.cls==='round'?'on':''}" data-act="vou-cls" data-v="round" aria-pressed="${v.cls==='round'}">회차별</button>
   </div>`;
-  if(v.grid) return tabs+filt+diffChips_+clsRow+vouGridHTML();
+  if(v.grid) return tabs+filt+diffChips_+clsRow+v3CollapseHTML()+vouGridHTML();
   const it=vouCur();
   if(!it) return tabs+filt+diffChips_+clsRow+`<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
   const g=v.graded;
