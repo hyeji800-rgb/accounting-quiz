@@ -3567,7 +3567,8 @@ function viewTheory(){
       + (isWrongAns?`<div class="negexp"><b>바른 설명</b><span>${esc(q.fix||'')}</span></div>`:'');
   }).join('');
   const memoOn = !!(TH.star[q.id] || memoHas(TH,q.id));
-  return `${subs}${filterRow}${areaChips}${diffChips_}${clsRow}
+  /* 문제 화면에서는 번호표용 필터·분류 줄을 접어 두어 문제에 집중한다 */
+  return `${subs}
   <div class="qhead" style="margin-bottom:8px">
     <button class="back" data-act="th-list">‹ 번호표</button>
     <div class="l">${t.queue?esc(t.queueLabel||'관련 기출'):'기출'} · <span class="qnum">${ui.th.idx+1} / ${st.n}</span></div>
@@ -4213,7 +4214,7 @@ function viewVou(){
   const accBlock = !v.accOn
     ? `<button class="btn ghost block" style="margin-top:10px" data-act="vou-acc-open">🧾 계정과목도 맞춰보기</button>`
     : vouAccHTML(it);
-  return tabs+filt+diffChips_+clsRow+
+  return tabs+
   `<div class="qhead" style="margin-bottom:8px">
     <button class="back" data-act="vou-list">‹ 번호표</button>
     <div class="l">매입매출전표 · <span class="qnum">${ui.vou.idx+1} / ${st.n}</span></div>
