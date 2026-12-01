@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
 <title>혜지의 전산회계 1급</title>
-<meta name="app-build" content="v17-2026-12-01">
+<meta name="app-build" content="v18-2026-12-01">
 <script>try{var t=localStorage.getItem("jh_theme_v1");if(t==="light"){document.documentElement.className="light";document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1583,7 +1583,7 @@ function viewHome(){
       <div class="num">6</div><div class="tx"><b>장부조회 기출</b><small>제101~128회 ${LEDG.length}제 · 케이렙 메뉴판에서 장부 고르기</small></div><div class="go">›</div></button>
   </div>
   <div class="foot">학습 기록은 이 기기에 자동 저장됩니다</div>
-  <div class="ver">버전 : 261201.v17</div>`;
+  <div class="ver">버전 : 261201.v18</div>`;
 }
 function last10(){
   const out=[]; const names=['일','월','화','수','목','금','토'];
@@ -2069,11 +2069,28 @@ function lineHTML(side,i,l,locked){
     ${locked?'':`<button class="del" data-act="delline" data-side="${side}" data-i="${i}" aria-label="줄 삭제">×</button>`}
   </div>`;
 }
+/* v18: 차·대변 합계가 다르면 차액과 부족한 쪽을 함께 알려 준다.
+   예) 차변 100,000 / 대변 10,000 → `차액 90,000원 — 대변이 부족해요`
+   합계가 같거나(0/0 포함) 아직 아무것도 안 적었으면 기존 문구를 그대로 쓴다. */
+function sumStatusText(dsum,csum,locked){
+  const same = dsum>0 && dsum===csum;
+  if(same) return locked?'차변과 대변의 합계가 같습니다':'차변 = 대변, 채점할 수 있어요';
+  if(!(dsum>0) && !(csum>0)) return locked?'차변과 대변의 합계가 달라요':'차변과 대변의 합계가 같아야 해요';
+  const diff=Math.abs(dsum-csum);
+  return '차액 '+fmt(diff)+'원 — '+(dsum<csum?'차변이 부족해요':'대변이 부족해요');
+}
+/* v18: 오답으로 채점된 뒤에는 ‘다시 풀기’를 먼저 누르지 않아도 바로 입력칸을 고쳐
+   다시 채점할 수 있다. 정답을 맞혔거나 정답 보기로 열었을 때만 잠근다. */
+function solveEditable(){
+  if(!Q || Q.reveal) return false;
+  if(!Q.graded) return true;
+  return !!(Q.res && Q.res.ok===false);
+}
 function viewQuiz(){
   const p=cur();
   const dsum=Q.dr.reduce((s,l)=>s+num(l.v),0), csum=Q.cr.reduce((s,l)=>s+num(l.v),0);
   const same = dsum>0 && dsum===csum;
-  const locked=Q.graded||!!Q.reveal;
+  const locked=(Q.graded||!!Q.reveal) && !solveEditable();
   const gi = Q.queue? null : solveGroupOf(Q.idx);
   const qinfo = Q.queue?`${Q.qpos+1}/${Q.queue.length}`:(gi?`${gi.pos+1} / ${gi.g.items.length}`:`${Q.idx+1} / ${DATA[Q.mode].length}`);
   const qcap = Q.queue? (Q.qlabel||'세션') : (gi? gi.g.label : modeName(Q.mode));
@@ -2110,17 +2127,18 @@ function viewQuiz(){
     </div>
   </div>
   <div class="status ${same?'ok':''}" id="status">
-    <span>${locked?(same?'차변과 대변의 합계가 같습니다':'차변과 대변의 합계가 달라요'):(same?'차변 = 대변, 채점할 수 있어요':'차변과 대변의 합계가 같아야 해요')}</span>
+    <span>${sumStatusText(dsum,csum,locked)}</span>
     <span class="sum" id="sum">${fmt(dsum)} / ${fmt(csum)}</span>
   </div>
   ${!locked?`<div class="chips">${['현금','보통예금','외상매출금','외상매입금','받을어음','지급어음','미지급금','현금과부족'].map(a=>`<button class="chipbtn" data-act="chip" data-name="${a}">${a}</button>`).join('')}</div>`:''}
 
   ${Q.hint>0?`<div class="hint"><div class="t">힌트 ${Q.hint}단계</div><ol>${p.hints.slice(0,Q.hint).map(h=>`<li>${esc(h)}</li>`).join('')}</ol></div>`:''}
 
-  ${locked?resultHTML(p):`<div class="acts">
+  ${locked?'':`<div class="acts">
     <button class="btn ghost" data-act="hint" ${Q.hint>=3?'disabled':''}>${Q.hint?'힌트 '+(Q.hint)+'/3':'3단계 힌트'}</button>
-    <button class="btn" data-act="grade">채점하기</button>
-  </div>`+navSolve()}`;
+    <button class="btn" data-act="grade">${Q.graded?'다시 채점하기':'채점하기'}</button>
+  </div>`}
+  ${(Q.graded||Q.reveal)?resultHTML(p):navSolve()}`;
 }
 function prevOk(){
   if(!Q) return false;
@@ -2846,8 +2864,16 @@ function vouStats(){ const o=vouBuild(); let ok=0,done=0; o.forEach(i=>{const r=
 function vouWrongCount(){ return VOUCH.filter(x=>VQ.rec[x.id]&&!VQ.rec[x.id].ok).length; }
 function vouStarCount(){ return Object.keys(VQ.star).filter(k=>VQ.star[k]).length; }
 function vouTrapCount(){ return VOUCH.filter(x=>x.trap).length; }
+function vouWrongNow(it){ const v=ui.vou, r=it?VQ.rec[it.id]:null; return !!r && r.ok===false && !!v.graded && !v.reveal; }
+/* v18: 전표도 오답으로 채점된 뒤에는 다시 풀기 없이 유형·전자·분개를 고쳐 다시 채점할 수 있다 */
+function vouEditable(){
+  const it=vouCur(); const v=ui.vou;
+  if(!it||v.reveal) return false;
+  if(!v.graded) return true;
+  return vouWrongNow(it);
+}
 function vouGrade(){
-  const it=vouCur(), v=ui.vou; if(!it||v.graded) return;
+  const it=vouCur(), v=ui.vou; if(!it) return;
   if(v.selT==null||(it.e.length&&v.selE==null)||v.selB==null){
     toast(it.e.length?'유형·전자·분개 3가지를 모두 골라 주세요':'유형·분개 2가지를 모두 골라 주세요'); return;
   }
@@ -3096,13 +3122,17 @@ function viewVou(){
   const g=v.graded;
   const revealed=!g && !!v.reveal;
   const showAns=g||revealed;
+  const rec=VQ.rec[it.id];
+  const gradedOk=!!(rec&&rec.ok);
+  const editing = g && !revealed && !gradedOk;   /* v18: 오답 채점 직후에는 바로 고쳐 다시 채점 */
+  const lockChips = showAns && !editing;
   const chipRow=(opts,sel,act,isAns)=>opts.map(o=>{
     const val = act==='vou-t' ? String(o).split('.')[0] : o;
     const ans = isAns(val);
     let cls='chipbtn';
-    if(showAns){ if(ans) cls+=' good'; else if(val===sel&&!revealed) cls+=' bad'; else if(val===sel) cls+=' on'; }
+    if(lockChips){ if(ans) cls+=' good'; else if(val===sel&&!revealed) cls+=' bad'; else if(val===sel) cls+=' on'; }
     else if(val===sel) cls+=' on';
-    return `<button class="${cls}" data-act="${act}" data-v="${esc(val)}" ${showAns?'disabled':''}>${esc(o)}</button>`;
+    return `<button class="${cls}" data-act="${act}" data-v="${esc(val)}" ${lockChips?'disabled':''}>${esc(o)}</button>`;
   }).join('');
   const sales=it.to.filter(o=>parseInt(o,10)<50), buys=it.to.filter(o=>parseInt(o,10)>=50);
   const sub=t=>`<div style="font-size:10.5px;color:var(--link);font-weight:800;margin:6px 0 5px">${t}</div>`;
@@ -3111,7 +3141,8 @@ function viewVou(){
   const eChips=chipRow(['여','부'], v.selE, 'vou-e', val=>it.e.indexOf(val)>=0);
   const bChips=chipRow(['현금','외상','혼합','카드'], v.selB, 'vou-b', val=>it.b.indexOf(val)>=0);
   const ready = v.selT!=null && (it.e.length===0||v.selE!=null) && v.selB!=null;
-  const ok = showAns && it.tc.indexOf(v.selT)>=0 && (!it.e.length||it.e.indexOf(v.selE)>=0) && it.b.indexOf(v.selB)>=0;
+  const okNow = it.tc.indexOf(v.selT)>=0 && (!it.e.length||it.e.indexOf(v.selE)>=0) && it.b.indexOf(v.selB)>=0;
+  const ok = revealed ? okNow : (g ? gradedOk : okNow);
   const nav=`<div class="thnav">
     <button class="btn ghost" data-act="vou-prev">‹ 이전</button>
     ${showAns?`<button class="btn ghost" data-act="vou-retry">다시 풀기</button>`:`<button class="btn ghost" data-act="vou-answer">정답 보기</button>`}
@@ -3136,8 +3167,8 @@ function viewVou(){
     ${it.e.length?`<div class="vgrp"><div class="vgrph">② 전자 여부</div><div class="vchips">${eChips}</div></div>`:''}
     <div class="vgrp"><div class="vgrph">③ 분개구분</div><div class="vchips">${bChips}</div></div>
     ${!showAns?`<div style="margin-top:10px">${accBlock}</div>`:''}
-    ${!showAns?`<div class="acts" style="grid-template-columns:1fr">
-      <button class="btn" data-act="vou-grade" ${ready?'':'disabled'}>채점하기</button></div>`:''}
+    ${(!showAns||editing)?`<div class="acts" style="grid-template-columns:1fr">
+      <button class="btn" data-act="vou-grade" ${ready?'':'disabled'}>${editing?'다시 채점하기':'채점하기'}</button></div>`:''}
     ${showAns?`<div class="thres ${ok?'good':'bad'}">${revealed?'정답 보기 · ':''}${ok?'정답이에요!':'정답과 달라요 · 아래 해설을 확인하세요'}</div>`:''}
   </div>
   ${showAns?`<div class="ttl">정답 · 해설</div>
@@ -3357,9 +3388,9 @@ document.addEventListener('click',e=>{
   /* 매입매출전표 */
   if(act==='vou-filter'){ ui.vou.filter=el.dataset.v; vouBuild(true); render(); window.scrollTo({top:0}); return; }
   if(act==='vou-diff'){ ui.vou.diff=el.dataset.v; vouBuild(true); render(); window.scrollTo({top:0}); return; }
-  if(act==='vou-t'){ if(!ui.vou.graded){ ui.vou.selT=el.dataset.v; render(); } return; }
-  if(act==='vou-e'){ if(!ui.vou.graded){ ui.vou.selE=el.dataset.v; render(); } return; }
-  if(act==='vou-b'){ if(!ui.vou.graded){ ui.vou.selB=el.dataset.v; render(); } return; }
+  if(act==='vou-t'){ if(vouEditable()){ ui.vou.selT=el.dataset.v; render(); } return; }
+  if(act==='vou-e'){ if(vouEditable()){ ui.vou.selE=el.dataset.v; render(); } return; }
+  if(act==='vou-b'){ if(vouEditable()){ ui.vou.selB=el.dataset.v; render(); } return; }
   if(act==='vou-hint'){ ui.vou.hint=!ui.vou.hint; render(); return; }
   if(act==='vou-grade'){ vouGrade(); return; }
   if(act==='vou-next'){ vouGo(1); return; }
@@ -3709,9 +3740,9 @@ document.addEventListener('click',e=>{
   if(act==='sq-side'){ if(!ui.sq.checked){ ui.sq.s=el.dataset.v; sqCheck(); } return; }
   if(act==='sq-next'){ sqNext(); return; }
   if(act==='export'){
-    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v17',
+    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v18',
       th:TH,ck:CK,note:NOTE,ac:AC,vq:VQ,lq:LQ,tq:TQ,sq:{best:SQBEST,star:SQSTAR,rec:SQREC},pr:{rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star},
-      exportedAt:new Date().toISOString(),build:'v17-2026-12-01'};
+      exportedAt:new Date().toISOString(),build:'v18-2026-12-01'};
     const blob=new Blob([JSON.stringify(dump,null,1)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='전산회계-학습기록-'+todayKey()+'.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -3800,7 +3831,7 @@ document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='vowIn'){ S.vow=t.value.slice(0,80); save(); return; }
   if(t.id==='acqIn'){ ui.acct.ans=t.value; return; }
-  if(!t.matches||!t.matches('input[data-side]')||!Q||Q.graded) return;
+  if(!t.matches||!t.matches('input[data-side]')||!solveEditable()) return;
   const side=t.dataset.side, i=+t.dataset.i, f=t.dataset.f;
   let v=t.value;
   if(f==='v'){ const digits=v.replace(/[^\d]/g,''); v=digits; t.value=digits?fmt(digits):''; }
@@ -3817,8 +3848,8 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('focusin',e=>{
   const t=e.target;
-  if(t.matches('input.acc')&&Q&&!Q.graded){ Q.lastFocus={side:t.dataset.side,i:+t.dataset.i}; showAC(t,t.dataset.side,+t.dataset.i); }
-  else if(t.matches('input.pty')&&Q&&!Q.graded){ showPTY(t,t.dataset.side,+t.dataset.i); }
+  if(t.matches('input.acc')&&solveEditable()){ Q.lastFocus={side:t.dataset.side,i:+t.dataset.i}; showAC(t,t.dataset.side,+t.dataset.i); }
+  else if(t.matches('input.pty')&&solveEditable()){ showPTY(t,t.dataset.side,+t.dataset.i); }
 });
 document.addEventListener('keydown',e=>{
   const t=e.target;
@@ -3849,7 +3880,7 @@ document.addEventListener('keydown',e=>{
     acIdx=0; acTouched=false; return;
   }
   /* 금액: 차=대가 맞으면 채점, 아니면 다음 줄 계정과목으로 */
-  if(Q && !Q.graded){
+  if(solveEditable()){
     const dsum=Q.dr.reduce((s,l)=>s+num(l.v),0), csum=Q.cr.reduce((s,l)=>s+num(l.v),0);
     if(dsum>0 && dsum===csum){ if(typeof gradeNow==='function') gradeNow(); return; }
   }
@@ -3895,7 +3926,7 @@ function updateTotals(){
   const st=document.getElementById('status');
   if(st){
     st.classList.toggle('ok',same);
-    st.firstElementChild.textContent=same?'차변 = 대변, 채점할 수 있어요':'차변과 대변의 합계가 같아야 해요';
+    st.firstElementChild.textContent=sumStatusText(dsum,csum,false);
     document.getElementById('sum').textContent=fmt(dsum)+' / '+fmt(csum);
   }
 }
