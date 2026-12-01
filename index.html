@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
 <title>혜지의 전산회계 1급</title>
-<meta name="app-build" content="v22-2026-12-02">
+<meta name="app-build" content="v23-2026-12-02">
 <script>try{var t=localStorage.getItem("jh_theme_v1");if(t==="light"){document.documentElement.className="light";document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1316,6 +1316,37 @@ html.light #pinbar{background:#fff;border-color:#dde5ee}
 html.light .pinm{color:#243546}
 html.light .bmfab{background:#eef4fb;border-color:#cfe0f2;color:#2f6fd0}
 html.light .bmempty{color:#63737f;border-color:#dbe3ec}
+
+/* ── v23 · 스피드 정답 이유 · 기출 점프 · 계정 검색 ── */
+.hl:not(.on){position:relative;min-width:62px;display:inline-block;min-height:15px}
+.hl:not(.on)::after{content:'탭해서 확인';position:absolute;left:6px;top:0;font-size:10px;font-weight:700;color:#6f8499;letter-spacing:-.02em}
+html.light .hl:not(.on)::after{color:#8b9bab}
+.sqwhy{margin-top:8px;font-size:12.5px;line-height:1.6;color:#c9dcef;background:rgba(29,111,243,.08);border:1px solid rgba(29,111,243,.25);border-radius:11px;padding:8px 11px}
+.sqwhy b{color:#8fc0f5}
+html.light .sqwhy{color:#2a3b4d;background:#eef4fb;border-color:#d5e4f4}
+html.light .sqwhy b{color:#1d4ed8}
+.sqtoprow{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:2px}
+.sqmini{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid #2b3b4e;background:#131e29;color:#8fa9c2}
+.sqmini.on{background:rgba(29,111,243,.16);border-color:#2f6fd0;color:#bfd9ff}
+html.light .sqmini{background:#f2f6fa;border-color:#dde5ee;color:#5a6e83}
+html.light .sqmini.on{background:#e8f1fd;border-color:#2f6fd0;color:#1d4ed8}
+.ansinline{display:flex;justify-content:center;margin:2px 0 8px}
+.ansinline button{font-size:11.5px;font-weight:800;color:#9fc6f5;background:none;border:1px dashed #2f4a68;border-radius:999px;padding:5px 13px}
+.jumpbtn{width:100%;margin-top:9px;font-size:12.5px;font-weight:800;padding:10px 8px;border-radius:11px;border:1px solid #2f6fd0;background:rgba(29,111,243,.12);color:#bfd9ff}
+.jumpbtn:active{transform:scale(.99)}
+html.light .jumpbtn{background:#eaf2fd;border-color:#2f6fd0;color:#1d4ed8}
+.accsearch{width:100%;box-sizing:border-box;background:#0e1620;border:1px solid #24344a;border-radius:11px;color:#e9eef5;font-size:13px;font-weight:700;padding:9px 11px;margin-bottom:7px;font-family:inherit}
+.accsearch:focus{outline:none;border-color:#2f6fd0}
+html.light .accsearch{background:#fff;border-color:#dde5ee;color:#1d2b3a}
+.accprog{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:#8fa9c2;margin:2px 0 9px}
+.accprog .bar{flex:1;height:6px;border-radius:999px;background:#1b2735;overflow:hidden}
+.accprog .bar i{display:block;height:100%;background:#2f6fd0;border-radius:999px}
+html.light .accprog{color:#5a6e83}
+html.light .accprog .bar{background:#e9eef5}
+.actjump{flex:none;font-size:10.5px;font-weight:800;color:#8fb8ee;background:none;border:1px solid #26374a;border-radius:8px;padding:3px 7px;white-space:nowrap}
+.accrow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-start}
+.accrow .accn{flex:1;min-width:0}
+.accrow .prow{flex:1 1 100%}
 </style>
 </head>
 <body>
@@ -1464,7 +1495,7 @@ let TH = {star:{}, rec:{}};
 let CK = {f:{}, n:{}, sf:{}, sn:{}};
 let NOTE = {star:{}};
 let ui = {tab:'home', pairOpen:{}, elem:{i:0,ans:null,score:0,total:0}, starter:null,
-  acct:{sub:'cards', cardtab:'all', filter:'전체', fq:'전체', pool:[], pos:0, ans:'', checked:null, hint:false, reveal:false, fqOpen:false},
+  acct:{sub:'cards', cardtab:'all', filter:'전체', fq:'전체', pool:[], pos:0, ans:'', checked:null, hint:false, reveal:false, fqOpen:false, q:''},
   learn:{sub:'concept'}, basics:'learn', pinOpen:true,
   th:{sub:'quiz', scope:'unit', unit:'전체', round:128, idx:0, sel:null, onlyWrong:false, onlyStar:false, order:[], label:'', diff:'전체', hint:false, reveal:false, chipOpen:null, grid:false, cls:'diff', queue:null, queueLabel:''},
   note:{open:{}, onlyStar:false},
@@ -1477,7 +1508,7 @@ let ui = {tab:'home', pairOpen:{}, elem:{i:0,ans:null,score:0,total:0}, starter:
   ledg:{idx:0, filter:'전체', diff:'전체', cat:'전체', hint:false, sel:null, order:[], reveal:false, chipOpen:null},
   pair:{mode:'list', pair:null, order:[], pos:0, sel:null, checked:null, right:0, tries:0},
   report:{catOpen:false},
-  sq:{order:[], pos:0, e:null, s:null, checked:null, streak:0, filter:'전체', reveal:false},
+  sq:{order:[], pos:0, e:null, s:null, checked:null, streak:0, filter:'전체', reveal:false, auto:false},
   pos:{th:{},calc:{},vou:{},ledg:{}}};
 /* 파트별 '풀던 위치' 저장 — 탭을 다녀와도 같은 문제가 열린다 */
 function posKey(o){ return String(o===undefined||o===null?'':o); }
@@ -1846,7 +1877,7 @@ function acctCur(){
 function normAcct(s){return String(s==null?'':s).replace(/[\s㈜]/g,'').replace(/\([^)]*\)/g,'').replace(/주\)/g,'').toLowerCase();}
 
 /* ---------------- 8요소 스피드 퀴즈 ---------------- */
-let SQBEST = 0, SQSTAR = {}, SQREC = {};
+let SQBEST = 0, SQSTAR = {}, SQREC = {}, SQ_AUTO_T = null;
 const SQKEY = 'jh_sq_v1';
 const ELEMNAMES = ['자산','자본','부채','수익','비용'];
 function loadSQ(){try{const r=localStorage.getItem(SQKEY);if(r){const o=JSON.parse(r);SQBEST=o.best||0;SQSTAR=(o.star&&typeof o.star==='object')?o.star:{};SQREC=(o.rec&&typeof o.rec==='object')?o.rec:{};}}catch(e){}}
@@ -1891,7 +1922,7 @@ function sqCheck(){
     if(s.streak>SQBEST){SQBEST=s.streak;}
     saveSQ();
     render();
-    setTimeout(()=>{ if(ui.sq.checked==='ok') sqNext(); }, 750);
+    if(s.auto) SQ_AUTO_T=setTimeout(()=>{ SQ_AUTO_T=null; if(ui.sq.checked==='ok') sqNext(); }, 900);
   } else {
     s.checked='bad'; s.streak=0;
     if(k) SQREC[k]={ok:false};
@@ -2007,7 +2038,7 @@ function viewHome(){
       <div class="num">5</div><div class="tx"><b>실기 · 장부조회</b><small>제101~128회 ${LEDG.length}제 · 케이렙 메뉴판에서 장부 고르기</small></div><div class="go">›</div></button>
   </div>
   <div class="foot">학습 기록은 이 기기에 자동 저장됩니다</div>
-  <div class="ver">버전 : 261202.v22</div>`;
+  <div class="ver">버전 : 261202.v23</div>`;
 }
 function last10(){
   const out=[]; const names=['일','월','화','수','목','금','토'];
@@ -2085,9 +2116,11 @@ function viewSpeedQuiz(){
   <div class="sqcard">
     <div class="sqtop"><span class="sqstreak">🔥 ${s.streak}연승</span><span class="sqbest">최고 ${SQBEST}연승</span>
       <button class="accstar ${SQSTAR[k]?'on':''}" data-act="sq-star" aria-label="별표">${SQSTAR[k]?'⭐':'⭐'}</button></div>
+    <div class="sqtoprow"><button class="sqmini ${s.auto?'on':''}" data-act="sq-auto">자동 넘김 ${s.auto?'켜짐':'꺼짐'}</button></div>
     <div class="sqacct">${esc(q.q)}</div>
     ${q.ex?`<div class="sqex">예) ${esc(q.ex)}</div>`:''}
     <div class="sqask">어느 요소이고, 차변일까요 대변일까요?</div>
+    ${showAns?'':`<div class="ansinline"><button data-act="sq-answer">정답 보기</button></div>`}
     <div class="sqelems">${ELEMNAMES.map(e=>{
       const cls=showAns?(e===q.e?'ok':(s.e===e&&!revealed?'no':'')):(s.e===e?'sel':'');
       return `<button class="sqbtn ${cls}" data-act="sq-elem" data-v="${e}" ${showAns?'disabled':''}>${e}</button>`;
@@ -2096,7 +2129,9 @@ function viewSpeedQuiz(){
       <button class="sqbtn side dr ${showAns?(q.side==='차변'?'ok':(s.s==='차변'&&!revealed?'no':'')):(s.s==='차변'?'sel':'')}" data-act="sq-side" data-v="차변" ${showAns?'disabled':''}>차변 (Dr)</button>
       <button class="sqbtn side cr ${showAns?(q.side==='대변'?'ok':(s.s==='대변'&&!revealed?'no':'')):(s.s==='대변'?'sel':'')}" data-act="sq-side" data-v="대변" ${showAns?'disabled':''}>대변 (Cr)</button>
     </div>
-    ${ok?`<div class="sqres good">정답! <b>${q.e} · ${q.side}</b></div>`:''}
+    ${ok?`<div class="sqres good">정답! <b>${q.e} · ${q.side}</b>
+      <div class="rx">${esc(q.why)}</div>
+    </div>`:''}
     ${bad?`<div class="sqres bad">
       <div>정답은 <b>${q.e} · ${q.side}</b></div>
       <div class="rx">${esc(q.why)}</div>
@@ -2105,10 +2140,13 @@ function viewSpeedQuiz(){
       <div>정답은 <b>${q.e} · ${q.side}</b> · 이번 풀이는 기록에 남지 않아요</div>
       <div class="rx">${esc(q.why)}</div>
     </div>`:''}
+    ${showAns?(()=>{const jl=accJumpList(q.n);
+      return jl.length?`<button class="jumpbtn" data-act="sq-jump">이 계정이 나온 실제 기출 풀기 (${jl.length}) →</button>`:
+      `<div class="foot" style="margin-top:8px">이 계정이 나온 분개 기출은 아직 없어요</div>`;})():''}
   </div>
   ${nav}
   ${statLine(st)}
-  <div class="foot">요소와 차·대변을 모두 고르면 바로 채점됩니다 · 맞히면 연승이 올라가고 자동으로 다음 문제로 넘어갑니다</div>`;
+  <div class="foot">요소와 차·대변을 모두 고르면 바로 채점됩니다 · 정답이면 이유를 읽고 <b>다음 ›</b>을 눌러요 (자동 넘김은 위에서 켤 수 있어요)</div>`;
 }
 
 /* ---------------- 계정과목 (깜빡이 암기 · 입력 퀴즈) ---------------- */
@@ -2151,27 +2189,34 @@ function viewAcctCards(){
       </div>`).join('')}
     <div class="hlnote">깜빡이 부분을 누르면 설명이 나타납니다. 시험 전날에는 가린 채로 한 번 훑어보세요.</div>`;
   }
+  const skey=normAcct(a.q||'');
+  const shown=skey?list.filter(i=>normAcct(ACCTQ[i].n).indexOf(skey)>=0):list;
+  const seenN=shown.filter(i=>!!ui.pairOpen['q'+i]).length;
   const groups={};
-  list.forEach(i=>{const q=ACCTQ[i];const k=q.e+'|'+q.s;(groups[k]=groups[k]||[]).push(i);});
+  shown.forEach(i=>{const q=ACCTQ[i];const k=q.e+'|'+q.s;(groups[k]=groups[k]||[]).push(i);});
   const keys=Object.keys(groups);
   return tabs + `
   <div class="chips filterchips">${filt.map(f=>`<button class="chipbtn ${a.filter===f?'on':''}" data-act="acct-filter" data-v="${f}">${f==='오답'?`오답 (${wcnt})`:f}</button>`).join('')}</div>
   <h2 class="sec">핵심 계정 암기 <span class="mut">${a.filter==='전체'?'전체':a.filter} ${list.length}개</span></h2>
+  <input class="accsearch" id="acctSearch" data-f="acctq" value="${esc(a.q||'')}" placeholder="계정 이름 검색 (예: 대손, 선급)" autocomplete="off">
   <div class="btnrow" style="margin-bottom:6px">
-    <button class="btn sm ghost" data-act="mask-all" data-v="${list.every(i=>ui.pairOpen['q'+i])?'hide':'show'}">${list.every(i=>ui.pairOpen['q'+i])?'전체 가리기':'모두 보기'}</button>
+    <button class="btn sm ghost" data-act="acct-all" data-v="hide">전부 가리기</button>
+    <button class="btn sm ghost" data-act="acct-all" data-v="show">전부 보기</button>
   </div>
+  <div class="accprog"><span id="acctProg">확인 ${seenN} / ${shown.length}</span><span class="bar"><i style="width:${shown.length?Math.round(seenN/shown.length*100):0}%"></i></span></div>
   ${keys.map(k=>{
     const pos=k.indexOf('|');const e=k.slice(0,pos);const s=k.slice(pos+1);const arr=groups[k];
     return `<div class="dsec">
       <div class="dhead"><span class="ebadge ${elemCls(e)}">${e}</span><span class="dname">${s}</span><span class="dcount">${arr.length}개</span></div>
       ${arr.map(i=>{
         const q=ACCTQ[i];const on=!!ui.pairOpen['q'+i];
-        return `<div class="accrow"><div class="accn">${esc(q.n)}</div>
+        return `<div class="accrow" data-accn="${esc(q.n)}"><div class="accn">${esc(q.n)}</div>
+          <button class="actjump" data-act="acc-jump" data-n="${esc(q.n)}">기출 →</button>
           <div class="prow"><b>설명</b><span class="hl ${on?'on':''}" data-act="hl" data-k="q${i}">${esc(q.d.replace(/\*\*/g,''))}</span></div></div>`;
       }).join('')}
     </div>`;
   }).join('')}
-  <div class="hlnote">깜빡이 부분을 누르면 설명이 나타납니다. 시험 전날에는 가린 채로 한 번 훑어보세요.</div>`;
+  <div class="hlnote">가려진 칸을 <b>탭하면 확인</b>되고, 본 개수는 위 진행 표시에 쌓여요. 시험 전날에는 가린 채로 한 번 훑어보세요.</div>`;
 }
 
 function viewAcctQuiz(){
@@ -2220,6 +2265,31 @@ function viewAcctQuiz(){
   ${(!a.checked&&!revealed)?`<button class="btn ghost block" style="margin-top:10px" data-act="acq-hint">${a.hint?'초성 힌트 접기':'초성 힌트 보기'}</button>`:''}
   ${(!a.checked&&!revealed&&a.hint)?`<div class="acqhint">힌트: ${esc(chosung(q.n))}</div>`:''}
   <div class="foot">맞히면 자동 다음 · 틀리면 해설 보고 넘어가요 · 빈도 배지는 제101~128회 기출에서 이 계정이 나온 회차 수예요</div>`;
+}
+
+/* ---------------- v23 · 계정 → 실제 분개·결산 기출로 점프 ---------------- */
+function accJumpList(name){
+  const key=normAcct(name); if(!key) return [];
+  const out=[];
+  ['general','closing'].forEach(m=>{
+    (DATA[m]||[]).forEach((it,i)=>{
+      const all=[].concat(it.dr||[],it.cr||[]);
+      const hit=all.some(r=>{
+        const k=normAcct(r[0]);
+        return k&&(k===key||k.indexOf(key)===0||key.indexOf(k)===0);
+      });
+      if(hit) out.push({m,i});
+    });
+  });
+  return out;
+}
+function jumpItems(q,label){
+  if(!q||!q.length) return;
+  const p=queueFirstUnsolved(q);
+  const first=q[p]||q[0];
+  ui.tab='solve'; ui.fav.grid=false;
+  openQuiz(first.m, first.i, q, p, label||'관련 기출');
+  try{ window.scrollTo({top:0}); }catch(e){}
 }
 /* ---------------- 13쌍 풀이 기록 (v11) ---------------- */
 const PAIRKEY='jh_pair_v1';
@@ -4691,6 +4761,19 @@ function render(){
 /* ---------------- 이벤트 ---------------- */
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(t&&t.id==='acctSearch'){
+    ui.acct.q=t.value||'';
+    const key=normAcct(t.value);
+    let n=0, seen=0;
+    document.querySelectorAll('.accrow[data-accn]').forEach(r=>{
+      const ok=!key||normAcct(r.dataset.accn).indexOf(key)>=0;
+      r.style.display=ok?'':'none';
+      if(ok){ n++; const hl=r.querySelector('.hl'); if(hl&&hl.classList.contains('on')) seen++; }
+    });
+    const p=document.querySelector('#acctProg'); if(p) p.textContent='확인 '+seen+' / '+n;
+    const bar=document.querySelector('.accprog .bar i'); if(bar) bar.style.width=(n?Math.round(seen/n*100):0)+'%';
+    return;
+  }
   if(!t||!t.dataset||!t.dataset.bmNote) return;
   const it=bmFind(t.dataset.bmNote); if(!it) return;
   it.note=String(t.value||''); it.at=Date.now(); bmScheduleSave();
@@ -4711,6 +4794,12 @@ document.addEventListener('click',e=>{
   if(act==='sq-star'){ const k=sqKeyCur(); if(!k) return; SQSTAR[k]=SQSTAR[k]?0:1; saveSQ(); render(); return; }
   if(act==='sq-prev'){ sqPrev(); return; }
   if(act==='sq-answer'){ ui.sq.reveal=true; render(); return; }
+  if(act==='sq-auto'){ ui.sq.auto=!ui.sq.auto; if(!ui.sq.auto && SQ_AUTO_T){ clearTimeout(SQ_AUTO_T); SQ_AUTO_T=null; } render(); toast(ui.sq.auto?'정답이면 0.9초 뒤 자동으로 넘어가요':'정답 이유를 읽고 직접 다음을 눌러요'); return; }
+  if(act==='sq-jump'){ const q=sqCur(); if(!q) return; const jl=accJumpList(q.n); if(!jl.length){ toast('이 계정이 나온 분개 기출이 없어요'); return; } jumpItems(jl, q.n+' 기출'); return; }
+  if(act==='acc-jump'){ const nm=el.dataset.n||''; const jl=accJumpList(nm); if(!jl.length){ toast(nm+' 계정이 나온 분개 기출이 없어요'); return; } jumpItems(jl, nm+' 기출'); return; }
+  if(act==='acct-all'){ const show=el.dataset.v==='show'; const sk=normAcct(ui.acct.q||'');
+    acctList().forEach(i=>{ if(!sk||normAcct(ACCTQ[i].n).indexOf(sk)>=0) ui.pairOpen['q'+i]=show; });
+    render(); toast(show?'설명을 모두 폈어요':'설명을 모두 가렸어요 — 탭하면 확인'); return; }
   if(act==='sq-retry'){ ui.sq.e=null; ui.sq.s=null; ui.sq.checked=null; ui.sq.reveal=false; render(); return; }
   if(act==='pair-all'){
     const ord=PAIRQ.map((x,i)=>i); /* v11: 번호표가 흔들리지 않도록 쌍 순서 그대로 1~69 */
@@ -5040,9 +5129,9 @@ document.addEventListener('click',e=>{
   if(act==='sq-side'){ if(!ui.sq.checked){ ui.sq.s=el.dataset.v; sqCheck(); } return; }
   if(act==='sq-next'){ sqNext(); return; }
   if(act==='export'){
-    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},bm:S.bm||[],bmDel:S.bmDel||{},examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v22',
+    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},bm:S.bm||[],bmDel:S.bmDel||{},examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v23',
       th:TH,ck:CK,note:NOTE,ac:AC,vq:VQ,lq:LQ,tq:TQ,sq:{best:SQBEST,star:SQSTAR,rec:SQREC},pr:{rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star},
-      exportedAt:new Date().toISOString(),build:'v22-2026-12-02'};
+      exportedAt:new Date().toISOString(),build:'v23-2026-12-02'};
     const blob=new Blob([JSON.stringify(dump,null,1)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='전산회계-학습기록-'+todayKey()+'.json'; a.click(); URL.revokeObjectURL(a.href);
