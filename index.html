@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
 <title>혜지의 전산회계 1급</title>
-<meta name="app-build" content="v19-2026-12-01">
+<meta name="app-build" content="v20-2026-12-02">
 <script>try{var t=localStorage.getItem("jh_theme_v1");if(t==="light"){document.documentElement.className="light";document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1086,6 +1086,20 @@ html.light .ln .amt,html.light .ln .acc,html.light .ln .pty{background:#f7fafd}
 .cellsub.d-basic{color:#4ade80}
 .cellsub.d-mid{color:#fbbf24}
 .cellsub.d-hard{color:#c084fc}
+/* ── v20: ⭐ 모아풀기 번호표 ── */
+.favempty{color:#8fa0b3;font-size:12.5px;line-height:1.75;text-align:center;padding:22px 8px;font-weight:700}
+:where(html.light) .favempty{color:#5c6c7e}
+/* ── v20: ⭐ 문제 내 메모 ── */
+.memo{margin-top:10px;background:#101a24;border:1px solid #2a3a4c;border-radius:12px;padding:9px 11px}
+.memoh{display:flex;align-items:baseline;gap:6px;font-size:11.5px;font-weight:800;color:#fbbf24}
+.memoh small{color:#7f93a9;font-weight:700;font-size:10.5px}
+.memoin{width:100%;margin-top:6px;background:#0e1620;border:1px solid #2a3646;border-radius:9px;color:var(--txt);font-size:12.5px;line-height:1.55;padding:8px;resize:vertical;min-height:46px;max-height:160px;font-family:inherit;box-sizing:border-box}
+.memoin:focus{outline:none;border-color:var(--blue-l);box-shadow:0 0 0 2px rgba(77,151,255,.16)}
+.memof{font-size:10.5px;color:#6f8299;margin-top:4px}
+.cellmemo{position:absolute;top:0;left:1px;font-size:8px;line-height:1;pointer-events:none}
+:where(html.light) .memo{background:#eef2f7;border-color:#dee5ec}
+:where(html.light) .memoin{background:#f7fafd;border-color:#d7e0ea}
+:where(html.light) .memof{color:#7b8b9c}
 :where(html.light) .cellsub{color:#5c6c7e}
 :where(html.light) .cellsub.d-basic{color:#15803d}
 :where(html.light) .cellsub.d-mid{color:#b45309}
@@ -1288,7 +1302,7 @@ const PAIRS = [
 const PAIRQ =[{"p":0,"q":"09월 18일 ㈜강남에 지급하여야 하는 ○○ 2,500,000원 중 1,300,000원은 3개월 만기 약속어음을 발행하여 지급하고, 나머지는 면제받았다.","o":["매입할인","채무면제이익"],"a":1,"src":"제101회 4번","why":"우대","j":{"dr":[["외상매입금","㈜강남",2500000]],"cr":[["지급어음","㈜강남",1300000],["채무면제이익","",1200000]]}},{"p":0,"q":"10월 18일 대표이사로부터 차입한 잔액 19,500,000원에 대하여 채무를 면제받았다(해당 차입금은 단기차입금으로 계상되어 있다).","o":["매입할인","채무면제이익"],"a":1,"src":"제106회 7번","why":"우대","j":{"dr":[["단기차입금","대표이사",19500000]],"cr":[["채무면제이익","",19500000]]}},{"p":0,"q":"09월 02일 대주주인 전마나 씨로부터 차입한 단기차입금 20,000,000원 중 15,000,000원은 보통예금 계좌에서 이체하여 상환하고, 나머지 금액은 면제받기로 하였다.","o":["매입할인","채무면제이익"],"a":1,"src":"제109회 5번","why":"우대","j":{"dr":[["단기차입금","전마나",20000000]],"cr":[["보통예금","",15000000],["채무면제이익","",5000000]]}},{"p":0,"q":"07월 28일 거래처 ㈜경재전자의 ○○ 2,300,000원 중 2,000,000원은 당사에서 어음을 발행하여 지급하고 나머지는 면제받았다.","o":["매입할인","채무면제이익"],"a":1,"src":"제115회 4번","why":"우대","j":{"dr":[["외상매입금","㈜경재전자",2300000]],"cr":[["지급어음","㈜경재전자",2000000],["채무면제이익","",300000]]}},{"p":0,"q":"11월 14일 꼬마저축은행으로부터 차입한 장기차입금 20,000,000원 중 15,000,000원은 보통예금으로 상환하였고, 나머지 5,000,000원은 채무를 면제받았다.","o":["매입할인","채무면제이익"],"a":1,"src":"제124회 8번","why":"우대","j":{"dr":[["장기차입금","꼬마저축은행",20000000]],"cr":[["보통예금","",15000000],["채무면제이익","",5000000]]}},{"p":1,"q":"07월 30일 제품을 판매하고 ㈜초코로부터 받은 약속어음 5,000,000원을 만기가 도래하기 전에 보람은행에 할인하고, 할인료 30,000원을 차감한 후 보통예금 계좌로 입금되었다(단, 매각거래로 처리한다).","o":["매출할인","매출채권처분손실"],"a":1,"src":"제103회 4번","why":"어음","j":{"dr":[["보통예금","",4970000],["매출채권처분손실","",30000]],"cr":[["받을어음","㈜초코",5000000]]}},{"p":1,"q":"09월 30일 ㈜창창기계산업에 9월 20일 제품을 판매하고 발생한 ○○ 10,000,000원을 약정기일보다 10일 빠르게 회수하여 ○○의 3%를 할인해 주었다. 대금은 보통예금 계좌에 입금되었다.","o":["매출할인","매출채권처분손실"],"a":0,"src":"제105회 5번","why":"빠르게 회수","j":{"dr":[["보통예금","",9700000],["매출할인","",300000]],"cr":[["외상매출금","㈜창창기계산업",10000000]]}},{"p":1,"q":"10월 05일 제품을 판매하고 ㈜영춘으로부터 받은 받을어음 5,000,000원을 만기 이전에 주거래은행인 토스뱅크에 할인하고, 할인료 55,000원을 차감한 나머지 금액을 보통예금 계좌로 입금받았다. 단, 어음의 할인은 매각거래에 해당한다.","o":["매출할인","매출채권처분손실"],"a":1,"src":"제110회 6번","why":"어음","j":{"dr":[["보통예금","",4945000],["매출채권처분손실","",55000]],"cr":[["받을어음","㈜영춘",5000000]]}},{"p":1,"q":"08월 30일 자금 부족으로 인하여 ㈜재원에 대한 받을어음 50,000,000원을 만기일 전에 은행에서 할인받고, 할인료 5,000,000원을 차감한 잔액이 보통예금 계좌로 입금되었다(단, 본 거래는 매각거래이다).","o":["매출할인","매출채권처분손실"],"a":1,"src":"제114회 6번","why":"어음","j":{"dr":[["보통예금","",45000000],["매출채권처분손실","",5000000]],"cr":[["받을어음","㈜재원",50000000]]}},{"p":1,"q":"08월 05일 회사는 운영자금 문제를 해결하기 위해서, 보유 중인 ㈜기경상사의 받을어음 1,000,000원을 한국은행에 할인하였으며 할인료 260,000원을 공제하고 보통예금 계좌로 입금받았다(단, 매각거래로 간주한다).","o":["매출할인","매출채권처분손실"],"a":1,"src":"제116회 4번","why":"어음","j":{"dr":[["보통예금","",740000],["매출채권처분손실","",260000]],"cr":[["받을어음","㈜기경상사",1000000]]}},{"p":1,"q":"11월 20일 보유 중인 ㈜아름전자의 받을어음 5,000,000원을 하나은행에 할인하였으며 할인료 75,000원을 공제하고 보통예금 계좌로 입금받았다. 단, 매각거래로 간주한다.","o":["매출할인","매출채권처분손실"],"a":1,"src":"제122회 9번","why":"어음","j":{"dr":[["보통예금","",4925000],["매출채권처분손실","",75000]],"cr":[["받을어음","㈜아름전자",5000000]]}},{"p":2,"q":"09월 30일 ㈜창창기계산업에 9월 20일 제품을 판매하고 발생한 ○○ 10,000,000원을 약정기일보다 10일 빠르게 회수하여 ○○의 3%를 할인해 주었다. 대금은 보통예금 계좌에 입금되었다.","o":["외상매입금","미지급금","외상매출금","미수금"],"a":2,"src":"제105회 5번","why":"외상","j":{"dr":[["보통예금","",9700000],["매출할인","",300000]],"cr":[["외상매출금","㈜창창기계산업",10000000]]}},{"p":2,"q":"12월 28일 사무실에서 사용할 비품으로 공기청정기를 구입하고 구입대금은 신용카드로 결제하였다(카드대금은 ○○ 계정을 사용할 것) ㆍ[증빙] ㈜윤서전자 공기청정기(25평형) 3,000,000원, 씨티카드 결제","o":["외상매입금","미지급금","외상매출금","미수금"],"a":1,"src":"제101회 8번","why":"카드","j":{"dr":[["비품","",3000000]],"cr":[["미지급금","씨티카드",3000000]]}},{"p":2,"q":"11월 30일 해외거래처인 ACE에 수출(선적일：11월 1일)한 제품에 대한 ○○ $2,000를 회수하였다. 외화로 회수한 ○○은 즉시 원화로 환전하여 당사 보통예금 계좌에 입금하였다.","o":["외상매입금","미지급금","외상매출금","미수금"],"a":2,"src":"제102회 9번","why":"외상","j":{"dr":[["보통예금","",2300000]],"cr":[["외상매출금","ACE",2200000],["외환차익","",100000]],"n":"선적일 1,100원/$ · 회수일 1,150원/$ → $2,000 × 1,150원 = 2,300,000원"}},{"p":2,"q":"11월 05일 ㈜다원의 제품매출 외상대금 4,000,000원 중 3,000,000원은 동점 발행 약속어음으로 받고, 1,000,000원은 금전소비대차계약(1년 대여)으로 전환하였다.","o":["외상매입금","미지급금","외상매출금","미수금"],"a":2,"src":"제107회 8번","why":"외상","j":{"dr":[["받을어음","㈜다원",3000000],["단기대여금","㈜다원",1000000]],"cr":[["외상매출금","㈜다원",4000000]]}},{"p":2,"q":"10월 28일 중국의 ‘lailai co. ltd’에 대한 제품 수출 ○○ 30,000달러(선적일 기준환율：₩1,300/$)를 회수하여 즉시 원화 보통예금 계좌로 입금하였다(단, 입금일의 기준환율은 ₩1,380/$이다).","o":["외상매입금","미지급금","외상매출금","미수금"],"a":2,"src":"제111회 9번","why":"외상","j":{"dr":[["보통예금","",41400000]],"cr":[["외상매출금","lailai co. ltd.",39000000],["외환차익","",2400000]]}},{"p":2,"q":"09월 12일 중국의 DOKY사에 대한 제품 수출 ○○ 10,000$(선적일 기준환율：1,400원/$)를 회수하여 즉시 원화 보통예금 계좌로 입금하였다(단, 입금일의 기준환율은 1,380원/$이다).","o":["외상매입금","미지급금","외상매출금","미수금"],"a":2,"src":"제115회 6번","why":"외상","j":{"dr":[["보통예금","",13800000],["외환차손","",200000]],"cr":[["외상매출금","DOKY사",14000000]]}},{"p":3,"q":"08월 16일 영업부 사무실의 파손된 유리창을 교체하고, 대금 2,800,000원은 당좌수표를 발행하여 지급하다(수익적 지출로 처리하시오).","o":["현금","당좌예금","당좌차월"],"a":1,"src":"제105회 4번","why":"당좌수표를 발행","j":{"dr":[["수선비(판)","",2800000]],"cr":[["당좌예금","",2800000]]}},{"p":3,"q":"10월 19일 ㈜용인의 ○○ 2,500,000원에 대해 타인이 발행한 당좌수표 1,500,000원과 ㈜수원에 제품을 판매하고 받은 ㈜수원 발행 약속어음 1,000,000원을 배서하여 지급하다.","o":["현금","당좌예금","당좌차월"],"a":0,"src":"제109회 6번","why":"타인발행","j":{"dr":[["외상매입금","㈜용인",2500000]],"cr":[["현금","",1500000],["받을어음","㈜수원",1000000]]}},{"p":3,"q":"07월 04일 나노컴퓨터에 지급하여야 할 ○○ 5,000,000원과 나노컴퓨터로부터 수취하여야 할 ○○ 3,000,000원을 상계하여 처리하고, 잔액은 당좌수표를 발행하여 지급하였다.","o":["현금","당좌예금","당좌차월"],"a":1,"src":"제110회 4번","why":"당좌수표를 발행","j":{"dr":[["외상매입금","나노컴퓨터",5000000]],"cr":[["외상매출금","나노컴퓨터",3000000],["당좌예금","",2000000]]}},{"p":3,"q":"07월 16일 ㈜홍명으로부터 원재료를 구입하기로 계약하고, 계약금 1,000,000원은 당좌수표를 발행하여 지급하였다.","o":["현금","당좌예금","당좌차월"],"a":1,"src":"제111회 5번","why":"당좌수표를 발행","j":{"dr":[["선급금","㈜홍명",1000000]],"cr":[["당좌예금","",1000000]]}},{"p":3,"q":"09월 12일 제조공장의 기계장치를 우리기계에 처분하고 매각대금으로 받은 약속어음 8,000,000원의 만기가 도래하여 우리기계가 발행한 당좌수표로 회수하였다.","o":["현금","당좌예금","당좌차월"],"a":0,"src":"제111회 8번","why":"타인발행","j":{"dr":[["현금","",8000000]],"cr":[["미수금","우리기계",8000000]]}},{"p":3,"q":"07월 15일 ㈜상수로부터 원재료를 구입하기로 계약하고, 당좌수표를 발행하여 계약금 3,000,000원을 지급하였다.","o":["현금","당좌예금","당좌차월"],"a":1,"src":"제113회 4번","why":"당좌수표를 발행","j":{"dr":[["선급금","㈜상수",3000000]],"cr":[["당좌예금","",3000000]]}},{"p":4,"q":"08월 31일 제품의 제조공장에서 사용할 기계장치(공정가치 5,500,000원)를 대주주로부터 무상으로 받았다.","o":["기부금","자산수증이익"],"a":1,"src":"제108회 7번","why":"무상","j":{"dr":[["기계장치","",5500000]],"cr":[["자산수증이익","",5500000]]}},{"p":4,"q":"08월 20일 인근 주민센터에 판매용 제품(원가 2,000,000원, 시가 3,500,000원)을 기부하였다.","o":["기부금","자산수증이익"],"a":0,"src":"제109회 4번","why":"기부","j":{"dr":[["기부금","",2000000]],"cr":[["제품","",2000000]]}},{"p":4,"q":"08월 22일 공장에서 사용할 비품(공정가치 5,000,000원)을 대주주로부터 무상으로 받았다.","o":["기부금","자산수증이익"],"a":1,"src":"제116회 6번","why":"무상","j":{"dr":[["비품","",5000000]],"cr":[["자산수증이익","",5000000]]}},{"p":4,"q":"07월 20일 파주시청에 판매용 제품(원가 20,000,000원, 시가 35,000,000원)을 기부하였다.","o":["기부금","자산수증이익"],"a":0,"src":"제117회 4번","why":"기부","j":{"dr":[["기부금","",20000000]],"cr":[["제품","",20000000]]}},{"p":4,"q":"08월 29일 당사가 만든 제품(원가 8,000,000원, 시가 10,000,000원)을 부산시청에 기부하였다.","o":["기부금","자산수증이익"],"a":0,"src":"제123회 5번","why":"기부","j":{"dr":[["기부금","",8000000]],"cr":[["제품","",8000000]]}},{"p":4,"q":"08월 27일 회사 임원으로부터 공장용 ○○를 증여받았다. 증여 당시 ○○의 공정가치는 200,000,000원이고 임원은 해당 ○○를 2년 전에 100,000,000원에 취득하였다.","o":["기부금","자산수증이익"],"a":1,"src":"제125회 7번","why":"무상","j":{"dr":[["토지","",200000000]],"cr":[["자산수증이익","",200000000]]}},{"p":5,"q":"12월 01일 단기시세차익을 목적으로 ㈜ABC(시장성 있는 주권상장법인에 해당)의 주식 100주를 주당 25,000원에 취득하였다. 이와 별도로 발생한 취득 시 수수료 50,000원과 함께 대금은 모두 보통예금 계좌에서 이체하여 지급하였다.","o":["단기매매증권","매도가능증권","만기보유증권"],"a":0,"src":"제116회 9번","why":"단기","j":{"dr":[["단기매매증권","",2500000],["수수료비용","",50000]],"cr":[["보통예금","",2550000]]}},{"p":5,"q":"07월 26일 단기 시세차익을 목적으로 당해 연도에 취득하였던 ㈜서울의 주식 3,000주(1주당 액면가 5,000원, 1주당 취득가 10,000원)를 전부 35,000,000원에 처분하고 대금은 보통예금 계좌로 입금받았다.","o":["단기매매증권","매도가능증권","만기보유증권"],"a":0,"src":"제122회 4번","why":"단기","j":{"dr":[["보통예금","",35000000]],"cr":[["단기매매증권","",30000000],["단기매매증권처분이익","",5000000]]}},{"p":5,"q":"10월 22일 당사는 단기 시세차익을 목적으로 ㈜클리어전자의 주식을 취득하면서 4,515,000원(매입수수료 15,000원 포함)을 보통예금계좌로 지급하였다(단, 관련 비용은 영업외비용 중 적절한 계정으로 처리하고, 하나의 전표로 회계처리할 것).","o":["단기매매증권","매도가능증권","만기보유증권"],"a":0,"src":"제127회 8번","why":"단기","j":{"dr":[["단기매매증권","",4500000],["수수료비용","",15000]],"cr":[["보통예금","",4515000]]}},{"p":5,"q":"당사가 단기시세차익을 목적으로 취득한 ㈜삼호산업 주식의 취득가액 및 기말 현재 공정가액은 다음과 같으며, 공정가액으로 평가하기로 한다 ㆍ[자료] ㈜삼호산업 취득가액 64,000,000원, 2026.12.31. 공정가액 49,000,000원","o":["단기매매증권","매도가능증권","만기보유증권"],"a":0,"src":"제105회 20번","why":"단기","j":{"dr":[["단기매매증권평가손실","",15000000]],"cr":[["단기매매증권","",15000000]]}},{"p":5,"q":"당기 중 단기간 시세차익을 목적으로 시장성이 있는 유가증권을 75,000,000원에 취득하였다. 당기말 해당 유가증권의 시가는 73,000,000원이다.","o":["단기매매증권","매도가능증권","만기보유증권"],"a":0,"src":"제109회 20번","why":"단기","j":{"dr":[["단기매매증권평가손실","",2000000]],"cr":[["단기매매증권","",2000000]]}},{"p":5,"q":"당기 중 단기시세차익을 목적으로 ㈜눈사람의 주식 100주(1주당 액면금액 100원)를 10,000,000원에 취득하였으나, 기말 현재 시장가격은 12,500,000원이다(단, ㈜눈사람의 주식은 시장성이 있다).","o":["단기매매증권","매도가능증권","만기보유증권"],"a":0,"src":"제114회 18번","why":"단기","j":{"dr":[["단기매매증권","",2500000]],"cr":[["단기매매증권평가이익","",2500000]]}},{"p":6,"q":"10월 02일 공장 신축용 ○○를 취득하였으며, 취득대가로 당사의 주식 100,000주(주당 액면금액 5,000원)를 신규 발행하여 발급하였다. 취득 당시 ○○의 공정가치는 500,000,000원이다.","o":["자본금","주식발행초과금","주식할인발행차금"],"a":0,"src":"제120회 7번","why":"액면","j":{"dr":[["토지","",500000000]],"cr":[["자본금","",500000000]]}},{"p":6,"q":"10월 26일 주당 발행가액 6,000원에 유상증자를 실시하여 신주 10,000주(주당 액면가액 5,000원)를 발행하였으며, 주금납입액은 보통예금 계좌에 입금되었다. 단, 증자 전 ○○ 계정의 잔액은 1,000,000원이다.","o":["자본금","주식발행초과금","주식할인발행차금"],"a":1,"src":"제103회 7번","why":"초과","j":{"dr":[["보통예금","",60000000]],"cr":[["자본금","",50000000],["주식할인발행차금","",1000000],["주식발행초과금","",9000000]]}},{"p":6,"q":"10월 07일 주당 액면가액이 5,000원인 보통주 1,000주를 주당 7,000원에 발행하였고, 발행가액 전액이 보통예금 계좌로 입금되었다(단, 하나의 전표로 처리하며 신주 발행 전 ○○ 잔액은 1,000,000원이고 신주발행비용은 없다고 가정한다).","o":["자본금","주식발행초과금","주식할인발행차금"],"a":1,"src":"제115회 7번","why":"초과","j":{"dr":[["보통예금","",7000000]],"cr":[["자본금","",5000000],["주식할인발행차금","",1000000],["주식발행초과금","",1000000]]}},{"p":6,"q":"09월 21일 보통주 10,000주를 신규 발행하여 증자대금 12,000,000원이 보통예금으로 입금되었다. 1주당 액면가는 500원, 1주당 발행가액은 1,200원이다.","o":["자본금","주식발행초과금","주식할인발행차금"],"a":1,"src":"제118회 7번","why":"초과","j":{"dr":[["보통예금","",12000000]],"cr":[["자본금","",5000000],["주식발행초과금","",7000000]]}},{"p":6,"q":"08월 20일 보통주 1,000주(액면가 10,000원)를 주당 9,500원에 신주 발행하였고, 유상증자 대금은 보통예금으로 입금되었다. 단, 신주발행비는 생략하기로 한다.","o":["자본금","주식발행초과금","주식할인발행차금"],"a":2,"src":"제125회 6번","why":"할인발행","j":{"dr":[["보통예금","",9500000],["주식할인발행차금","",500000]],"cr":[["자본금","",10000000]]}},{"p":6,"q":"10월 27일 주당 액면가액이 10,000원인 보통주 2,000주를 주당 13,000원에 발행하고, 신주납입대금은 신주 발행에 소요된 비용 400,000원을 차감한 잔액이 보통예금 계좌에 입금되었다(단, 하나의 전표로 처리하며 신주 발행 전 ○○ 잔액은 없는 것으로 한다).","o":["자본금","주식발행초과금","주식할인발행차금"],"a":1,"src":"제105회 6번","why":"초과","j":{"dr":[["보통예금","",25600000]],"cr":[["자본금","",20000000],["주식발행초과금","",5600000]]}},{"p":7,"q":"12월 30일 ㈜동진상사는 영업부 임직원의 퇴직금에 대하여 확정급여형(DB형) 퇴직연금에 가입하고 있으며, 12월분 퇴직연금 납입액 5,500,000원을 당사 보통예금 계좌에서 이체하였다. 단, 납입액 5,500,000원 중 2%는 금융기관에 지급하는 수수료이다.","o":["퇴직급여","퇴직연금운용자산"],"a":1,"src":"제101회 9번","why":"DB납입","j":{"dr":[["퇴직연금운용자산","",5390000],["수수료비용(판)","",110000]],"cr":[["보통예금","",5500000]]}},{"p":7,"q":"11월 04일 확정기여형(DC형) 퇴직연금 불입액 5,000,000원(영업부 2,000,000원, 생산부 3,000,000원)이 보통예금 계좌에서 이체되었다.","o":["퇴직급여","퇴직연금운용자산"],"a":0,"src":"제106회 9번","why":"DC납입","j":{"dr":[["퇴직급여(판)","",2000000],["퇴직급여(제)","",3000000]],"cr":[["보통예금","",5000000]]}},{"p":7,"q":"11월 11일 영업부 직원에 대한 확정기여형(DC) 퇴직연금 7,000,000원을 하나은행 보통예금 계좌에서 이체하여 납입하였다. 이 금액에는 연금운용에 대한 수수료 200,000원이 포함되어 있다.","o":["퇴직급여","퇴직연금운용자산"],"a":0,"src":"제109회 8번","why":"DC납입","j":{"dr":[["퇴직급여(판)","",6800000],["수수료비용(판)","",200000]],"cr":[["보통예금","",7000000]]}},{"p":7,"q":"09월 26일 영업부서의 사원이 퇴직하여 퇴직연금 5,000,000원을 확정급여형(DB) 퇴직연금에서 지급하였다(단, ○○ 감소로 회계처리하기로 한다).","o":["퇴직급여충당부채","퇴직연금운용자산"],"a":0,"src":"제112회 7번","why":"DB지급","j":{"dr":[["퇴직급여충당부채","",5000000]],"cr":[["퇴직연금운용자산","",5000000]]}},{"p":7,"q":"07월 05일 영업팀 직원들에 대한 확정기여형(DC형) 퇴직연금 납입액 1,400,000원을 보통예금 계좌에서 이체하여 납입하였다.","o":["퇴직급여","퇴직연금운용자산"],"a":0,"src":"제114회 4번","why":"DC납입","j":{"dr":[["퇴직급여(판)","",1400000]],"cr":[["보통예금","",1400000]]}},{"p":7,"q":"09월 11일 제조부 직원들에 대한 확정급여형(DB형) 퇴직연금 납입액 3,000,000원을 보통예금 계좌에서 이체하여 납입하였다.","o":["퇴직급여","퇴직연금운용자산"],"a":1,"src":"제119회 6번","why":"DB납입","j":{"dr":[["퇴직연금운용자산","",3000000]],"cr":[["보통예금","",3000000]]}},{"p":8,"q":"09월 26일 우리은행에 예치한 정기예금 50,000,000원의 만기일이 도래하여 정기예금 이자에 대한 원천징수세액을 차감한 후 보통예금 계좌로 입금되었다(단, 원천징수세액은 자산으로 처리한다).","o":["예수금","선납세금","세금과공과","미지급세금"],"a":1,"src":"제103회 6번","why":"중간예납","j":{"dr":[["보통예금","",50423000],["선납세금","",77000]],"cr":[["정기예금","",50000000],["이자수익","",500000]],"n":"해지원금 50,000,000 · 이자 500,000 · 원천징수 77,000 → 실지급 50,423,000원"}},{"p":8,"q":"08월 08일 지난달 근로소득 지급액에 대한 원천징수세액인 ○○ 220,000원 중 200,000원은 보통예금으로 납부하고, 나머지는 현금으로 납부하다(단, 하나의 전표로 처리하되, 거래처명은 기재하지 말 것).","o":["예수금","선납세금","세금과공과","미지급세금"],"a":0,"src":"제104회 5번","why":"원천징수","j":{"dr":[["예수금","",220000]],"cr":[["보통예금","",200000],["현금","",20000]]}},{"p":8,"q":"08월 23일 임시주주총회에서 6월 29일 결의하고 미지급한 중간배당금 10,000,000원에 대하여 원천징수세액 1,540,000원을 제외한 금액을 보통예금 계좌에서 지급하였다.","o":["예수금","선납세금","세금과공과","미지급세금"],"a":0,"src":"제108회 6번","why":"원천징수","j":{"dr":[["미지급배당금","",10000000]],"cr":[["보통예금","",8460000],["예수금","",1540000]]}},{"p":8,"q":"10월 30일 영업부에서 대한상공회의소 회비 500,000원을 보통예금 계좌에서 지급하고 납부영수증을 수취하였다.","o":["예수금","선납세금","세금과공과","미지급세금"],"a":2,"src":"제110회 7번","why":"자동차세","j":{"dr":[["세금과공과(판)","",500000]],"cr":[["보통예금","",500000]]}},{"p":8,"q":"12월 21일 보통예금 계좌를 확인한 결과, 결산이자 500,000원에서 원천징수세액 77,000원을 차감한 금액이 입금되었음을 확인하였다(단, 원천징수세액은 자산으로 처리할 것).","o":["예수금","선납세금","세금과공과","미지급세금"],"a":1,"src":"제110회 9번","why":"중간예납","j":{"dr":[["보통예금","",423000],["선납세금","",77000]],"cr":[["이자수익","",500000]]}},{"p":8,"q":"07월 10일 회사는 6월에 관리부 직원의 급여를 지급하면서 원천징수한 근로소득세 20,000원과 지방소득세 2,000원을 보통예금 계좌에서 이체하여 납부하였다.","o":["예수금","선납세금","세금과공과","미지급세금"],"a":0,"src":"제111회 4번","why":"원천징수","j":{"dr":[["예수금","",22000]],"cr":[["보통예금","",22000]]}},{"p":9,"q":"10월 02일 공장 신축용 ○○를 취득하였으며, 취득대가로 당사의 주식 100,000주(주당 액면금액 5,000원)를 신규 발행하여 발급하였다. 취득 당시 ○○의 공정가치는 500,000,000원이다.","o":["토지","투자부동산"],"a":0,"src":"제120회 7번","why":"토지","j":{"dr":[["토지","",500000000]],"cr":[["자본금","",500000000]]}},{"p":9,"q":"08월 27일 회사 임원으로부터 공장용 ○○를 증여받았다. 증여 당시 ○○의 공정가치는 200,000,000원이고 임원은 해당 ○○를 2년 전에 100,000,000원에 취득하였다.","o":["토지","투자부동산"],"a":0,"src":"제125회 7번","why":"토지","j":{"dr":[["토지","",200000000]],"cr":[["자산수증이익","",200000000]]}},{"p":10,"q":"10월 13일 제품 3,000,000원을 거래처 일만상사에 판매하기로 계약하고, 계약금으로 공급대가의 20%를 일만상사 발행 당좌수표로 받다.","o":["선급금","선수금","가지급금"],"a":1,"src":"제101회 5번","why":"계약금","j":{"dr":[["현금","",600000]],"cr":[["선수금","일만상사",600000]]}},{"p":10,"q":"08월 30일 사무실 이전을 위하여 형제상사와 체결한 건물 임대차계약의 잔금 지급일이 도래하여 임차보증금 5,000,000원 중 계약금 1,500,000원을 제외한 금액을 보통예금 계좌에서 지급하였다.","o":["선급금","선수금","가지급금"],"a":0,"src":"제106회 6번","why":"계약금","j":{"dr":[["임차보증금","형제상사",5000000]],"cr":[["선급금","형제상사",1500000],["보통예금","",3500000]]}},{"p":10,"q":"07월 03일 영업부 사무실로 사용하기 위하여 세무빌딩과 사무실 임대차계약을 체결하고, 보증금 6,000,000원 중 계약금 600,000원을 보통예금(우리은행) 계좌에서 이체하여 지급하였다. 잔금은 다음 달에 지급하기로 하였다.","o":["선급금","선수금","가지급금"],"a":0,"src":"제107회 4번","why":"계약금","j":{"dr":[["선급금","세무빌딩",600000]],"cr":[["보통예금","",600000]]}},{"p":10,"q":"07월 16일 ㈜홍명으로부터 원재료를 구입하기로 계약하고, 계약금 1,000,000원은 당좌수표를 발행하여 지급하였다.","o":["선급금","선수금","가지급금"],"a":0,"src":"제111회 5번","why":"계약금","j":{"dr":[["선급금","㈜홍명",1000000]],"cr":[["당좌예금","",1000000]]}},{"p":10,"q":"07월 15일 ㈜상수로부터 원재료를 구입하기로 계약하고, 당좌수표를 발행하여 계약금 3,000,000원을 지급하였다.","o":["선급금","선수금","가지급금"],"a":0,"src":"제113회 4번","why":"계약금","j":{"dr":[["선급금","㈜상수",3000000]],"cr":[["당좌예금","",3000000]]}},{"p":10,"q":"09월 04일 ㈜경기로부터 원재료를 구입하기로 계약하고, 계약금 1,000,000원을 보통예금 계좌에서 이체하여 지급하였다.","o":["선급금","선수금","가지급금"],"a":0,"src":"제116회 7번","why":"계약금","j":{"dr":[["선급금","㈜경기",1000000]],"cr":[["보통예금","",1000000]]}},{"p":11,"q":"10월 28일 중국의 ‘lailai co. ltd’에 대한 제품 수출 ○○ 30,000달러(선적일 기준환율：₩1,300/$)를 회수하여 즉시 원화 보통예금 계좌로 입금하였다(단, 입금일의 기준환율은 ₩1,380/$이다).","o":["매출","수수료수익","외환차익"],"a":2,"src":"제111회 9번","why":"환율","j":{"dr":[["보통예금","",41400000]],"cr":[["외상매출금","lailai co. ltd.",39000000],["외환차익","",2400000]]}},{"p":11,"q":"08월 19일 호주의 HONEY사의 ○○ $10,000(선적일 기준환율：1,300원/$)를 회수하여 즉시 원화 보통예금 계좌로 입금하였다(단, 입금일의 기준환율은 1,350원/$이다).","o":["매출","수수료수익","외환차익"],"a":2,"src":"제121회 5번","why":"환율","j":{"dr":[["보통예금","",13500000]],"cr":[["외상매출금","HONEY사",13000000],["외환차익","",500000]]}},{"p":11,"q":"11월 30일 해외거래처인 ACE에 수출(선적일：11월 1일)한 제품에 대한 ○○ $2,000를 회수하였다. 외화로 회수한 ○○은 즉시 원화로 환전하여 당사 보통예금 계좌에 입금하였다.","o":["매출","수수료수익","외환차익"],"a":2,"src":"제102회 9번","why":"환율","j":{"dr":[["보통예금","",2300000]],"cr":[["외상매출금","ACE",2200000],["외환차익","",100000]],"n":"선적일 1,100원/$ · 회수일 1,150원/$ → $2,000 × 1,150원 = 2,300,000원"}},{"p":11,"q":"08월 30일 미국의 ST그룹에 수출(선적)했던 제품에 대한 ○○ $20,000을 회수하고 즉시 전액을 원화로 환가하여 보통예금 계좌에 입금되었다.","o":["매출","수수료수익","외환차익"],"a":2,"src":"제124회 5번","why":"환율","j":{"dr":[["보통예금","",23000000]],"cr":[["외상매출금","ST그룹",22000000],["외환차익","",1000000]],"n":"계약 1,050 · 선적 1,100 · 회수 1,150원/$ → $20,000 × 1,150원 = 23,000,000원"}},{"p":12,"q":"09월 26일 창고에 보관 중인 원재료 550,000원(원가)을 공장에서 사용 중인 기계장치의 수리를 위하여 사용하였다.","o":["수선비","경상개발비","개발비"],"a":0,"src":"제102회 5번","why":"수리","j":{"dr":[["수선비(제)","",550000]],"cr":[["원재료","",550000]]}},{"p":12,"q":"08월 16일 영업부 사무실의 파손된 유리창을 교체하고, 대금 2,800,000원은 당좌수표를 발행하여 지급하다(수익적 지출로 처리하시오).","o":["수선비","경상개발비","개발비"],"a":0,"src":"제105회 4번","why":"수리","j":{"dr":[["수선비(판)","",2800000]],"cr":[["당좌예금","",2800000]]}},{"p":12,"q":"12월 05일 한국대학교에 의뢰한 신제품 개발에 따른 연구용역비 30,000,000원을 보통예금에서 지급하였다(단, 자산으로 회계처리할 것).","o":["수선비","경상개발비","개발비"],"a":2,"src":"제123회 9번","why":"개발","j":{"dr":[["개발비","",30000000]],"cr":[["보통예금","",30000000]]}},{"p":12,"q":"무형자산인 특허권(내용연수 5년, 정액법)의 전기 말 상각후잔액은 24,000,000원이다. 특허권은 2025년 1월 10일에 취득하였으며, 매년 법정 상각범위액까지 ○○로 인식하고 있다. 특허권에 대한 당기분 ○○(판)를 계상하시오.","o":["수선비","경상개발비","개발비","무형자산상각비"],"a":3,"src":"제107회 19번","why":"개발","j":{"dr":[["무형자산상각비(판)","",6000000]],"cr":[["특허권","",6000000]],"n":"특허권 같은 무형자산을 내용연수에 걸쳐 상각하면 무형자산상각비(판)예요. 수선비는 원래 상태로 되돌리는 비용, 경상개발비는 자산 요건을 못 채운 연구·개발비, 개발비는 요건을 채워 자산으로 인식한 금액이라 상각 계정이 아닙니다."}}];
 
 /* ---------------- 상태 ---------------- */
-let S = {rec:{general:{},closing:{}},days:{},mode:'general',last:{general:0,closing:0},fav:{},examDate:'',vow:''};
+let S = {rec:{general:{},closing:{}},days:{},mode:'general',last:{general:0,closing:0},fav:{},favAt:{},memo:{},memoAt:{},examDate:'',vow:''};
 let Q = null;
 let TH = {star:{}, rec:{}};
 let CK = {f:{}, n:{}, sf:{}, sn:{}};
@@ -1300,6 +1314,7 @@ let ui = {tab:'home', pairOpen:{}, elem:{i:0,ans:null,score:0,total:0}, starter:
   note:{open:{}, onlyStar:false},
   calc:{mode:'formula', idx:0, sel:null, ans:'', checked:null, order:[], onlyWrong:false, onlyStar:false, diff:'전체', reveal:false, chipOpen:null},
   solve:{view:'diff'},
+  fav:{grid:false},
   exec:{sub:'vou'},
   vou:{idx:0, filter:'전체', diff:'전체', hint:false, selT:null, selE:null, selB:null, graded:false, order:[], reveal:false, chipOpen:null,
     accOn:false, accDr:[], accCr:[], accPty:{}, accChecked:false, view:'quiz'},
@@ -1337,6 +1352,11 @@ function load(){
       S.examDate=(typeof o.examDate==='string')?o.examDate:'';
       S.vow=(typeof o.vow==='string')?o.vow:'';
       S.fav=(o.fav&&typeof o.fav==='object')?o.fav:{};
+      /* v20: ⭐를 끈 시각(favAt) — 여러 탭 기록을 합칠 때 어느 쪽이 최근인지 가린다 */
+      S.favAt=(o.favAt&&typeof o.favAt==='object')?o.favAt:{};
+      /* v20: ⭐ 문제마다 적어 둔 내 메모 */
+      S.memo=(o.memo&&typeof o.memo==='object')?o.memo:{};
+      S.memoAt=(o.memoAt&&typeof o.memoAt==='object')?o.memoAt:{};
       /* v10: 마이그레이션 완료 표시를 함께 불러온다.
          (v9까지는 표시를 저장만 하고 불러오지 않아, 앱을 열 때마다 MIG_V6·MIG_V7이 다시 돌아
           풀이 기록·⭐가 엉뚱한 번호로 옮겨지거나 사라졌다.) */
@@ -1368,7 +1388,7 @@ function migrateV7(){
     });
     S.fav=fav;
     ['general','closing'].forEach(m=>{ const n=(MIG_V7[m]||[])[S.last[m]]; S.last[m]=(n!==undefined&&n>=0)?n:0; });
-    S.v7=1; save();
+    S.v7=1; bulkSave(save);
   }catch(e){}
 }
 function migrateV6(){
@@ -1384,22 +1404,203 @@ function migrateV6(){
     });
     S.fav=fav;
     ['general','closing'].forEach(m=>{ const n=(MIG_V6[m]||[])[S.last[m]]; S.last[m]=(n!==undefined&&n>=0)?n:0; });
-    S.v6=1; save();
+    S.v6=1; bulkSave(save);
   }catch(e){}
   migrateV7();
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} syncTouch();}
+/* ── v20: 여러 탭이 열려 있어도 옛 탭이 새 기록을 덮어쓰지 않게 ──
+   · 저장 직전에 localStorage에 남아 있는(다른 탭이 방금 저장한) 기록을 메모리로 합친다.
+     문항 기록(rec)은 ts가 더 최근인 쪽, 출석(days)은 큰 값, ⭐(fav)는 favAt 시각이 더 최근인 쪽.
+   · 기록 삭제·초기화·불러오기처럼 사용자가 직접 실행한 저장은 BULK 표식(w)을 달아
+     다른 탭이 그 기록을 다시 살리지 않고 그대로 받아들이게 한다.
+   · 다른 탭의 저장은 storage 이벤트로 이 탭 메모리에 바로 반영하고, 그 저장이 이 탭에만
+     있던 기록을 지운 것이면(옛 탭의 덮어쓰기) 합친 값을 다시 써서 되살린다. */
+let BULK=0;
+const SEEN_W={};
+function bulkSave(fn){
+  const prev=BULK; BULK=Date.now()||1;
+  try{ fn(); }finally{ BULK=prev; }
+}
+function rawStore(k){ try{ const r=localStorage.getItem(k); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function savePayload(o,mark){ const p=Object.assign({},o); if(mark&&BULK) p.w=BULK; return p; }
+function mergeRecMap(dst,src){
+  if(!dst||!src||typeof dst!=='object'||typeof src!=='object') return;
+  Object.keys(src).forEach(k=>{
+    if(!Object.prototype.hasOwnProperty.call(dst,k)){ dst[k]=src[k]; return; }
+    const a=dst[k], b=src[k];
+    if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)&&(+b.ts||0)>(+a.ts||0)) dst[k]=b;
+  });
+}
+function mergeStarMap(dst,src){
+  if(!dst||!src||typeof dst!=='object'||typeof src!=='object') return;
+  Object.keys(src).forEach(k=>{ if(!Object.prototype.hasOwnProperty.call(dst,k)) dst[k]=src[k]; });
+}
+function mergeMaxMap(dst,src){
+  if(!dst||!src||typeof dst!=='object'||typeof src!=='object') return;
+  Object.keys(src).forEach(k=>{ const v=+src[k]||0; if(v>(+dst[k]||0)) dst[k]=v; });
+}
+function mergeFavFrom(disk){
+  const oFav=(disk&&disk.fav)||{}, oAt=(disk&&disk.favAt)||{};
+  if(!S.fav) S.fav={};
+  if(!S.favAt) S.favAt={};
+  Object.keys(oFav).forEach(k=>{
+    const has=Object.prototype.hasOwnProperty.call(S.fav,k);
+    const myAt=+S.favAt[k]||0, diAt=+oAt[k]||0;
+    if(!has){ S.fav[k]=oFav[k]; if(diAt) S.favAt[k]=diAt; return; }
+    if(diAt>myAt){ S.fav[k]=oFav[k]; S.favAt[k]=diAt; }
+  });
+}
+/* v20: 내 메모는 시각(memoAt)으로 비교해 더 최근 쪽을 남긴다.
+   비우고 지운 것도 시각을 남겨 두어 다른 탭 기록이 지운 메모를 되살리지 못하게 한다. */
+function mergeMemoFrom(disk){
+  const oM=(disk&&disk.memo)||{}, oA=(disk&&disk.memoAt)||{};
+  if(!S.memo) S.memo={};
+  if(!S.memoAt) S.memoAt={};
+  const keys={};
+  Object.keys(oM).forEach(k=>{ keys[k]=1; });
+  Object.keys(oA).forEach(k=>{ keys[k]=1; });
+  Object.keys(keys).forEach(k=>{
+    const hasMine=Object.prototype.hasOwnProperty.call(S.memo,k);
+    const hasDisk=Object.prototype.hasOwnProperty.call(oM,k);
+    const myAt=+S.memoAt[k]||0, diAt=+oA[k]||0;
+    if(hasDisk && !hasMine){ if(!myAt || diAt>myAt){ S.memo[k]=oM[k]; if(diAt) S.memoAt[k]=diAt; } return; }
+    if(!hasDisk && hasMine){ if(diAt>myAt){ delete S.memo[k]; S.memoAt[k]=diAt; } return; }
+    if(hasDisk && hasMine && diAt>myAt){ S.memo[k]=oM[k]; S.memoAt[k]=diAt; }
+  });
+}
+function mergeSFromDisk(){
+  const d=rawStore(KEY); if(!d) return null;
+  const rec=d.rec||{};
+  ['general','closing'].forEach(m=>{
+    S.rec[m]=S.rec[m]||{};
+    mergeRecMap(S.rec[m], rec[m]||{});
+  });
+  S.days=S.days||{}; mergeMaxMap(S.days, d.days||{});
+  mergeFavFrom(d);
+  mergeMemoFrom(d);
+  return d;
+}
+function mergeStoreFromDisk(k,obj){
+  const d=rawStore(k); if(!d||!obj) return null;
+  ['rec','star','wrong','f','n','sf','sn'].forEach(f=>{
+    if(!d[f]||typeof d[f]!=='object') return;
+    if(!obj[f]||typeof obj[f]!=='object') obj[f]={};
+    if(f==='rec') mergeRecMap(obj[f],d[f]);
+    else mergeStarMap(obj[f],d[f]);
+  });
+  return d;
+}
+/* 어느 저장 키가 어느 메모리 상태와 짝인지 */
+function storeMemOf(k){
+  if(k===THKEY) return TH;
+  if(k===CKKEY) return CK;
+  if(k===NOTEKEY) return NOTE;
+  if(k===ACCTKEY) return AC;
+  if(k===PAIRKEY) return PR;
+  if(k===VQKEY) return VQ;
+  if(k===LQKEY) return LQ;
+  if(k===TQKEY) return TQ;
+  return null;
+}
+function adoptStore(k){
+  if(k===KEY) load();
+  else if(k===THKEY) loadTH();
+  else if(k===CKKEY) loadCK();
+  else if(k===NOTEKEY) loadNOTE();
+  else if(k===ACCTKEY) loadAC();
+  else if(k===SQKEY) loadSQ();
+  else if(k===PAIRKEY) loadPR();
+  else if(k===VQKEY) loadStore(VQKEY,VQ);
+  else if(k===LQKEY) loadStore(LQKEY,LQ);
+  else if(k===TQKEY) loadStore(TQKEY,TQ);
+  else if(k===THEMEKEY) applyTheme(themeNow());
+}
+function adoptEverything(){
+  load(); loadTH(); loadCK(); loadNOTE(); loadAC(); loadSQ(); loadPR();
+  loadStore(VQKEY,VQ); loadStore(LQKEY,LQ); loadStore(TQKEY,TQ); applyTheme(themeNow());
+}
+function storeLacksDisk(obj,disk){
+  let lack=false;
+  ['rec','star','wrong','f','n','sf','sn'].forEach(f=>{
+    const a=obj&&obj[f], b=(disk&&disk[f])||{};
+    if(!a||typeof a!=='object') return;
+    Object.keys(a).forEach(x=>{ if(!Object.prototype.hasOwnProperty.call(b,x)) lack=true; });
+  });
+  return lack;
+}
+function sLacksDisk(disk){
+  const d=disk||{};
+  let lack=false;
+  ['general','closing'].forEach(m=>{
+    const dm=((d.rec||{})[m])||{};
+    Object.keys((S.rec&&S.rec[m])||{}).forEach(x=>{ if(!Object.prototype.hasOwnProperty.call(dm,x)) lack=true; });
+  });
+  Object.keys(S.days||{}).forEach(x=>{ if((S.days[x]||0)>(+((d.days||{})[x])||0)) lack=true; });
+  Object.keys(S.fav||{}).forEach(x=>{ if(S.fav[x] && !((d.fav||{})[x])) lack=true; });
+  Object.keys(S.memo||{}).forEach(x=>{ if(!((d.memo||{})[x])) lack=true; });
+  return lack;
+}
+function storageMerge(k){
+  if(k===KEY){ const d=mergeSFromDisk(); return d?sLacksDisk(d):false; }
+  if(k===THEMEKEY){ applyTheme(themeNow()); return false; }
+  if(k===SQKEY){
+    const box={star:SQSTAR, rec:SQREC};
+    const d=mergeStoreFromDisk(SQKEY,box);
+    SQSTAR=box.star||{}; SQREC=box.rec||{};
+    if(d&&(+d.best||0)>SQBEST) SQBEST=+d.best||0;
+    return d?storeLacksDisk({star:SQSTAR,rec:SQREC},d):false;
+  }
+  const obj=storeMemOf(k); if(!obj) return false;
+  const d=mergeStoreFromDisk(k,obj);
+  return d?storeLacksDisk(obj,d):false;
+}
+function storageWrite(k){
+  if(k===KEY){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} return; }
+  if(k===SQKEY){ try{ localStorage.setItem(SQKEY,JSON.stringify({best:SQBEST,star:SQSTAR,rec:SQREC})); }catch(e){} return; }
+  if(k===CKKEY){ try{ localStorage.setItem(CKKEY,JSON.stringify({f:CK.f||{},n:CK.n||{},sf:CK.sf||{},sn:CK.sn||{}})); }catch(e){} return; }
+  if(k===ACCTKEY){ try{ localStorage.setItem(ACCTKEY,JSON.stringify({right:AC.right,tries:AC.tries,wrong:AC.wrong,star:AC.star})); }catch(e){} return; }
+  const obj=storeMemOf(k); if(!obj) return;
+  try{ localStorage.setItem(k,JSON.stringify(obj)); }catch(e){}
+}
+function storageRender(){
+  try{
+    const ae=(typeof document!=='undefined')?document.activeElement:null;
+    if(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(String(ae.tagName||''))) return;  /* 입력 중이면 화면은 그대로 */
+    render();
+  }catch(e){}
+}
+/* 다른 탭에서 jh_ 학습 키가 바뀌면 이 탭 메모리에도 바로 반영한다 */
+function storageOnChange(e){
+  try{
+    const k=e&&e.key;
+    if(!k || String(k).indexOf('jh_')!==0) return;
+    if(k===SYNCKEY||k===SYNCBKKEY){ syncLoad(); syncHeaderDot(); return; }
+    const disk=rawStore(k);
+    const dw=(disk&&+disk.w)||0;
+    if(dw && dw>(SEEN_W[k]||0)){
+      /* 다른 탭이 기록 삭제·초기화·불러오기로 덮어쓴 저장 — 그대로 받아들인다.
+         표식(w)은 분개·결산 키(KEY)에만 붙으므로 그때는 모든 키를 다시 읽는다. */
+      SEEN_W[k]=dw;
+      if(k===KEY) adoptEverything(); else adoptStore(k);
+      storageRender();
+      return;
+    }
+    if(storageMerge(k)) storageWrite(k);   /* 옛 탭이 지운 기록이 있으면 합한 값을 다시 쓴다 */
+    storageRender();
+  }catch(err){}
+}
+function save(){ if(!BULK) mergeSFromDisk(); try{localStorage.setItem(KEY,JSON.stringify(savePayload(S,1)));}catch(e){} syncTouch();}
 function loadTH(){try{const r=localStorage.getItem(THKEY);if(r){const o=JSON.parse(r);
   TH.star=(o&&o.star&&typeof o.star==='object')?o.star:{};
   TH.rec=(o&&o.rec&&typeof o.rec==='object')?o.rec:{};}}catch(e){}}
-function saveTH(){try{localStorage.setItem(THKEY,JSON.stringify(TH));}catch(e){} syncTouch();}
+function saveTH(){ if(!BULK) mergeStoreFromDisk(THKEY,TH); try{localStorage.setItem(THKEY,JSON.stringify(savePayload(TH)));}catch(e){} syncTouch();}
 function loadNOTE(){try{const r=localStorage.getItem(NOTEKEY);if(r){const o=JSON.parse(r);
   NOTE.star=(o&&o.star&&typeof o.star==='object')?o.star:{};}}catch(e){}}
-function saveNOTE(){try{localStorage.setItem(NOTEKEY,JSON.stringify(NOTE));}catch(e){} syncTouch();}
+function saveNOTE(){ if(!BULK) mergeStoreFromDisk(NOTEKEY,NOTE); try{localStorage.setItem(NOTEKEY,JSON.stringify(savePayload(NOTE)));}catch(e){} syncTouch();}
 function loadCK(){try{const r=localStorage.getItem(CKKEY);if(r){const o=JSON.parse(r);
   CK.f=(o&&o.f&&typeof o.f==='object')?o.f:{};CK.n=(o&&o.n&&typeof o.n==='object')?o.n:{};
   CK.sf=(o&&o.sf&&typeof o.sf==='object')?o.sf:{};CK.sn=(o&&o.sn&&typeof o.sn==='object')?o.sn:{};}}catch(e){}}
-function saveCK(){try{localStorage.setItem(CKKEY,JSON.stringify({f:CK.f||{},n:CK.n||{},sf:CK.sf||{},sn:CK.sn||{}}));}catch(e){} syncTouch();}
+function saveCK(){ if(!BULK) mergeStoreFromDisk(CKKEY,CK); try{localStorage.setItem(CKKEY,JSON.stringify(savePayload({f:CK.f||{},n:CK.n||{},sf:CK.sf||{},sn:CK.sn||{}})));}catch(e){} syncTouch();}
 
 /* ---------------- 계정과목 입력 퀴즈 ---------------- */
 let AC = {right:0, tries:0, wrong:{}, star:{}};
@@ -1415,7 +1616,7 @@ function chosung(s){
   return out;
 }
 function loadAC(){try{const r=localStorage.getItem(ACCTKEY);if(r){const o=JSON.parse(r);AC.right=o.right||0;AC.tries=o.tries||0;AC.wrong=(o.wrong&&typeof o.wrong==='object')?o.wrong:{};AC.star=(o.star&&typeof o.star==='object')?o.star:{};}}catch(e){}}
-function saveAC(){try{localStorage.setItem(ACCTKEY,JSON.stringify({right:AC.right,tries:AC.tries,wrong:AC.wrong,star:AC.star}));}catch(e){} syncTouch();}
+function saveAC(){ if(!BULK) mergeStoreFromDisk(ACCTKEY,AC); try{localStorage.setItem(ACCTKEY,JSON.stringify(savePayload({right:AC.right,tries:AC.tries,wrong:AC.wrong,star:AC.star})));}catch(e){} syncTouch();}
 function elemCls(e){return e==='자산'?'e-ast':e==='부채'?'e-liab':e==='자본'?'e-eq':e==='수익'?'e-rev':'e-exp';}
 function hlDesc(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<span class="hl on">$1</span>');}
 function acctList(){
@@ -1469,7 +1670,15 @@ let SQBEST = 0, SQSTAR = {}, SQREC = {};
 const SQKEY = 'jh_sq_v1';
 const ELEMNAMES = ['자산','자본','부채','수익','비용'];
 function loadSQ(){try{const r=localStorage.getItem(SQKEY);if(r){const o=JSON.parse(r);SQBEST=o.best||0;SQSTAR=(o.star&&typeof o.star==='object')?o.star:{};SQREC=(o.rec&&typeof o.rec==='object')?o.rec:{};}}catch(e){}}
-function saveSQ(){try{localStorage.setItem(SQKEY,JSON.stringify({best:SQBEST,star:SQSTAR,rec:SQREC}));}catch(e){} syncTouch();}
+function saveSQ(){
+  if(!BULK){
+    const box={star:SQSTAR, rec:SQREC};
+    mergeStoreFromDisk(SQKEY,box);
+    SQSTAR=box.star||{}; SQREC=box.rec||{};
+    const d=rawStore(SQKEY); if(d&&(+d.best||0)>SQBEST) SQBEST=+d.best||0;
+  }
+  try{localStorage.setItem(SQKEY,JSON.stringify(savePayload({best:SQBEST,star:SQSTAR,rec:SQREC})));}catch(e){} syncTouch();
+}
 function sqSrc(){return ui.learn.sub==='adv'?SQ_ADV:SQ;}
 function sqKeyOf(i){return (ui.learn.sub==='adv'?'adv-':'st-')+i;}
 function sqPool(reset){
@@ -1620,7 +1829,7 @@ function viewHome(){
       <div class="num">6</div><div class="tx"><b>장부조회 기출</b><small>제101~128회 ${LEDG.length}제 · 케이렙 메뉴판에서 장부 고르기</small></div><div class="go">›</div></button>
   </div>
   <div class="foot">학습 기록은 이 기기에 자동 저장됩니다</div>
-  <div class="ver">버전 : 261201.v19</div>`;
+  <div class="ver">버전 : 261202.v20</div>`;
 }
 function last10(){
   const out=[]; const names=['일','월','화','수','목','금','토'];
@@ -1838,7 +2047,9 @@ function viewAcctQuiz(){
 const PAIRKEY='jh_pair_v1';
 let PR={rec:{},right:0,tries:0,star:{}};
 function loadPR(){try{const r=localStorage.getItem(PAIRKEY);if(r){const o=JSON.parse(r);PR={rec:(o&&o.rec&&typeof o.rec==='object')?o.rec:{},right:(o&&o.right)||0,tries:(o&&o.tries)||0,star:(o&&o.star&&typeof o.star==='object')?o.star:{}};}}catch(e){}}
-function savePR(){try{localStorage.setItem(PAIRKEY,JSON.stringify({rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star}));}catch(e){} syncTouch();}
+function savePR(){ if(!BULK) mergeStoreFromDisk(PAIRKEY,PR); try{localStorage.setItem(PAIRKEY,JSON.stringify(savePayload({rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star})));}catch(e){} syncTouch();}
+/* 모든 학습 키를 지금 메모리 그대로 저장 — 동기화로 내려받은 뒤 다른 탭에 알릴 때 */
+function saveAll(){ save(); saveTH(); saveCK(); saveNOTE(); saveAC(); saveSQ(); savePR(); saveStore(VQKEY,VQ); saveStore(LQKEY,LQ); saveStore(TQKEY,TQ); }
 function prMark(qi,okNow){ PR.rec[qi]=okNow?1:0; PR.tries++; if(okNow) PR.right++; savePR(); }
 function prDone(){ return Object.keys(PR.rec).length; }
 function prRight(){ return Object.keys(PR.rec).filter(k=>PR.rec[k]===1).length; }
@@ -1949,6 +2160,40 @@ function nextAcct(){
 }
 
 function favKey(m,i){return m+'-'+i;}
+/* v20: ⭐ 켜기/끄기를 0·1로 남기고 favAt에 시각을 적는다.
+   다른 탭과 합칠 때 끈 사실도 시각으로 비교해 되살아나지 않게 하기 위해서다. */
+function favOn(k){ return !!(S.fav&&S.fav[k]); }
+function favSet(k,on){
+  if(!S.fav) S.fav={};
+  if(!S.favAt) S.favAt={};
+  S.fav[k]=on?1:0; S.favAt[k]=Date.now();
+  return !!on;
+}
+function favToggle(k){ return favSet(k,!favOn(k)); }
+/* v20: ⭐ 문제마다 내 메모 — S.memo[favKey] 에 저장한다(빈 값이면 키 삭제) */
+function memoKeyOf(m,i){ return favKey(m,i); }
+function memoOf(m,i){ return (S.memo&&S.memo[memoKeyOf(m,i)])||''; }
+function memoSet(m,i,text){
+  const k=memoKeyOf(m,i);
+  if(!S.memo) S.memo={};
+  if(!S.memoAt) S.memoAt={};
+  const t=String(text==null?'':text).slice(0,500);
+  if(t.trim()) S.memo[k]=t; else delete S.memo[k];
+  S.memoAt[k]=Date.now();
+  save();
+  return t;
+}
+function memoShown(m,i){ return favOn(memoKeyOf(m,i)) || !!memoOf(m,i); }
+/* 풀이 화면의 메모 칸 — 해설 영역 바로 아래에 놓는다. ⭐가 켜졌거나 이미 메모가 있으면 보여 준다 */
+function memoBoxHTML(){
+  if(!Q || !memoShown(Q.mode,Q.idx)) return '';
+  const v=memoOf(Q.mode,Q.idx);
+  return `<div class="memo">
+    <div class="memoh"><span>📝 내 메모</span><small>왜 헷갈렸는지 · 주의할 점</small></div>
+    <textarea id="memoIn" class="memoin" data-mm="${Q.mode}" data-mi="${Q.idx}" rows="2" maxlength="500" placeholder="예) 매입할인은 매입에서 차감 — 매출할인과 헷갈림">${esc(v)}</textarea>
+    <div class="memof">입력하는 대로 이 기기에 저장돼요</div>
+  </div>`;
+}
 function favQueue(){
   const out=[];
   ['general','closing'].forEach(m=>{
@@ -2031,7 +2276,7 @@ function viewSolve(){
           const byCat=(ui.solve.view==='cat');
           const sub=byCat?diffShort(p.diff):catShort(p.cat);
           const subCls='cellsub'+(byCat&&diffCls(p.diff)?' '+diffCls(p.diff):'');
-          const fk=favKey(m,i), on=!!(S.fav&&S.fav[fk]);
+          const fk=favKey(m,i), on=favOn(fk);
           return `<button class="cell ${c}${byCat?' hasub':''}" data-act="open" data-i="${i}" data-favstore="s" data-favkey="${fk}" aria-label="${k+1}번 문제">${on?'<span class="cellfav" aria-hidden="true">⭐</span>':''}<span class="cellnum">${k+1}</span><span class="${subCls}">${esc(sub)}</span></button>`;
         }).join('')}</div>
       </div>`).join('')}
@@ -2063,6 +2308,63 @@ function solveGroupOf(idx){
   const gs=solveGroups();
   for(let i=0;i<gs.length;i++){ const p=gs[i].items.indexOf(idx); if(p>=0) return {g:gs[i], pos:p}; }
   return null;
+}
+/* ---------------- v20: ⭐ 모아풀기 번호표 ----------------
+   `⭐ (n/N)`을 누르면 바로 문제로 들어가지 않고, ⭐한 문제를 파트(일반분개/결산정리)별로 묶은
+   `1·2·3…` 네모 번호표를 먼저 보여 준다. 칸에는 번호와 유형(catShort)을 함께 적고,
+   정답·오답 색과 ⭐ 배지, 길게 누르기(PC 오른쪽 클릭) ⭐ 토글은 기존 번호표와 같다. */
+function favGroups(){
+  const q=favQueue(), out=[];
+  ['general','closing'].forEach(m=>{
+    const items=[];
+    q.forEach((it,p)=>{ if(it.m===m) items.push({m:it.m,i:it.i,pos:p}); });
+    if(items.length) out.push({mode:m, label:modeName(m), items:items});
+  });
+  return out;
+}
+function favPosOf(m,i){
+  const q=favQueue();
+  for(let p=0;p<q.length;p++){ if(q[p].m===m && q[p].i===i) return p; }
+  return -1;
+}
+function favGridHTML(){
+  const q=favQueue(), gs=favGroups();
+  const done=q.filter(it=>{ const r=S.rec[it.m]&&S.rec[it.m][it.i]; return !!(r&&r.ok); }).length;
+  const body = !q.length
+    ? `<div class="favempty">⭐한 문제가 아직 없어요.<br>문제 오른쪽 위 ⭐를 누르거나 번호를 길게 눌러 담아 보세요.</div>`
+    : gs.map(g=>{
+      const okN=g.items.filter(x=>{ const r=recOf(x.m,x.i); return !!(r&&r.ok); }).length;
+      return `<div class="dsec">
+        <div class="dhead">
+          <span class="dname">${esc(g.label)} · ${g.items.length}문제</span>
+          <span class="dcount">${okN}/${g.items.length}</span>
+        </div>
+        <div class="grid5">${g.items.map(x=>{
+          const p=DATA[x.m][x.i]; const r=recOf(x.m,x.i); const c=r?(r.ok?'ok':'no'):'';
+          const mk=favKey(x.m,x.i), memoOn=!!(S.memo&&S.memo[mk]);
+          return `<button class="cell hasub ${c}" data-act="fav-open" data-m="${x.m}" data-i="${x.i}" data-favstore="s" data-favkey="${mk}" aria-label="${x.pos+1}번 · ${esc(g.label)} ${esc(p.cat)}"><span class="cellfav" aria-hidden="true">⭐</span>${memoOn?'<span class="cellmemo" aria-hidden="true">📝</span>':''}<span class="cellnum">${x.pos+1}</span><span class="cellsub">${esc(catShort(p.cat))}</span></button>`;
+        }).join('')}</div>
+      </div>`;
+    }).join('');
+  return `
+  <div class="qhead">
+    <button class="back" data-act="fav-close">‹ 분개·결산</button>
+    <div class="l">⭐ 모아풀기 · <span class="qnum">${q.length}문제</span></div>
+    <div style="width:1px"></div>
+  </div>
+  <div class="btnrow" style="margin-bottom:10px">
+    <button class="btn" data-act="fav-go" ${q.length?'':'disabled'}>${q.length?(done>=q.length?'처음부터 다시 풀기':'이어서 풀기'):'⭐가 없어요'}</button>
+  </div>
+  <div class="card" style="padding:8px 12px 10px">
+    ${body}
+    ${q.length?`<div class="legend">
+      <span><em style="background:var(--green)"></em>정답</span>
+      <span><em style="background:var(--red)"></em>오답</span>
+      <span>색 없는 번호는 아직 안 푼 문제</span>
+    </div>`:''}
+  </div>
+  ${q.length?statLine({n:q.length, done:q.filter(it=>S.rec[it.m]&&S.rec[it.m][it.i]).length, ok:done}):''}
+  <div class="foot">번호 순서는 ⭐한 순서 그대로예요 · 번호를 누르면 그 번호부터 이어서 풀려요<br>번호를 길게 누르거나(PC는 오른쪽 클릭) ⭐를 켜고 끌 수 있어요</div>`;
 }
 
 /* ---------------- 문제 풀이 ---------------- */
@@ -2117,9 +2419,10 @@ function sumStatusText(dsum,csum,locked){
   return '차액 '+fmt(diff)+'원 — '+(dsum<csum?'차변이 부족해요':'대변이 부족해요');
 }
 /* v18: 오답으로 채점된 뒤에는 ‘다시 풀기’를 먼저 누르지 않아도 바로 입력칸을 고쳐
-   다시 채점할 수 있다. 정답을 맞혔거나 정답 보기로 열었을 때만 잠근다. */
+   다시 채점할 수 있다. 정답을 맞혔을 때만 잠근다.
+   v20: `정답 보기`로 연 상태도 잠그지 않는다 — 모범 답안을 보면서 그대로 고쳐 채점할 수 있다. */
 function solveEditable(){
-  if(!Q || Q.reveal) return false;
+  if(!Q) return false;
   if(!Q.graded) return true;
   return !!(Q.res && Q.res.ok===false);
 }
@@ -2139,7 +2442,7 @@ function viewQuiz(){
     </div>
     <div class="l">${modeName(Q.mode)} · <span class="qnum">${esc(qcap)} ${qinfo}</span></div>
     <div style="display:flex;align-items:center;gap:6px">
-      <button class="favbtn ${(S.fav&&S.fav[favKey(Q.mode,Q.idx)])?'on':''}" data-act="toggle-fav" aria-label="즐겨찾기">${(S.fav&&S.fav[favKey(Q.mode,Q.idx)])?'⭐':'⭐'}</button>
+      <button class="favbtn ${favOn(favKey(Q.mode,Q.idx))?'on':''}" data-act="toggle-fav" aria-label="즐겨찾기">⭐</button>
       <span class="badge ${p.diff==='기본'?'g':p.diff==='중급'?'a':'b'}">${p.diff}</span>
     </div>
   </div>
@@ -2175,7 +2478,8 @@ function viewQuiz(){
     <button class="btn ghost" data-act="hint" ${Q.hint>=3?'disabled':''}>${Q.hint?'힌트 '+(Q.hint)+'/3':'3단계 힌트'}</button>
     <button class="btn" data-act="grade">${Q.graded?'다시 채점하기':'채점하기'}</button>
   </div>`}
-  ${(Q.graded||Q.reveal)?resultHTML(p):navSolve()}`;
+  ${(Q.graded||Q.reveal)?resultHTML(p):navSolve()}
+  ${memoBoxHTML()}`;
 }
 function prevOk(){
   if(!Q) return false;
@@ -3024,7 +3328,7 @@ function wonStr(s){
   return (neg?'−':'')+fmt(num(s))+'원';
 }
 function loadStore(k,o){ try{const r=localStorage.getItem(k); if(r){const p=JSON.parse(r); o.star=p.star||{}; o.rec=p.rec||{};}}catch(e){} }
-function saveStore(k,o){ try{localStorage.setItem(k,JSON.stringify({star:o.star,rec:o.rec}));}catch(e){} syncTouch(); }
+function saveStore(k,o){ if(!BULK) mergeStoreFromDisk(k,o); try{localStorage.setItem(k,JSON.stringify(savePayload({star:o.star,rec:o.rec})));}catch(e){} syncTouch(); }
 function saveVQ(){ saveStore(VQKEY,VQ); }
 function saveLQ(){ saveStore(LQKEY,LQ); }
 function saveTQ(){ saveStore(TQKEY,TQ); }
@@ -3616,7 +3920,7 @@ document.addEventListener('click',e=>{
   if(act==='vou-grade'){ vouGrade(); return; }
   if(act==='vou-next'){ vouGo(1); return; }
   if(act==='vou-prev'){ vouGo(-1); return; }
-  if(act==='vou-star'){ const it=vouCur(); if(!it) return; if(VQ.star[it.id]) delete VQ.star[it.id]; else VQ.star[it.id]=1; saveVQ(); render(); return; }
+  if(act==='vou-star'){ const it=vouCur(); if(!it) return; VQ.star[it.id]=VQ.star[it.id]?0:1; saveVQ(); render(); return; }
   if(act==='vou-retry'){ const it=vouCur(); if(!it) return; if(VQ.rec[it.id]) delete VQ.rec[it.id]; saveVQ(); vouClear(); render(); window.scrollTo({top:0}); return; }
   /* 장부조회 */
   if(act==='ledg-filter'){ ui.ledg.filter=el.dataset.v; ledgBuild(true); render(); window.scrollTo({top:0}); return; }
@@ -3628,7 +3932,7 @@ document.addEventListener('click',e=>{
   if(act==='ledg-hint'){ ui.ledg.hint=!ui.ledg.hint; render(); return; }
   if(act==='ledg-next'){ ledgGo(1); return; }
   if(act==='ledg-prev'){ ledgGo(-1); return; }
-  if(act==='ledg-star'){ const it=ledgCur(); if(!it) return; if(LQ.star[it.id]) delete LQ.star[it.id]; else LQ.star[it.id]=1; saveLQ(); render(); return; }
+  if(act==='ledg-star'){ const it=ledgCur(); if(!it) return; LQ.star[it.id]=LQ.star[it.id]?0:1; saveLQ(); render(); return; }
   if(act==='ledg-retry'){ const it=ledgCur(); if(!it) return; if(LQ.rec[it.id]) delete LQ.rec[it.id]; saveLQ(); ui.ledg.sel=null; ui.ledg.hint=false; ui.ledg.reveal=false; render(); window.scrollTo({top:0}); return; }
   /* 계산·공식 */
   if(act==='calc-diff'){ ui.calc.diff=el.dataset.v; ui.calc.chipOpen=null; calcBuild(true); render(); return; }
@@ -3646,7 +3950,7 @@ function render(){
   if(ui.tab==='home') html=viewHome();
   else if(ui.tab==='learn') html=viewLearn();
   else if(ui.tab==='accounts') html=viewAccounts();
-  else if(ui.tab==='solve') html=Q?viewQuiz():viewSolve();
+  else if(ui.tab==='solve') html=Q?viewQuiz():(ui.fav.grid?favGridHTML():viewSolve());
   else if(ui.tab==='theory') html=viewTheory();
   else if(ui.tab==='exec') html=viewExec();
   else if(ui.tab==='report') html=viewReport();
@@ -3664,10 +3968,10 @@ document.addEventListener('click',e=>{
   if(act==='acq-filter'){ const v=el.dataset.v; ui.acct.fq=v; ui.acct.fqOpen=false; ui.acct.checked=null; ui.acct.reveal=false; ui.acct.ans=''; ui.acct.hint=false; acctPool(true); render(); window.scrollTo({top:0}); return; }
   if(act==='acq-answer'){ ui.acct.reveal=true; render(); return; }
   if(act==='acq-retry'){ const a=ui.acct; a.checked=null; a.reveal=false; a.ans=''; a.hint=false; render(); return; }
-  if(act==='acq-star'){ const pool=acctPool(); const idx=pool[ui.acct.pos%pool.length]; if(idx==null) return; if(AC.star[idx]) delete AC.star[idx]; else AC.star[idx]=1; saveAC(); render(); return; }
+  if(act==='acq-star'){ const pool=acctPool(); const idx=pool[ui.acct.pos%pool.length]; if(idx==null) return; AC.star[idx]=AC.star[idx]?0:1; saveAC(); render(); return; }
   if(act==='acq-prev'){ const a=ui.acct, pool=acctPool(); if(!pool.length) return; a.pos=(a.pos-1+pool.length)%pool.length; a.ans=''; a.checked=null; a.reveal=false; a.hint=false; render(); return; }
   if(act==='sq-filter'){ ui.sq.filter=el.dataset.v; ui.sq.e=null; ui.sq.s=null; ui.sq.checked=null; sqPool(true); render(); return; }
-  if(act==='sq-star'){ const k=sqKeyCur(); if(!k) return; if(SQSTAR[k]) delete SQSTAR[k]; else SQSTAR[k]=1; saveSQ(); render(); return; }
+  if(act==='sq-star'){ const k=sqKeyCur(); if(!k) return; SQSTAR[k]=SQSTAR[k]?0:1; saveSQ(); render(); return; }
   if(act==='sq-prev'){ sqPrev(); return; }
   if(act==='sq-answer'){ ui.sq.reveal=true; render(); return; }
   if(act==='sq-retry'){ ui.sq.e=null; ui.sq.s=null; ui.sq.checked=null; ui.sq.reveal=false; render(); return; }
@@ -3707,7 +4011,7 @@ document.addEventListener('click',e=>{
   if(act==='solve-group'){ const k=el.dataset.g, gs=solveGroups(), g=gs.filter(x=>x.key===k)[0]; if(!g||!g.items.length){ toast('이 뭸음에 문제가 없어요'); return; } openQuiz(S.mode, g.items[0], g.items.slice(), 0, g.label); return; }
   if(act==='solve-exp'){ if(!Q) return; Q.open=!Q.open; render(); if(Q.open) toCard('.ttl'); return; }
   if(act==='reveal'){ if(!Q) return; Q.reveal=true; Q.graded=false; Q.res=null; render(); toCard('.qcard'); return; }
-  if(act==='tab'){ ui.tab=el.dataset.tab; Q=null; render(); window.scrollTo({top:0}); return; }
+  if(act==='tab'){ ui.tab=el.dataset.tab; Q=null; if(el.dataset.tab==='solve') ui.fav.grid=false; render(); window.scrollTo({top:0}); return; }
   if(act==='theory-home'){ ui.tab='theory'; Q=null; render(); window.scrollTo({top:0}); return; }
   if(act==='dday'){ openDday(); return; }
   if(act==='theme'){ setTheme(themeNow()==='light'?'dark':'light'); toast(themeNow()==='light'?'화이트 모드로 바꿨어요':'다크 모드로 바꿨어요'); return; }
@@ -3776,7 +4080,7 @@ document.addEventListener('click',e=>{
   }
   if(act==='th-star'){
     const q=thCur(); if(!q) return;
-    if(TH.star[q.id]) delete TH.star[q.id]; else TH.star[q.id]=1;
+    TH.star[q.id]=TH.star[q.id]?0:1;
     saveTH(); render(); return;
   }
   if(act==='th-wrongfilter'){ ui.th.onlyWrong=!ui.th.onlyWrong; ui.th.reveal=false; thBuild(true); render(); return; }
@@ -3795,7 +4099,7 @@ document.addEventListener('click',e=>{
     const c=ui.calc, i=c.order[c.idx]; if(i==null) return;
     const s=calcStarStore(); if(!s) return;
     const k=calcStarKey(i);
-    if(s[k]) delete s[k]; else s[k]=1;
+    s[k]=s[k]?0:1;
     calcStarSave(); render();
     toast(s[k]?'⭐ 모아풀기에 담았어요':'⭐에서 뺐어요');
     return;
@@ -3816,10 +4120,11 @@ document.addEventListener('click',e=>{
   if(act==='sync'){ openSync(); return; }
   if(act==='sync-connect'){ syncDoConnect(); return; }
   if(act==='sync-now'){ syncDoNow(); return; }
+  if(act==='sync-pull'){ syncDoPull(); return; }
   if(act==='sync-off'){ syncOff(); try{ toast('이 기기 기록은 그대로 남아 있어요'); }catch(e){} openSync(); return; }
   if(act==='sync-undo'){ const okk=syncUndo(); try{ toast(okk?'이전 기기 기록으로 되돌렸어요':'되돌릴 기록이 없어요'); }catch(e){} openSync(); return; }
   if(act==='close'){ $('#modal').classList.add('hidden'); navModalClosed(); return; }
-  if(act==='mode'){ S.mode=el.dataset.mode; Q=null; save(); ui.tab='solve'; render(); window.scrollTo({top:0}); return; }
+  if(act==='mode'){ S.mode=el.dataset.mode; Q=null; ui.fav.grid=false; save(); ui.tab='solve'; render(); window.scrollTo({top:0}); return; }
   if(act==='resume'){
     const m=S.mode; const wrong=wrongList(m);
     const idx = wrong.length? wrong[0] : Math.min(S.last[m]||0, DATA[m].length-1);
@@ -3862,13 +4167,25 @@ document.addEventListener('click',e=>{
   if(act==='fav-start'){
     const q=favQueue();
     if(!q.length){ toast('문제 오른쪽 위 ⭐를 눌러 즐겨찾기를 추가해 보세요'); return; }
+    /* v20: 바로 문제로 들어가지 않고 ⭐ 번호표를 먼저 보여 준다 */
+    ui.fav.grid=true; Q=null; render(); window.scrollTo({top:0}); return;
+  }
+  if(act==='fav-close'){ ui.fav.grid=false; render(); window.scrollTo({top:0}); return; }
+  if(act==='fav-go'){
+    const q=favQueue();
+    if(!q.length){ toast('⭐한 문제가 없어요'); return; }
     const p=queueFirstUnsolved(q);
+    openQuiz(q[p].m, q[p].i, q, p, '⭐ 즐겨찾기'); return;
+  }
+  if(act==='fav-open'){
+    const q=favQueue(), p=favPosOf(el.dataset.m, +el.dataset.i);
+    if(p<0){ toast('방금 ⭐에서 뺐어요'); render(); return; }
     openQuiz(q[p].m, q[p].i, q, p, '⭐ 즐겨찾기'); return;
   }
   if(act==='note-toggle'){ const u=el.dataset.u; ui.note.open[u]=!ui.note.open[u]; render(); return; }
   if(act==='note-star'){
     const u=el.dataset.u;
-    if(NOTE.star[u]) delete NOTE.star[u]; else NOTE.star[u]=1;
+    NOTE.star[u]=NOTE.star[u]?0:1;
     saveNOTE(); render(); return;
   }
   if(act==='note-all'){
@@ -3879,11 +4196,9 @@ document.addEventListener('click',e=>{
   if(act==='note-starfilter'){ ui.note.onlyStar=(el.dataset.v==='star'); render(); return; }
   if(act==='toggle-fav'){
     if(!Q) return;
-    if(!S.fav) S.fav={};
-    const k=favKey(Q.mode,Q.idx);
-    if(S.fav[k]) delete S.fav[k]; else S.fav[k]=1;
+    const on=favToggle(favKey(Q.mode,Q.idx));
     save(); render();
-    toast(S.fav[k]?'⭐ 모아풀기에 담았어요':'⭐에서 뺐어요');
+    toast(on?'⭐ 모아풀기에 담았어요':'⭐에서 뺐어요');
     return;
   }
   if(act==='open'){
@@ -3892,8 +4207,16 @@ document.addEventListener('click',e=>{
     else openQuiz(S.mode,i);
     return;
   }
-  if(act==='list'){ Q=null; render(); return; }
+  if(act==='list'){
+    /* v20: ⭐ 세션에서 나오면 ⭐ 번호표로 돌아간다 */
+    const fromFav=!!(Q && Q.queue && Q.qlabel==='⭐ 즐겨찾기');
+    Q=null;
+    if(fromFav) ui.fav.grid=true;
+    render(); return;
+  }
   if(act==='addline'){
+    /* v20: 자동완성 선택 직후 딸려 오는 고스트 클릭은 무시한다 */
+    if(acGhostBlocked()) return;
     const side=el.dataset.side; Q[side].push({a:'',p:'',v:0}); render(); return;
   }
   if(act==='add000'){
@@ -3924,7 +4247,7 @@ document.addEventListener('click',e=>{
     if(!Q) return;
     const k=Q.idx;
     if(S.rec[Q.mode] && Object.prototype.hasOwnProperty.call(S.rec[Q.mode],k)) delete S.rec[Q.mode][k];
-    save();
+    bulkSave(save);   /* v20: 기록 삭제는 다른 탭과 합치지 않고 그대로 지운다 */
     Q.dr=[{a:'',p:'',v:0}]; Q.cr=[{a:'',p:'',v:0}];
     Q.hint=0; Q.graded=false; Q.res=null; Q.reveal=false; Q.open=false;
     render();
@@ -3938,7 +4261,7 @@ document.addEventListener('click',e=>{
         const nm=(nx && nx.m)?nx.m:Q.mode, ni=(nx && nx.m)?nx.i:nx;
         openQuiz(nm,ni,nq,np,Q.qlabel);
       }
-      else { toast('세션 완료!'); Q=null; render(); window.scrollTo({top:0}); }
+      else { toast('세션 완료!'); const lastFav=(Q.qlabel==='⭐ 즐겨찾기'); Q=null; if(lastFav) ui.fav.grid=true; render(); window.scrollTo({top:0}); }
     } else {
       if(Q.idx+1 < DATA[Q.mode].length) openQuiz(Q.mode,Q.idx+1);
       else { toast('마지막 문제입니다'); Q=null; render(); }
@@ -3963,9 +4286,9 @@ document.addEventListener('click',e=>{
   if(act==='sq-side'){ if(!ui.sq.checked){ ui.sq.s=el.dataset.v; sqCheck(); } return; }
   if(act==='sq-next'){ sqNext(); return; }
   if(act==='export'){
-    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v19',
+    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v20',
       th:TH,ck:CK,note:NOTE,ac:AC,vq:VQ,lq:LQ,tq:TQ,sq:{best:SQBEST,star:SQSTAR,rec:SQREC},pr:{rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star},
-      exportedAt:new Date().toISOString(),build:'v19-2026-12-01'};
+      exportedAt:new Date().toISOString(),build:'v20-2026-12-02'};
     const blob=new Blob([JSON.stringify(dump,null,1)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='전산회계-학습기록-'+todayKey()+'.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -3984,18 +4307,19 @@ document.addEventListener('click',e=>{
     Object.keys(SQREC).forEach(k=>{ if(!SQREC[k].ok) delete SQREC[k]; });
     AC.wrong={};
     Object.keys(PR.rec).forEach(k=>{ if(PR.rec[k]!==1) delete PR.rec[k]; });
-    save(); saveTH(); saveCK(); saveTQ(); saveVQ(); saveLQ(); saveAC(); saveSQ(); savePR();
+    /* v20: 사용자가 직접 실행한 삭제는 다른 탭과 합치지 않고 그대로 덮어쓴다 */
+    bulkSave(()=>{ save(); saveTH(); saveCK(); saveTQ(); saveVQ(); saveLQ(); saveAC(); saveSQ(); savePR(); });
     render(); toast('전 파트의 오답 기록을 지웠어요'); return;
   }
   if(act==='reset-all'){
     if(!confirm('풀이 기록 · 오답 · ⭐ · 출석을 모두 지웁니다. 되돌릴 수 없어요. 계속할까요?')) return;
-    S={rec:{general:{},closing:{}},days:{},mode:S.mode,last:{general:0,closing:0},fav:{},examDate:S.examDate,vow:S.vow,v6:1,v7:1};
+    S={rec:{general:{},closing:{}},days:{},mode:S.mode,last:{general:0,closing:0},fav:{},favAt:{},memo:{},memoAt:{},examDate:S.examDate,vow:S.vow,v6:1,v7:1};
     TH={star:{},rec:{}}; CK={f:{},n:{},sf:{},sn:{}}; TQ={star:{},rec:{}}; VQ={star:{},rec:{}}; LQ={star:{},rec:{}};
     NOTE={star:{}}; AC={right:0,tries:0,wrong:{},star:{}};
     SQBEST=0; SQSTAR={}; SQREC={};
     PR={rec:{},right:0,tries:0,star:{}};
     ui.pos={th:{},calc:{},vou:{},ledg:{}};
-    save(); saveTH(); saveCK(); saveTQ(); saveVQ(); saveLQ(); saveAC(); saveSQ(); saveNOTE(); savePR();
+    bulkSave(()=>{ save(); saveTH(); saveCK(); saveTQ(); saveVQ(); saveLQ(); saveAC(); saveSQ(); saveNOTE(); savePR(); });
     Q=null; ui.th.order=[]; ui.th.idx=0; ui.calc.order=[]; ui.calc.idx=0; ui.calc.onlyStar=false; ui.calc.chipOpen=null; ui.vou.order=[]; ui.vou.idx=0; ui.ledg.order=[]; ui.ledg.idx=0;
     ui.acct.pool=[]; ui.acct.pos=0; ui.acct.ans=''; ui.acct.checked=null;
     ui.sq.order=[]; ui.sq.pos=0;
@@ -4031,6 +4355,9 @@ document.addEventListener('change',e=>{
         });
       }
       S.v6=1; S.v7=1;
+      S.favAt=(o.favAt&&typeof o.favAt==='object')?o.favAt:{};
+      S.memo=(o.memo&&typeof o.memo==='object')?o.memo:{};
+      S.memoAt=(o.memoAt&&typeof o.memoAt==='object')?o.memoAt:{};
       if(typeof o.vow==='string') S.vow=o.vow;
       if(o.examDate) S.examDate=o.examDate;
       if(o.th) TH={star:o.th.star||{},rec:o.th.rec||{}};
@@ -4042,7 +4369,7 @@ document.addEventListener('change',e=>{
       if(o.tq) TQ={star:o.tq.star||{},rec:o.tq.rec||{}};
       if(o.sq){ SQBEST=o.sq.best||0; SQSTAR=o.sq.star||{}; SQREC=o.sq.rec||{}; }
       if(o.pr) PR={rec:(o.pr.rec&&typeof o.pr.rec==='object')?o.pr.rec:{},right:o.pr.right||0,tries:o.pr.tries||0,star:(o.pr.star&&typeof o.pr.star==='object')?o.pr.star:{}};
-      save(); saveTH(); saveCK(); saveTQ(); saveVQ(); saveLQ(); saveAC(); saveSQ(); saveNOTE(); savePR();
+      bulkSave(()=>{ save(); saveTH(); saveCK(); saveTQ(); saveVQ(); saveLQ(); saveAC(); saveSQ(); saveNOTE(); savePR(); });
       render(); toast('전체 기록을 불러왔어요');
     }catch(err){ toast('파일을 읽지 못했어요'); } };
     fr.readAsText(e.target.files[0]);
@@ -4053,6 +4380,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='vowIn'){ S.vow=t.value.slice(0,80); save(); return; }
+  if(t.id==='memoIn'){ memoSet(t.dataset.mm,t.dataset.mi==null?Q&&Q.idx:+t.dataset.mi,t.value); return; }
   if(t.id==='acqIn'){ ui.acct.ans=t.value; return; }
   if(!t.matches||!t.matches('input[data-side]')||!solveEditable()) return;
   const side=t.dataset.side, i=+t.dataset.i, f=t.dataset.f;
@@ -4252,18 +4580,34 @@ let acIdx=0, acTouched=false;
 function acMark(list){
   list.forEach((x,i)=>x.classList.toggle('on', i===acIdx));
 }
+/* ── v20: 자동완성을 탭한 뒤에 따라오는 '고스트 클릭' 막기 ──
+   `touchstart`(passive)에서 목록(.acbox)을 지우면, 손을 뗀 자리에 남아 있던
+   `+ 차변/대변 줄 추가` 버튼이 브라우저가 만드는 click을 받아 줄이 하나 더 생겼다.
+   ① touchend에서 기본 동작을 막아 click 자체가 생기지 않게 하고
+   ② 혹시 들어와도 선택 직후 380ms 동안은 addline을 무시한다(차변·대변 공통). */
+const AC_GHOST_MS=380;
+let acPickAt=0;
+function acGhostGuard(){ acPickAt=Date.now(); }
+function acGhostBlocked(){ return acPickAt>0 && (Date.now()-acPickAt)<AC_GHOST_MS; }
 document.addEventListener('mousedown',e=>{
   const it=e.target.closest('.acitem');
   if(!it) return;
   e.preventDefault();
+  acGhostGuard();
   pickACItem(it, acTarget, false);
   if(acTarget) acTarget.blur();
 });
 document.addEventListener('touchstart',e=>{
   const it=e.target.closest('.acitem');
   if(!it) return;
+  acGhostGuard();
   pickACItem(it, acTarget, false);
 },{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!acGhostBlocked()) return;
+  /* 목록이 사라진 자리의 버튼으로 click이 복사되는 것을 원천 차단 */
+  if(e.cancelable!==false && e.preventDefault) e.preventDefault();
+},{passive:false});
 
 
 
@@ -4316,13 +4660,17 @@ function cellFavMsg(kind,on){
 function cellFavToggle(el){
   const c=cellFavCell(el); if(!c) return -1;
   const kind=c.dataset.favstore, key=c.dataset.favkey;
-  const st=cellFavStoreOf(kind);
-  const was=!!st[key];
-  if(was) delete st[key]; else st[key]=1;
+  let on;
+  if(kind==='s'){ on=favToggle(key); }              /* v20: ⭐ 끄기도 시각(favAt)을 남긴다 */
+  else {
+    const st=cellFavStoreOf(kind);
+    on=!st[key];
+    st[key]=st[key]?0:1;
+  }
   cellFavSaveOf(kind);
   render();
-  toast(cellFavMsg(kind,!was));
-  return was?0:1;
+  toast(cellFavMsg(kind,on));
+  return on?1:0;
 }
 function cellBlockNextClick(){
   cellBlockClick=true;
@@ -4419,12 +4767,8 @@ function syncCollect(){
   syncKeys().forEach(k=>{ let v=null; try{ v=localStorage.getItem(k); }catch(e){} if(v!=null&&v!=='') keys[k]=String(v); });
   return keys;
 }
-/* 저장이 일어나면 1.3초 뒤 한 번만 원격과 맞춘다(연타·채점 연속에도 요청이 몰리지 않게). */
-function syncTouch(){
-  if(!SYNC.on||!SYNC.token||!SYNC.gistId) return;
-  if(SYNC_T) clearTimeout(SYNC_T);
-  SYNC_T=setTimeout(()=>{ SYNC_T=null; syncNow({quiet:1}); },1300);
-}
+/* v20: 자동 업로드를 끈다 — `지금 저장하기`를 눌렀을 때만 원격에 올린다. */
+function syncTouch(){ return; }
 function syncHeaderDot(){
   const b=document.getElementById?document.getElementById('syncBtn'):null;
   const el=b||(typeof $==='function'?$('#syncBtn'):null);
@@ -4515,6 +4859,9 @@ function syncMergeKeys(a,b){
           m.rec={general:Object.assign({},((ao.rec||{}).general)||{},((bo.rec||{}).general)||{}),
                  closing:Object.assign({},((ao.rec||{}).closing)||{},((bo.rec||{}).closing)||{})};
           m.fav=Object.assign({},isObj(ao.fav)?ao.fav:{},isObj(bo.fav)?bo.fav:{});
+          m.favAt=Object.assign({},isObj(ao.favAt)?ao.favAt:{},isObj(bo.favAt)?bo.favAt:{});
+          m.memo=Object.assign({},isObj(ao.memo)?ao.memo:{},isObj(bo.memo)?bo.memo:{});
+          m.memoAt=Object.assign({},isObj(ao.memoAt)?ao.memoAt:{},isObj(bo.memoAt)?bo.memoAt:{});
           m.days=Object.assign({},isObj(ao.days)?ao.days:{},isObj(bo.days)?bo.days:{});
         } else {
           ['rec','star','wrong','f','n','sf','sn'].forEach(f=>{ if(isObj(ao[f])&&isObj(bo[f])) m[f]=Object.assign({},ao[f],bo[f]); });
@@ -4615,17 +4962,8 @@ function syncUndo(){
   }catch(e){ return false; }
 }
 function syncHasBackup(){ try{ return !!localStorage.getItem(SYNCBKKEY); }catch(e){ return false; } }
-function syncAutoPull(){
-  if(!SYNC.on||!SYNC.token||!SYNC.gistId) return;
-  const now=Date.now(); if(now-SYNC_PULL_AT<20000) return;
-  SYNC_PULL_AT=now;
-  syncNow({quiet:1}).then(res=>{
-    if(res&&res.ok&&res.action==='pull'){
-      try{ toast('☁️ 다른 기기 기록을 불러왔어요'); }catch(e){}
-      if(syncModalVisible()) openSync();
-    } else if(syncModalVisible()){ openSync(); }
-  }).catch(()=>{});
-}
+/* v20: 앱을 열거나 탭을 돌아올 때 자동으로 내려받지 않는다(수동 `불러오기`만). */
+function syncAutoPull(){ return; }
 const SYNC_ERRTXT=e=>{
   const s=String((e&&e.message)||e||'');
   if(/Failed to fetch|NetworkError|network/i.test(s)) return '인터넷 연결을 확인해 주세요';
@@ -4635,8 +4973,8 @@ const SYNC_ERRTXT=e=>{
 /* ── ☁️ 동기화 모달 ── */
 function syncResultMsg(res){
   const a=res&&res.action;
-  if(a==='push') return '☁️ 이 기기 기록을 올렸어요';
-  if(a==='pull') return '☁️ 다른 기기 기록을 내려받았어요';
+  if(a==='push') return '☁️ 이 기기 기록을 저장했어요';
+  if(a==='pull') return '☁️ 저장해 둔 기록을 불러왔어요';
   if(a==='merge') return '☁️ 두 기기 기록을 합쳤어요';
   if(a==='same') return '☁️ 이미 최신이에요';
   if(a==='create') return '☁️ 동기화 저장소를 만들었어요';
@@ -4684,13 +5022,14 @@ function openSync(keepErr){
   }
   m.innerHTML=`<div class="sheet">
     <h3><svg class="synci" viewBox="0 0 24 24"><path d="M6.5 18h11a3.5 3.5 0 0 0 .3-6.98A5.5 5.5 0 0 0 7.1 9.7A4.15 4.15 0 0 0 6.5 18z"/></svg>기기 동기화</h3>
-    <p><b class="syncon">동기화 켜짐</b> · 마지막 동기화 ${esc(syncAgo(SYNC.at))}</p>
-    <p class="syncmsg">문제를 풀거나 ⭐·테마가 바뀌면 1~2초 뒤 자동으로 맞춰지고, 앱을 다시 열 때 다른 기기 기록을 먼저 확인해요. 인터넷이 끊겨도 이 기기에는 그대로 저장돼요.</p>
+    <p><b class="syncon">동기화 켜짐</b> · 마지막 저장 ${esc(syncAgo(SYNC.at))}</p>
+    <p class="syncmsg">자동으로 올라가지 않고, <b>지금 저장하기</b> / <b>불러오기</b> 버튼을 눌렀을 때만 맞춰져요. 인터넷이 끊겨도 이 기기에는 그대로 저장돼요.</p>
     ${err}
     <div class="btngrid">
-      <button class="btn" id="syncNowBtn" data-act="sync-now">지금 동기화</button>
-      <button class="btn ghost" data-act="sync-off">연결 해제</button>
+      <button class="btn" id="syncNowBtn" data-act="sync-now">지금 저장하기</button>
+      <button class="btn ghost" id="syncPullBtn" data-act="sync-pull">불러오기</button>
     </div>
+    <button class="btn ghost block" data-act="sync-off">연결 해제</button>
     ${syncHasBackup()?'<button class="btn ghost block" data-act="sync-undo">이 기기 기록 되돌리기</button>':''}
     <button class="btn ghost block close" data-act="close">닫기</button>
   </div>`;
@@ -4714,8 +5053,54 @@ async function syncDoConnect(){
 }
 async function syncDoNow(){
   const btn=(typeof $==='function')?$('#syncNowBtn'):null;
-  if(btn){ btn.disabled=true; btn.textContent='확인 중…'; }
-  const res=await syncNow({manual:1});
+  if(btn){ btn.disabled=true; btn.textContent='올리는 중…'; }
+  const res=await syncUploadNow();
+  if(res&&res.ok){ SYNC.err=''; try{ toast(syncResultMsg(res)); }catch(e){} }
+  else { SYNC.err=SYNC_ERRTXT(res&&(res.error||res.reason)); try{ toast(SYNC.err); }catch(e){} }
+  openSync(true);
+}
+/* v20: `지금 저장하기` — 이 기기 기록을 원격 Gist로 올린다(자동 업로드 없음) */
+async function syncUploadNow(){
+  if(!SYNC.on||!SYNC.token||!SYNC.gistId) return {ok:false,reason:'off'};
+  if(SYNC_RUN) return {ok:false,reason:'busy'};
+  SYNC_RUN=true; SYNC.err='';
+  try{
+    const local=syncCollect();
+    if(!Object.keys(local).length) return {ok:false,error:'올릴 기록이 없어요'};
+    const got=await syncFetchRemote();
+    if(got&&got.missing) return await syncCreateGist(local);
+    return await syncPushKeys(local);
+  }catch(e){
+    SYNC.err=SYNC_ERRTXT(e);
+    return {ok:false,error:SYNC.err};
+  }finally{ SYNC_RUN=false; syncHeaderDot(); }
+}
+/* v20: `불러오기` — 원격 Gist 기록을 이 기기로 내려받는다(내려받기 전 백업 유지) */
+async function syncDownloadNow(){
+  if(!SYNC.on||!SYNC.token||!SYNC.gistId) return {ok:false,reason:'off'};
+  if(SYNC_RUN) return {ok:false,reason:'busy'};
+  SYNC_RUN=true; SYNC.err='';
+  try{
+    const got=await syncFetchRemote();
+    if(got&&got.missing) return {ok:false,error:'저장해 둔 기록이 없어요'};
+    const rp=(got&&got.payload&&got.payload.keys)?got.payload.keys:null;
+    if(!rp||!Object.keys(rp).length) return {ok:false,error:'저장해 둔 기록이 없어요'};
+    if(syncHashKeys(rp)===syncHashKeys(syncCollect())){ SYNC.at=Date.now(); syncSave(); return {ok:true,action:'same'}; }
+    syncSnapshot();                      /* 내려받기 전 이 기기 기록을 백업해 둔다 */
+    syncApplyKeys(rp);
+    syncReload();
+    SYNC.h=syncHashKeys(rp); SYNC.u=+(got.payload.updatedAt||0); SYNC.at=Date.now(); syncSave();
+    bulkSave(saveAll);                   /* 다른 탭에도 이 내려받기를 그대로 알린다 */
+    return {ok:true,action:'pull'};
+  }catch(e){
+    SYNC.err=SYNC_ERRTXT(e);
+    return {ok:false,error:SYNC.err};
+  }finally{ SYNC_RUN=false; syncHeaderDot(); }
+}
+async function syncDoPull(){
+  const btn=(typeof $==='function')?$('#syncPullBtn'):null;
+  if(btn){ btn.disabled=true; btn.textContent='불러오는 중…'; }
+  const res=await syncDownloadNow();
   if(res&&res.ok){ SYNC.err=''; try{ toast(syncResultMsg(res)); }catch(e){} }
   else { SYNC.err=SYNC_ERRTXT(res&&(res.error||res.reason)); try{ toast(SYNC.err); }catch(e){} }
   openSync(true);
@@ -4737,7 +5122,8 @@ function navSig(){
     ui.vou.idx, ui.vou.filter, ui.vou.diff, ui.vou.view,
     ui.ledg.idx, ui.ledg.filter, ui.ledg.diff, ui.ledg.cat,
     ui.calc.mode, ui.calc.idx, ui.calc.diff,
-    ui.sq.pos, ui.sq.filter, ui.pair.mode, ui.pair.pos, ui.report.catOpen?1:0].join('|');
+    ui.sq.pos, ui.sq.filter, ui.pair.mode, ui.pair.pos, ui.report.catOpen?1:0,
+    ui.fav.grid?1:0].join('|');
 }
 /* 스냅샷 — ui·Q·S.mode를 통째로 담는다. 배열에 붙은 _key(순서 서명)는 JSON에 안 남으니 따로 담는다 */
 function navSnap(){
@@ -4845,11 +5231,10 @@ if(!ui.pairOpen['0-0']) PAIRS.forEach((p,pi)=>p.rows.forEach((r,ri)=>{ui.pairOpe
 ui.elem.i=Math.floor(Math.random()*ELEMS.length);
 render();
 backBoot();
-/* v15: 연결돼 있으면 켜진 표시 + 앱을 열 때 원격 기록 먼저 확인 */
+/* v20: 자동 동기화 없음 — 앱을 열어도 원격을 먼저 확인하지 않는다(☁️ 안의 수동 버튼만) */
 syncHeaderDot();
-syncAutoPull();
-try{ document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') syncAutoPull(); }); }catch(e){}
-try{ if(window&&window.addEventListener) window.addEventListener('focus',function(){ syncAutoPull(); }); }catch(e){}
+try{ if(window&&window.addEventListener) window.addEventListener('storage', storageOnChange); }catch(e){}
+try{ Object.keys(localStorage).forEach(k=>{ const o=rawStore(k); if(o&&o.w) SEEN_W[k]=+o.w; }); }catch(e){}
 </script>
 </body>
 </html>
