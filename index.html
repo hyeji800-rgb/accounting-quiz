@@ -1100,6 +1100,8 @@ html.light .ln .amt,html.light .ln .acc,html.light .ln .pty{background:#f7fafd}
 }
 /* ── v15: ☁️ 기기 동기화 버튼 · 모달 ── */
 .syncbtn{position:relative;font-size:13px;line-height:1}
+.syncbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sheet h3 .synci{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:5px}
 .syncbtn.on{border-color:#22c55e;box-shadow:0 0 0 2px rgba(34,197,94,.16)}
 .syncbtn.on::after{content:'';position:absolute;top:-1px;right:-1px;width:7px;height:7px;border-radius:50%;background:#22c55e;border:1.5px solid #0b1118}
 :where(html.light) .syncbtn.on::after{border-color:#ffffff}
@@ -1123,7 +1125,7 @@ html.light .ln .amt,html.light .ln .acc,html.light .ln .pty{background:#f7fafd}
         <button class="dday" id="dday" data-act="dday">시험 D-9</button>
         <button class="ibtn" data-act="intro" aria-label="앱 소개">i</button>
         <button class="ibtn themebtn" id="themeBtn" data-act="theme" aria-label="화이트 모드로 보기" title="화이트 모드로 보기">☀️</button>
-        <button class="ibtn syncbtn" id="syncBtn" data-act="sync" aria-label="기기 동기화" title="기기 동기화">☁️</button>
+        <button class="ibtn syncbtn" id="syncBtn" data-act="sync" aria-label="기기 동기화" title="기기 동기화"><svg viewBox="0 0 24 24"><path d="M6.5 18h11a3.5 3.5 0 0 0 .3-6.98A5.5 5.5 0 0 0 7.1 9.7A4.15 4.15 0 0 0 6.5 18z"/></svg></button>
       </div>
     </div>
   </header>
@@ -4405,7 +4407,7 @@ function openSync(){
   m.classList.remove('hidden');
   if(!on){
     m.innerHTML=`<div class="sheet">
-      <h3>☁️ 기기 동기화</h3>
+      <h3><svg class="synci" viewBox="0 0 24 24"><path d="M6.5 18h11a3.5 3.5 0 0 0 .3-6.98A5.5 5.5 0 0 0 7.1 9.7A4.15 4.15 0 0 0 6.5 18z"/></svg>기기 동기화</h3>
       <p>내 기기들끼리만 기록을 맞추는 <b>비밀 코드</b>예요. 입력하지 않으면 이 기기에만 저장돼요.</p>
       <input id="syncCode" class="syncin" type="password" placeholder="동기화 코드" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="btngrid" style="margin-top:10px">
@@ -4418,7 +4420,7 @@ function openSync(){
     return;
   }
   m.innerHTML=`<div class="sheet">
-    <h3>☁️ 기기 동기화</h3>
+    <h3><svg class="synci" viewBox="0 0 24 24"><path d="M6.5 18h11a3.5 3.5 0 0 0 .3-6.98A5.5 5.5 0 0 0 7.1 9.7A4.15 4.15 0 0 0 6.5 18z"/></svg>기기 동기화</h3>
     <p><b class="syncon">동기화 켜짐</b> · 마지막 동기화 ${esc(syncAgo(SYNC.at))}</p>
     <p class="syncmsg">문제를 풀거나 ⭐·테마가 바뀌면 1~2초 뒤 자동으로 맞춰지고, 앱을 다시 열 때 다른 기기 기록을 먼저 확인해요. 인터넷이 끊겨도 이 기기에는 그대로 저장돼요.</p>
     ${err}
