@@ -3150,7 +3150,7 @@ document.addEventListener('click',e=>{
   }
   if(act==='import'){ $('#fileIn').click(); return; }
   if(act==='reset-wrong'){
-    if(!confirm('틀린 문제 기록만 지울까요? (분개·결산 · 필기 · 계산·공식 · 전표 · 장부 · 계정과목)\n맞힌 기록과 ⭐는 남습니다.')) return;
+    if(!confirm('틀린 문제 기록만 지울까요? (분개·결산 · 필기 · 계산·공식 · 전표 · 장부 · 계정과목 · 13쌍)\n맞힌 기록과 ⭐는 남습니다.')) return;
     ['general','closing'].forEach(m=>Object.keys(S.rec[m]).forEach(k=>{ if(!S.rec[m][k].ok) delete S.rec[m][k]; }));
     Object.keys(TH.rec).forEach(k=>{ if(!TH.rec[k].ok) delete TH.rec[k]; });
     Object.keys(CK.f).forEach(k=>{ if(!CK.f[k].ok) delete CK.f[k]; });
