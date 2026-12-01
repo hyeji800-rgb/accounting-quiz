@@ -3864,6 +3864,7 @@ function pickACItem(it, input, goNext){
 }
 /* 같은 줄에서 다음 칸으로 (계정과목 → 거래처 → 금액) */
 function focusField(input, field){
+  hideAC();   /* 이동할 때 열려 있던 자동완성 목록을 닫아 아래 칸을 가리지 않게 */
   const line=input.closest('.ln'); if(!line) return;
   const el=line.querySelector('.'+field);
   if(el && !el.readOnly){ el.focus(); if(el.select) try{ el.select(); }catch(e){} return; }
