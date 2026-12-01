@@ -1300,7 +1300,7 @@ nav.tabbar button.on{font-weight:800}
 .bmn{flex:1;min-width:0;font-size:13px;font-weight:800;color:#eaf2fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bmpin{flex:none;font-size:11px;font-weight:800;color:#7f93a8;background:none;border:0;padding:2px 2px}
 .bmpin.on{color:#fbbf24}
-.bmnote{width:100%;box-sizing:border-box;background:#0e1620;border:1px solid #24344a;border-radius:10px;color:#e9eef5;font-size:12px;line-height:1.5;padding:8px 10px;resize:vertical;min-height:52px;font-family:inherit}
+.bmnote{width:100%;box-sizing:border-box;background:#0e1620;border:1px solid #24344a;border-radius:10px;color:#e9eef5;font-size:12px;line-height:1.6;padding:9px 10px;resize:vertical;min-height:76px;height:auto;font-family:inherit;white-space:pre-wrap}
 .bmnote:focus{outline:none;border-color:#2f6fd0}
 .bmbtns{display:flex;gap:6px;margin-top:7px}
 .bmbtns button{flex:1;font-size:11.5px;font-weight:800;padding:7px 4px;border-radius:9px;border:1px solid #26374a;background:#131e29;color:#9db0c5}
@@ -4641,7 +4641,7 @@ function bmCardHTML(it,i){
       <div class="bmn">${esc(lab)}</div>
       <button class="bmpin ${it.pin?'on':''}" data-act="bm-pin" data-id="${esc(it.id)}" title="상시 보기 / 접어 보기">${it.pin?'📌 상시':'📍 접힘'}</button>
     </div>
-    <textarea class="bmnote" data-bm-note="${esc(it.id)}" placeholder="모르는 거 / 아는 거 / 알 거 — 이 화면에 적어 두기">${esc(it.note||'')}</textarea>
+    <textarea class="bmnote" rows="3" data-bm-note="${esc(it.id)}" placeholder="모르는 거 / 아는 거 / 알 거 — 이 화면에 적어 두기">${esc(it.note||'')}</textarea>
     <div class="bmbtns">
       <button class="jump" data-act="bm-open" data-id="${esc(it.id)}">이 화면으로 가기 ›</button>
       <button class="del" data-act="bm-del" data-id="${esc(it.id)}">삭제</button>
@@ -4694,6 +4694,7 @@ document.addEventListener('input',e=>{
   if(!t||!t.dataset||!t.dataset.bmNote) return;
   const it=bmFind(t.dataset.bmNote); if(!it) return;
   it.note=String(t.value||''); it.at=Date.now(); bmScheduleSave();
+  try{ t.style.height='auto'; t.style.height=Math.min(260,Math.max(76,t.scrollHeight))+'px'; }catch(e){}
 });
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');
