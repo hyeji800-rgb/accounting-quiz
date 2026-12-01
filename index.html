@@ -3857,7 +3857,7 @@ function pickACItem(it, input, goNext){
   if(pty) pty.placeholder=partyNeed(name)?'거래처 (필수)':(name?'거래처 (선택)':'거래처');
   hideAC();
   updateTotals();
-  if(goNext) focusField(input, partyNeed(name)?'pty':'amt');
+  if(goNext) focusField(input, 'pty');   /* 케이렙처럼 계정과목 → 거래처 → 금액 순서로 */
 }
 /* 같은 줄에서 다음 칸으로 (계정과목 → 거래처 → 금액) */
 function focusField(input, field){
