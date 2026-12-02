@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
 <title>혜지의 전산회계 1급</title>
-<meta name="app-build" content="v23-2026-12-02">
+<meta name="app-build" content="v24-2026-12-02">
 <script>try{var t=localStorage.getItem("jh_theme_v1");if(t==="light"){document.documentElement.className="light";document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -236,7 +236,7 @@ h2.sec .mut{color:#7b8ea4;font-weight:600;font-size:12px;margin-left:6px}
 .road .num{width:23px;height:23px;border-radius:50%;background:#1b2836;border:1px solid #2c3d52;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#9fb3c9;flex:none}
 .road .tx{flex:1;min-width:0}
 .road .tx b{display:block;font-size:13px;font-weight:800}
-.road .tx small{color:#7f93a9;font-size:11px}
+.road .tx small{color:#7f93a9;font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .road .go{color:#4a5c72;font-size:16px}
 .road.done .num{background:rgba(34,197,94,.16);border-color:#22c55e;color:#4ade80}
 .foot{text-align:center;font-size:11px;color:#5e7187;padding:16px 0 4px}
@@ -1347,6 +1347,67 @@ html.light .accprog .bar{background:#e9eef5}
 .accrow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-start}
 .accrow .accn{flex:1;min-width:0}
 .accrow .prow{flex:1 1 100%}
+
+/* ── v24 · 홈 한 줄 · 힌트 핵심이론 · 북마크 접기/검색 · 함정 접기 · 타이머 ── */
+.tipbox.hbx b{display:block}
+.hbx .hbtopic{font-size:11.5px;font-weight:800;color:#f6c274;margin:1px 0 4px}
+.hbx .caollist{color:#f0dcbb;font-size:12.2px;line-height:1.62;margin-top:2px}
+.hbx .hbfx{margin-top:7px;font-size:11.8px;font-weight:700;color:#e7cf9f;line-height:1.65}
+.hbx .hbchk{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:11.3px;font-weight:700;color:#dcc08c}
+.hbx .jumpbtn{margin-top:10px;border-color:#a16207;background:rgba(245,158,11,.14);color:#fbbf24}
+html.light .hbx .hbtopic{color:#92400e}
+html.light .hbx .caollist{color:#5b3a06}
+html.light .hbx .hbfx{color:#7c4a03}
+html.light .hbx .hbchk{color:#7c4a03}
+html.light .hbx .jumpbtn{background:#fef3c7;border-color:#d97706;color:#92400e}
+.trapT{width:100%;display:flex;align-items:center;gap:7px;margin-top:10px;padding:9px 11px;border-radius:11px;
+  border:1px solid #2b3b4e;background:#131e29;color:#c3d4e4;font-size:12.5px;font-weight:800;text-align:left}
+.trapT .ncr{color:#5f7691;font-size:11px;flex:none}
+.trapT .tcnt{margin-left:auto;font-size:11px;font-weight:800;color:#7f93a9;background:#0e1620;border:1px solid #24344a;border-radius:999px;padding:1px 8px}
+.trapT.on{border-color:#2f6fd0;background:rgba(29,111,243,.1);color:#cfe2f8}
+html.light .trapT{background:#f5f8fb;border-color:#dde5ee;color:#2c3846}
+html.light .trapT .tcnt{background:#fff;border-color:#dde5ee;color:#5a6e83}
+html.light .trapT.on{background:#eaf2fd;border-color:#2f6fd0;color:#1d4ed8}
+.bmnote{min-height:38px!important;padding:7px 10px;line-height:1.5;font-size:12.5px}
+.bmsearch{width:100%;box-sizing:border-box;margin-top:8px;background:#0e1620;border:1px solid #24344a;border-radius:11px;
+  color:#e9eef5;font-size:13px;font-weight:700;padding:9px 11px;font-family:inherit}
+.bmsearch:focus{outline:none;border-color:#2f6fd0}
+html.light .bmsearch{background:#fff;border-color:#dde5ee;color:#1d2b3a}
+.bmup{flex:none;width:24px;height:24px;border-radius:8px;border:1px solid #26374a;background:#131e29;color:#9db0c5;font-size:12px;font-weight:900;line-height:1}
+.bmfold{flex:none;font-size:10.5px;font-weight:800;color:#8fb8ee;background:none;border:1px solid #26374a;border-radius:8px;padding:3px 7px;white-space:nowrap}
+html.light .bmup{background:#f2f6fa;border-color:#dde5ee;color:#4a5d72}
+html.light .bmfold{color:#1d4ed8;border-color:#d5e4f4}
+.bmpv{display:block;width:100%;text-align:left;font-size:12px;font-weight:700;color:#9db0c5;background:#0e1620;
+  border:1px dashed #24344a;border-radius:10px;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit}
+html.light .bmpv{background:#f7f9fc;border-color:#dde5ee;color:#59697b}
+.bmcard[hidden]{display:none}
+.ansinline{gap:6px;flex-wrap:wrap}
+.ansinline button.pass{color:#fbbf24;border-color:#a16207;background:rgba(245,158,11,.1)}
+html.light .ansinline button.pass{color:#92400e;border-color:#d97706;background:#fef3c7}
+.tbar{position:fixed;z-index:58;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;
+  background:#0f1a26;border:1px solid #24344a;border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+.tbar.hidden{display:none}
+.tbh{display:flex;align-items:center;gap:7px;padding:6px 11px}
+.tbw{font-size:10.5px;font-weight:800;color:#8fb8ee;white-space:nowrap}
+.tbt{flex:1;font-size:17px;font-weight:900;color:#e9eef5;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.tbt.low{color:#fca5a5}
+.tbh button{font-size:10.5px;font-weight:800;border:1px solid #26374a;background:#131e29;color:#9db0c5;border-radius:8px;padding:5px 8px}
+.tbh button.x{border:0;background:none;color:#7f93a8;font-size:14px;padding:2px 4px}
+html.light .tbar{background:#fff;border-color:#dde5ee}
+html.light .tbw{color:#1d4ed8}
+html.light .tbt{color:#16202b}
+html.light .tbh button{background:#f2f6fa;border-color:#dde5ee;color:#4a5d72}
+.memolist .mrow{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-top:1px dashed #24303f}
+.memolist .mrow:first-child{border-top:0}
+.memolist .mlab{flex:1;min-width:0}
+.memolist .mlab b{display:block;font-size:11.5px;font-weight:800;color:#8fb8ee}
+.memolist .mlab span{display:block;font-size:12px;color:#c3d4e4;line-height:1.55;white-space:pre-wrap;word-break:keep-all;margin-top:2px}
+.memolist .mgo{flex:none;font-size:10.5px;font-weight:800;color:#8fb8ee;background:none;border:1px solid #26374a;border-radius:8px;padding:4px 8px;white-space:nowrap}
+.memolist .mempty{font-size:12.5px;color:var(--dim2);line-height:1.7}
+html.light .memolist .mrow{border-top-color:#e9eef5}
+html.light .memolist .mlab b{color:#1d4ed8}
+html.light .memolist .mlab span{color:#2c3846}
+html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
 </style>
 </head>
 <body>
@@ -1365,6 +1426,7 @@ html.light .accprog .bar{background:#e9eef5}
   <main id="view"></main>
   <button id="bmfab" class="bmfab" data-act="bm-add" aria-label="현재 화면을 북마크에 담기">🔖</button>
   <div id="pinbar" class="hidden"></div>
+  <div id="timerbar" class="tbar hidden"></div>
   <nav class="tabbar" id="tabs"></nav>
 </div>
 <div id="modal" class="modal hidden"></div>
@@ -1489,7 +1551,7 @@ const PAIRS = [
 const PAIRQ =[{"p":0,"q":"09월 18일 ㈜강남에 지급하여야 하는 ○○ 2,500,000원 중 1,300,000원은 3개월 만기 약속어음을 발행하여 지급하고, 나머지는 면제받았다.","o":["매입할인","채무면제이익"],"a":1,"src":"제101회 4번","why":"우대","j":{"dr":[["외상매입금","㈜강남",2500000]],"cr":[["지급어음","㈜강남",1300000],["채무면제이익","",1200000]]}},{"p":0,"q":"10월 18일 대표이사로부터 차입한 잔액 19,500,000원에 대하여 채무를 면제받았다(해당 차입금은 단기차입금으로 계상되어 있다).","o":["매입할인","채무면제이익"],"a":1,"src":"제106회 7번","why":"우대","j":{"dr":[["단기차입금","대표이사",19500000]],"cr":[["채무면제이익","",19500000]]}},{"p":0,"q":"09월 02일 대주주인 전마나 씨로부터 차입한 단기차입금 20,000,000원 중 15,000,000원은 보통예금 계좌에서 이체하여 상환하고, 나머지 금액은 면제받기로 하였다.","o":["매입할인","채무면제이익"],"a":1,"src":"제109회 5번","why":"우대","j":{"dr":[["단기차입금","전마나",20000000]],"cr":[["보통예금","",15000000],["채무면제이익","",5000000]]}},{"p":0,"q":"07월 28일 거래처 ㈜경재전자의 ○○ 2,300,000원 중 2,000,000원은 당사에서 어음을 발행하여 지급하고 나머지는 면제받았다.","o":["매입할인","채무면제이익"],"a":1,"src":"제115회 4번","why":"우대","j":{"dr":[["외상매입금","㈜경재전자",2300000]],"cr":[["지급어음","㈜경재전자",2000000],["채무면제이익","",300000]]}},{"p":0,"q":"11월 14일 꼬마저축은행으로부터 차입한 장기차입금 20,000,000원 중 15,000,000원은 보통예금으로 상환하였고, 나머지 5,000,000원은 채무를 면제받았다.","o":["매입할인","채무면제이익"],"a":1,"src":"제124회 8번","why":"우대","j":{"dr":[["장기차입금","꼬마저축은행",20000000]],"cr":[["보통예금","",15000000],["채무면제이익","",5000000]]}},{"p":1,"q":"07월 30일 제품을 판매하고 ㈜초코로부터 받은 약속어음 5,000,000원을 만기가 도래하기 전에 보람은행에 할인하고, 할인료 30,000원을 차감한 후 보통예금 계좌로 입금되었다(단, 매각거래로 처리한다).","o":["매출할인","매출채권처분손실"],"a":1,"src":"제103회 4번","why":"어음","j":{"dr":[["보통예금","",4970000],["매출채권처분손실","",30000]],"cr":[["받을어음","㈜초코",5000000]]}},{"p":1,"q":"09월 30일 ㈜창창기계산업에 9월 20일 제품을 판매하고 발생한 ○○ 10,000,000원을 약정기일보다 10일 빠르게 회수하여 ○○의 3%를 할인해 주었다. 대금은 보통예금 계좌에 입금되었다.","o":["매출할인","매출채권처분손실"],"a":0,"src":"제105회 5번","why":"빠르게 회수","j":{"dr":[["보통예금","",9700000],["매출할인","",300000]],"cr":[["외상매출금","㈜창창기계산업",10000000]]}},{"p":1,"q":"10월 05일 제품을 판매하고 ㈜영춘으로부터 받은 받을어음 5,000,000원을 만기 이전에 주거래은행인 토스뱅크에 할인하고, 할인료 55,000원을 차감한 나머지 금액을 보통예금 계좌로 입금받았다. 단, 어음의 할인은 매각거래에 해당한다.","o":["매출할인","매출채권처분손실"],"a":1,"src":"제110회 6번","why":"어음","j":{"dr":[["보통예금","",4945000],["매출채권처분손실","",55000]],"cr":[["받을어음","㈜영춘",5000000]]}},{"p":1,"q":"08월 30일 자금 부족으로 인하여 ㈜재원에 대한 받을어음 50,000,000원을 만기일 전에 은행에서 할인받고, 할인료 5,000,000원을 차감한 잔액이 보통예금 계좌로 입금되었다(단, 본 거래는 매각거래이다).","o":["매출할인","매출채권처분손실"],"a":1,"src":"제114회 6번","why":"어음","j":{"dr":[["보통예금","",45000000],["매출채권처분손실","",5000000]],"cr":[["받을어음","㈜재원",50000000]]}},{"p":1,"q":"08월 05일 회사는 운영자금 문제를 해결하기 위해서, 보유 중인 ㈜기경상사의 받을어음 1,000,000원을 한국은행에 할인하였으며 할인료 260,000원을 공제하고 보통예금 계좌로 입금받았다(단, 매각거래로 간주한다).","o":["매출할인","매출채권처분손실"],"a":1,"src":"제116회 4번","why":"어음","j":{"dr":[["보통예금","",740000],["매출채권처분손실","",260000]],"cr":[["받을어음","㈜기경상사",1000000]]}},{"p":1,"q":"11월 20일 보유 중인 ㈜아름전자의 받을어음 5,000,000원을 하나은행에 할인하였으며 할인료 75,000원을 공제하고 보통예금 계좌로 입금받았다. 단, 매각거래로 간주한다.","o":["매출할인","매출채권처분손실"],"a":1,"src":"제122회 9번","why":"어음","j":{"dr":[["보통예금","",4925000],["매출채권처분손실","",75000]],"cr":[["받을어음","㈜아름전자",5000000]]}},{"p":2,"q":"09월 30일 ㈜창창기계산업에 9월 20일 제품을 판매하고 발생한 ○○ 10,000,000원을 약정기일보다 10일 빠르게 회수하여 ○○의 3%를 할인해 주었다. 대금은 보통예금 계좌에 입금되었다.","o":["외상매입금","미지급금","외상매출금","미수금"],"a":2,"src":"제105회 5번","why":"외상","j":{"dr":[["보통예금","",9700000],["매출할인","",300000]],"cr":[["외상매출금","㈜창창기계산업",10000000]]}},{"p":2,"q":"12월 28일 사무실에서 사용할 비품으로 공기청정기를 구입하고 구입대금은 신용카드로 결제하였다(카드대금은 ○○ 계정을 사용할 것) ㆍ[증빙] ㈜윤서전자 공기청정기(25평형) 3,000,000원, 씨티카드 결제","o":["외상매입금","미지급금","외상매출금","미수금"],"a":1,"src":"제101회 8번","why":"카드","j":{"dr":[["비품","",3000000]],"cr":[["미지급금","씨티카드",3000000]]}},{"p":2,"q":"11월 30일 해외거래처인 ACE에 수출(선적일：11월 1일)한 제품에 대한 ○○ $2,000를 회수하였다. 외화로 회수한 ○○은 즉시 원화로 환전하여 당사 보통예금 계좌에 입금하였다.","o":["외상매입금","미지급금","외상매출금","미수금"],"a":2,"src":"제102회 9번","why":"외상","j":{"dr":[["보통예금","",2300000]],"cr":[["외상매출금","ACE",2200000],["외환차익","",100000]],"n":"선적일 1,100원/$ · 회수일 1,150원/$ → $2,000 × 1,150원 = 2,300,000원"}},{"p":2,"q":"11월 05일 ㈜다원의 제품매출 외상대금 4,000,000원 중 3,000,000원은 동점 발행 약속어음으로 받고, 1,000,000원은 금전소비대차계약(1년 대여)으로 전환하였다.","o":["외상매입금","미지급금","외상매출금","미수금"],"a":2,"src":"제107회 8번","why":"외상","j":{"dr":[["받을어음","㈜다원",3000000],["단기대여금","㈜다원",1000000]],"cr":[["외상매출금","㈜다원",4000000]]}},{"p":2,"q":"10월 28일 중국의 ‘lailai co. ltd’에 대한 제품 수출 ○○ 30,000달러(선적일 기준환율：₩1,300/$)를 회수하여 즉시 원화 보통예금 계좌로 입금하였다(단, 입금일의 기준환율은 ₩1,380/$이다).","o":["외상매입금","미지급금","외상매출금","미수금"],"a":2,"src":"제111회 9번","why":"외상","j":{"dr":[["보통예금","",41400000]],"cr":[["외상매출금","lailai co. ltd.",39000000],["외환차익","",2400000]]}},{"p":2,"q":"09월 12일 중국의 DOKY사에 대한 제품 수출 ○○ 10,000$(선적일 기준환율：1,400원/$)를 회수하여 즉시 원화 보통예금 계좌로 입금하였다(단, 입금일의 기준환율은 1,380원/$이다).","o":["외상매입금","미지급금","외상매출금","미수금"],"a":2,"src":"제115회 6번","why":"외상","j":{"dr":[["보통예금","",13800000],["외환차손","",200000]],"cr":[["외상매출금","DOKY사",14000000]]}},{"p":3,"q":"08월 16일 영업부 사무실의 파손된 유리창을 교체하고, 대금 2,800,000원은 당좌수표를 발행하여 지급하다(수익적 지출로 처리하시오).","o":["현금","당좌예금","당좌차월"],"a":1,"src":"제105회 4번","why":"당좌수표를 발행","j":{"dr":[["수선비(판)","",2800000]],"cr":[["당좌예금","",2800000]]}},{"p":3,"q":"10월 19일 ㈜용인의 ○○ 2,500,000원에 대해 타인이 발행한 당좌수표 1,500,000원과 ㈜수원에 제품을 판매하고 받은 ㈜수원 발행 약속어음 1,000,000원을 배서하여 지급하다.","o":["현금","당좌예금","당좌차월"],"a":0,"src":"제109회 6번","why":"타인발행","j":{"dr":[["외상매입금","㈜용인",2500000]],"cr":[["현금","",1500000],["받을어음","㈜수원",1000000]]}},{"p":3,"q":"07월 04일 나노컴퓨터에 지급하여야 할 ○○ 5,000,000원과 나노컴퓨터로부터 수취하여야 할 ○○ 3,000,000원을 상계하여 처리하고, 잔액은 당좌수표를 발행하여 지급하였다.","o":["현금","당좌예금","당좌차월"],"a":1,"src":"제110회 4번","why":"당좌수표를 발행","j":{"dr":[["외상매입금","나노컴퓨터",5000000]],"cr":[["외상매출금","나노컴퓨터",3000000],["당좌예금","",2000000]]}},{"p":3,"q":"07월 16일 ㈜홍명으로부터 원재료를 구입하기로 계약하고, 계약금 1,000,000원은 당좌수표를 발행하여 지급하였다.","o":["현금","당좌예금","당좌차월"],"a":1,"src":"제111회 5번","why":"당좌수표를 발행","j":{"dr":[["선급금","㈜홍명",1000000]],"cr":[["당좌예금","",1000000]]}},{"p":3,"q":"09월 12일 제조공장의 기계장치를 우리기계에 처분하고 매각대금으로 받은 약속어음 8,000,000원의 만기가 도래하여 우리기계가 발행한 당좌수표로 회수하였다.","o":["현금","당좌예금","당좌차월"],"a":0,"src":"제111회 8번","why":"타인발행","j":{"dr":[["현금","",8000000]],"cr":[["미수금","우리기계",8000000]]}},{"p":3,"q":"07월 15일 ㈜상수로부터 원재료를 구입하기로 계약하고, 당좌수표를 발행하여 계약금 3,000,000원을 지급하였다.","o":["현금","당좌예금","당좌차월"],"a":1,"src":"제113회 4번","why":"당좌수표를 발행","j":{"dr":[["선급금","㈜상수",3000000]],"cr":[["당좌예금","",3000000]]}},{"p":4,"q":"08월 31일 제품의 제조공장에서 사용할 기계장치(공정가치 5,500,000원)를 대주주로부터 무상으로 받았다.","o":["기부금","자산수증이익"],"a":1,"src":"제108회 7번","why":"무상","j":{"dr":[["기계장치","",5500000]],"cr":[["자산수증이익","",5500000]]}},{"p":4,"q":"08월 20일 인근 주민센터에 판매용 제품(원가 2,000,000원, 시가 3,500,000원)을 기부하였다.","o":["기부금","자산수증이익"],"a":0,"src":"제109회 4번","why":"기부","j":{"dr":[["기부금","",2000000]],"cr":[["제품","",2000000]]}},{"p":4,"q":"08월 22일 공장에서 사용할 비품(공정가치 5,000,000원)을 대주주로부터 무상으로 받았다.","o":["기부금","자산수증이익"],"a":1,"src":"제116회 6번","why":"무상","j":{"dr":[["비품","",5000000]],"cr":[["자산수증이익","",5000000]]}},{"p":4,"q":"07월 20일 파주시청에 판매용 제품(원가 20,000,000원, 시가 35,000,000원)을 기부하였다.","o":["기부금","자산수증이익"],"a":0,"src":"제117회 4번","why":"기부","j":{"dr":[["기부금","",20000000]],"cr":[["제품","",20000000]]}},{"p":4,"q":"08월 29일 당사가 만든 제품(원가 8,000,000원, 시가 10,000,000원)을 부산시청에 기부하였다.","o":["기부금","자산수증이익"],"a":0,"src":"제123회 5번","why":"기부","j":{"dr":[["기부금","",8000000]],"cr":[["제품","",8000000]]}},{"p":4,"q":"08월 27일 회사 임원으로부터 공장용 ○○를 증여받았다. 증여 당시 ○○의 공정가치는 200,000,000원이고 임원은 해당 ○○를 2년 전에 100,000,000원에 취득하였다.","o":["기부금","자산수증이익"],"a":1,"src":"제125회 7번","why":"무상","j":{"dr":[["토지","",200000000]],"cr":[["자산수증이익","",200000000]]}},{"p":5,"q":"12월 01일 단기시세차익을 목적으로 ㈜ABC(시장성 있는 주권상장법인에 해당)의 주식 100주를 주당 25,000원에 취득하였다. 이와 별도로 발생한 취득 시 수수료 50,000원과 함께 대금은 모두 보통예금 계좌에서 이체하여 지급하였다.","o":["단기매매증권","매도가능증권","만기보유증권"],"a":0,"src":"제116회 9번","why":"단기","j":{"dr":[["단기매매증권","",2500000],["수수료비용","",50000]],"cr":[["보통예금","",2550000]]}},{"p":5,"q":"07월 26일 단기 시세차익을 목적으로 당해 연도에 취득하였던 ㈜서울의 주식 3,000주(1주당 액면가 5,000원, 1주당 취득가 10,000원)를 전부 35,000,000원에 처분하고 대금은 보통예금 계좌로 입금받았다.","o":["단기매매증권","매도가능증권","만기보유증권"],"a":0,"src":"제122회 4번","why":"단기","j":{"dr":[["보통예금","",35000000]],"cr":[["단기매매증권","",30000000],["단기매매증권처분이익","",5000000]]}},{"p":5,"q":"10월 22일 당사는 단기 시세차익을 목적으로 ㈜클리어전자의 주식을 취득하면서 4,515,000원(매입수수료 15,000원 포함)을 보통예금계좌로 지급하였다(단, 관련 비용은 영업외비용 중 적절한 계정으로 처리하고, 하나의 전표로 회계처리할 것).","o":["단기매매증권","매도가능증권","만기보유증권"],"a":0,"src":"제127회 8번","why":"단기","j":{"dr":[["단기매매증권","",4500000],["수수료비용","",15000]],"cr":[["보통예금","",4515000]]}},{"p":5,"q":"당사가 단기시세차익을 목적으로 취득한 ㈜삼호산업 주식의 취득가액 및 기말 현재 공정가액은 다음과 같으며, 공정가액으로 평가하기로 한다 ㆍ[자료] ㈜삼호산업 취득가액 64,000,000원, 2026.12.31. 공정가액 49,000,000원","o":["단기매매증권","매도가능증권","만기보유증권"],"a":0,"src":"제105회 20번","why":"단기","j":{"dr":[["단기매매증권평가손실","",15000000]],"cr":[["단기매매증권","",15000000]]}},{"p":5,"q":"당기 중 단기간 시세차익을 목적으로 시장성이 있는 유가증권을 75,000,000원에 취득하였다. 당기말 해당 유가증권의 시가는 73,000,000원이다.","o":["단기매매증권","매도가능증권","만기보유증권"],"a":0,"src":"제109회 20번","why":"단기","j":{"dr":[["단기매매증권평가손실","",2000000]],"cr":[["단기매매증권","",2000000]]}},{"p":5,"q":"당기 중 단기시세차익을 목적으로 ㈜눈사람의 주식 100주(1주당 액면금액 100원)를 10,000,000원에 취득하였으나, 기말 현재 시장가격은 12,500,000원이다(단, ㈜눈사람의 주식은 시장성이 있다).","o":["단기매매증권","매도가능증권","만기보유증권"],"a":0,"src":"제114회 18번","why":"단기","j":{"dr":[["단기매매증권","",2500000]],"cr":[["단기매매증권평가이익","",2500000]]}},{"p":6,"q":"10월 02일 공장 신축용 ○○를 취득하였으며, 취득대가로 당사의 주식 100,000주(주당 액면금액 5,000원)를 신규 발행하여 발급하였다. 취득 당시 ○○의 공정가치는 500,000,000원이다.","o":["자본금","주식발행초과금","주식할인발행차금"],"a":0,"src":"제120회 7번","why":"액면","j":{"dr":[["토지","",500000000]],"cr":[["자본금","",500000000]]}},{"p":6,"q":"10월 26일 주당 발행가액 6,000원에 유상증자를 실시하여 신주 10,000주(주당 액면가액 5,000원)를 발행하였으며, 주금납입액은 보통예금 계좌에 입금되었다. 단, 증자 전 ○○ 계정의 잔액은 1,000,000원이다.","o":["자본금","주식발행초과금","주식할인발행차금"],"a":1,"src":"제103회 7번","why":"초과","j":{"dr":[["보통예금","",60000000]],"cr":[["자본금","",50000000],["주식할인발행차금","",1000000],["주식발행초과금","",9000000]]}},{"p":6,"q":"10월 07일 주당 액면가액이 5,000원인 보통주 1,000주를 주당 7,000원에 발행하였고, 발행가액 전액이 보통예금 계좌로 입금되었다(단, 하나의 전표로 처리하며 신주 발행 전 ○○ 잔액은 1,000,000원이고 신주발행비용은 없다고 가정한다).","o":["자본금","주식발행초과금","주식할인발행차금"],"a":1,"src":"제115회 7번","why":"초과","j":{"dr":[["보통예금","",7000000]],"cr":[["자본금","",5000000],["주식할인발행차금","",1000000],["주식발행초과금","",1000000]]}},{"p":6,"q":"09월 21일 보통주 10,000주를 신규 발행하여 증자대금 12,000,000원이 보통예금으로 입금되었다. 1주당 액면가는 500원, 1주당 발행가액은 1,200원이다.","o":["자본금","주식발행초과금","주식할인발행차금"],"a":1,"src":"제118회 7번","why":"초과","j":{"dr":[["보통예금","",12000000]],"cr":[["자본금","",5000000],["주식발행초과금","",7000000]]}},{"p":6,"q":"08월 20일 보통주 1,000주(액면가 10,000원)를 주당 9,500원에 신주 발행하였고, 유상증자 대금은 보통예금으로 입금되었다. 단, 신주발행비는 생략하기로 한다.","o":["자본금","주식발행초과금","주식할인발행차금"],"a":2,"src":"제125회 6번","why":"할인발행","j":{"dr":[["보통예금","",9500000],["주식할인발행차금","",500000]],"cr":[["자본금","",10000000]]}},{"p":6,"q":"10월 27일 주당 액면가액이 10,000원인 보통주 2,000주를 주당 13,000원에 발행하고, 신주납입대금은 신주 발행에 소요된 비용 400,000원을 차감한 잔액이 보통예금 계좌에 입금되었다(단, 하나의 전표로 처리하며 신주 발행 전 ○○ 잔액은 없는 것으로 한다).","o":["자본금","주식발행초과금","주식할인발행차금"],"a":1,"src":"제105회 6번","why":"초과","j":{"dr":[["보통예금","",25600000]],"cr":[["자본금","",20000000],["주식발행초과금","",5600000]]}},{"p":7,"q":"12월 30일 ㈜동진상사는 영업부 임직원의 퇴직금에 대하여 확정급여형(DB형) 퇴직연금에 가입하고 있으며, 12월분 퇴직연금 납입액 5,500,000원을 당사 보통예금 계좌에서 이체하였다. 단, 납입액 5,500,000원 중 2%는 금융기관에 지급하는 수수료이다.","o":["퇴직급여","퇴직연금운용자산"],"a":1,"src":"제101회 9번","why":"DB납입","j":{"dr":[["퇴직연금운용자산","",5390000],["수수료비용(판)","",110000]],"cr":[["보통예금","",5500000]]}},{"p":7,"q":"11월 04일 확정기여형(DC형) 퇴직연금 불입액 5,000,000원(영업부 2,000,000원, 생산부 3,000,000원)이 보통예금 계좌에서 이체되었다.","o":["퇴직급여","퇴직연금운용자산"],"a":0,"src":"제106회 9번","why":"DC납입","j":{"dr":[["퇴직급여(판)","",2000000],["퇴직급여(제)","",3000000]],"cr":[["보통예금","",5000000]]}},{"p":7,"q":"11월 11일 영업부 직원에 대한 확정기여형(DC) 퇴직연금 7,000,000원을 하나은행 보통예금 계좌에서 이체하여 납입하였다. 이 금액에는 연금운용에 대한 수수료 200,000원이 포함되어 있다.","o":["퇴직급여","퇴직연금운용자산"],"a":0,"src":"제109회 8번","why":"DC납입","j":{"dr":[["퇴직급여(판)","",6800000],["수수료비용(판)","",200000]],"cr":[["보통예금","",7000000]]}},{"p":7,"q":"09월 26일 영업부서의 사원이 퇴직하여 퇴직연금 5,000,000원을 확정급여형(DB) 퇴직연금에서 지급하였다(단, ○○ 감소로 회계처리하기로 한다).","o":["퇴직급여충당부채","퇴직연금운용자산"],"a":0,"src":"제112회 7번","why":"DB지급","j":{"dr":[["퇴직급여충당부채","",5000000]],"cr":[["퇴직연금운용자산","",5000000]]}},{"p":7,"q":"07월 05일 영업팀 직원들에 대한 확정기여형(DC형) 퇴직연금 납입액 1,400,000원을 보통예금 계좌에서 이체하여 납입하였다.","o":["퇴직급여","퇴직연금운용자산"],"a":0,"src":"제114회 4번","why":"DC납입","j":{"dr":[["퇴직급여(판)","",1400000]],"cr":[["보통예금","",1400000]]}},{"p":7,"q":"09월 11일 제조부 직원들에 대한 확정급여형(DB형) 퇴직연금 납입액 3,000,000원을 보통예금 계좌에서 이체하여 납입하였다.","o":["퇴직급여","퇴직연금운용자산"],"a":1,"src":"제119회 6번","why":"DB납입","j":{"dr":[["퇴직연금운용자산","",3000000]],"cr":[["보통예금","",3000000]]}},{"p":8,"q":"09월 26일 우리은행에 예치한 정기예금 50,000,000원의 만기일이 도래하여 정기예금 이자에 대한 원천징수세액을 차감한 후 보통예금 계좌로 입금되었다(단, 원천징수세액은 자산으로 처리한다).","o":["예수금","선납세금","세금과공과","미지급세금"],"a":1,"src":"제103회 6번","why":"중간예납","j":{"dr":[["보통예금","",50423000],["선납세금","",77000]],"cr":[["정기예금","",50000000],["이자수익","",500000]],"n":"해지원금 50,000,000 · 이자 500,000 · 원천징수 77,000 → 실지급 50,423,000원"}},{"p":8,"q":"08월 08일 지난달 근로소득 지급액에 대한 원천징수세액인 ○○ 220,000원 중 200,000원은 보통예금으로 납부하고, 나머지는 현금으로 납부하다(단, 하나의 전표로 처리하되, 거래처명은 기재하지 말 것).","o":["예수금","선납세금","세금과공과","미지급세금"],"a":0,"src":"제104회 5번","why":"원천징수","j":{"dr":[["예수금","",220000]],"cr":[["보통예금","",200000],["현금","",20000]]}},{"p":8,"q":"08월 23일 임시주주총회에서 6월 29일 결의하고 미지급한 중간배당금 10,000,000원에 대하여 원천징수세액 1,540,000원을 제외한 금액을 보통예금 계좌에서 지급하였다.","o":["예수금","선납세금","세금과공과","미지급세금"],"a":0,"src":"제108회 6번","why":"원천징수","j":{"dr":[["미지급배당금","",10000000]],"cr":[["보통예금","",8460000],["예수금","",1540000]]}},{"p":8,"q":"10월 30일 영업부에서 대한상공회의소 회비 500,000원을 보통예금 계좌에서 지급하고 납부영수증을 수취하였다.","o":["예수금","선납세금","세금과공과","미지급세금"],"a":2,"src":"제110회 7번","why":"자동차세","j":{"dr":[["세금과공과(판)","",500000]],"cr":[["보통예금","",500000]]}},{"p":8,"q":"12월 21일 보통예금 계좌를 확인한 결과, 결산이자 500,000원에서 원천징수세액 77,000원을 차감한 금액이 입금되었음을 확인하였다(단, 원천징수세액은 자산으로 처리할 것).","o":["예수금","선납세금","세금과공과","미지급세금"],"a":1,"src":"제110회 9번","why":"중간예납","j":{"dr":[["보통예금","",423000],["선납세금","",77000]],"cr":[["이자수익","",500000]]}},{"p":8,"q":"07월 10일 회사는 6월에 관리부 직원의 급여를 지급하면서 원천징수한 근로소득세 20,000원과 지방소득세 2,000원을 보통예금 계좌에서 이체하여 납부하였다.","o":["예수금","선납세금","세금과공과","미지급세금"],"a":0,"src":"제111회 4번","why":"원천징수","j":{"dr":[["예수금","",22000]],"cr":[["보통예금","",22000]]}},{"p":9,"q":"10월 02일 공장 신축용 ○○를 취득하였으며, 취득대가로 당사의 주식 100,000주(주당 액면금액 5,000원)를 신규 발행하여 발급하였다. 취득 당시 ○○의 공정가치는 500,000,000원이다.","o":["토지","투자부동산"],"a":0,"src":"제120회 7번","why":"토지","j":{"dr":[["토지","",500000000]],"cr":[["자본금","",500000000]]}},{"p":9,"q":"08월 27일 회사 임원으로부터 공장용 ○○를 증여받았다. 증여 당시 ○○의 공정가치는 200,000,000원이고 임원은 해당 ○○를 2년 전에 100,000,000원에 취득하였다.","o":["토지","투자부동산"],"a":0,"src":"제125회 7번","why":"토지","j":{"dr":[["토지","",200000000]],"cr":[["자산수증이익","",200000000]]}},{"p":10,"q":"10월 13일 제품 3,000,000원을 거래처 일만상사에 판매하기로 계약하고, 계약금으로 공급대가의 20%를 일만상사 발행 당좌수표로 받다.","o":["선급금","선수금","가지급금"],"a":1,"src":"제101회 5번","why":"계약금","j":{"dr":[["현금","",600000]],"cr":[["선수금","일만상사",600000]]}},{"p":10,"q":"08월 30일 사무실 이전을 위하여 형제상사와 체결한 건물 임대차계약의 잔금 지급일이 도래하여 임차보증금 5,000,000원 중 계약금 1,500,000원을 제외한 금액을 보통예금 계좌에서 지급하였다.","o":["선급금","선수금","가지급금"],"a":0,"src":"제106회 6번","why":"계약금","j":{"dr":[["임차보증금","형제상사",5000000]],"cr":[["선급금","형제상사",1500000],["보통예금","",3500000]]}},{"p":10,"q":"07월 03일 영업부 사무실로 사용하기 위하여 세무빌딩과 사무실 임대차계약을 체결하고, 보증금 6,000,000원 중 계약금 600,000원을 보통예금(우리은행) 계좌에서 이체하여 지급하였다. 잔금은 다음 달에 지급하기로 하였다.","o":["선급금","선수금","가지급금"],"a":0,"src":"제107회 4번","why":"계약금","j":{"dr":[["선급금","세무빌딩",600000]],"cr":[["보통예금","",600000]]}},{"p":10,"q":"07월 16일 ㈜홍명으로부터 원재료를 구입하기로 계약하고, 계약금 1,000,000원은 당좌수표를 발행하여 지급하였다.","o":["선급금","선수금","가지급금"],"a":0,"src":"제111회 5번","why":"계약금","j":{"dr":[["선급금","㈜홍명",1000000]],"cr":[["당좌예금","",1000000]]}},{"p":10,"q":"07월 15일 ㈜상수로부터 원재료를 구입하기로 계약하고, 당좌수표를 발행하여 계약금 3,000,000원을 지급하였다.","o":["선급금","선수금","가지급금"],"a":0,"src":"제113회 4번","why":"계약금","j":{"dr":[["선급금","㈜상수",3000000]],"cr":[["당좌예금","",3000000]]}},{"p":10,"q":"09월 04일 ㈜경기로부터 원재료를 구입하기로 계약하고, 계약금 1,000,000원을 보통예금 계좌에서 이체하여 지급하였다.","o":["선급금","선수금","가지급금"],"a":0,"src":"제116회 7번","why":"계약금","j":{"dr":[["선급금","㈜경기",1000000]],"cr":[["보통예금","",1000000]]}},{"p":11,"q":"10월 28일 중국의 ‘lailai co. ltd’에 대한 제품 수출 ○○ 30,000달러(선적일 기준환율：₩1,300/$)를 회수하여 즉시 원화 보통예금 계좌로 입금하였다(단, 입금일의 기준환율은 ₩1,380/$이다).","o":["매출","수수료수익","외환차익"],"a":2,"src":"제111회 9번","why":"환율","j":{"dr":[["보통예금","",41400000]],"cr":[["외상매출금","lailai co. ltd.",39000000],["외환차익","",2400000]]}},{"p":11,"q":"08월 19일 호주의 HONEY사의 ○○ $10,000(선적일 기준환율：1,300원/$)를 회수하여 즉시 원화 보통예금 계좌로 입금하였다(단, 입금일의 기준환율은 1,350원/$이다).","o":["매출","수수료수익","외환차익"],"a":2,"src":"제121회 5번","why":"환율","j":{"dr":[["보통예금","",13500000]],"cr":[["외상매출금","HONEY사",13000000],["외환차익","",500000]]}},{"p":11,"q":"11월 30일 해외거래처인 ACE에 수출(선적일：11월 1일)한 제품에 대한 ○○ $2,000를 회수하였다. 외화로 회수한 ○○은 즉시 원화로 환전하여 당사 보통예금 계좌에 입금하였다.","o":["매출","수수료수익","외환차익"],"a":2,"src":"제102회 9번","why":"환율","j":{"dr":[["보통예금","",2300000]],"cr":[["외상매출금","ACE",2200000],["외환차익","",100000]],"n":"선적일 1,100원/$ · 회수일 1,150원/$ → $2,000 × 1,150원 = 2,300,000원"}},{"p":11,"q":"08월 30일 미국의 ST그룹에 수출(선적)했던 제품에 대한 ○○ $20,000을 회수하고 즉시 전액을 원화로 환가하여 보통예금 계좌에 입금되었다.","o":["매출","수수료수익","외환차익"],"a":2,"src":"제124회 5번","why":"환율","j":{"dr":[["보통예금","",23000000]],"cr":[["외상매출금","ST그룹",22000000],["외환차익","",1000000]],"n":"계약 1,050 · 선적 1,100 · 회수 1,150원/$ → $20,000 × 1,150원 = 23,000,000원"}},{"p":12,"q":"09월 26일 창고에 보관 중인 원재료 550,000원(원가)을 공장에서 사용 중인 기계장치의 수리를 위하여 사용하였다.","o":["수선비","경상개발비","개발비"],"a":0,"src":"제102회 5번","why":"수리","j":{"dr":[["수선비(제)","",550000]],"cr":[["원재료","",550000]]}},{"p":12,"q":"08월 16일 영업부 사무실의 파손된 유리창을 교체하고, 대금 2,800,000원은 당좌수표를 발행하여 지급하다(수익적 지출로 처리하시오).","o":["수선비","경상개발비","개발비"],"a":0,"src":"제105회 4번","why":"수리","j":{"dr":[["수선비(판)","",2800000]],"cr":[["당좌예금","",2800000]]}},{"p":12,"q":"12월 05일 한국대학교에 의뢰한 신제품 개발에 따른 연구용역비 30,000,000원을 보통예금에서 지급하였다(단, 자산으로 회계처리할 것).","o":["수선비","경상개발비","개발비"],"a":2,"src":"제123회 9번","why":"개발","j":{"dr":[["개발비","",30000000]],"cr":[["보통예금","",30000000]]}},{"p":12,"q":"무형자산인 특허권(내용연수 5년, 정액법)의 전기 말 상각후잔액은 24,000,000원이다. 특허권은 2025년 1월 10일에 취득하였으며, 매년 법정 상각범위액까지 ○○로 인식하고 있다. 특허권에 대한 당기분 ○○(판)를 계상하시오.","o":["수선비","경상개발비","개발비","무형자산상각비"],"a":3,"src":"제107회 19번","why":"개발","j":{"dr":[["무형자산상각비(판)","",6000000]],"cr":[["특허권","",6000000]],"n":"특허권 같은 무형자산을 내용연수에 걸쳐 상각하면 무형자산상각비(판)예요. 수선비는 원래 상태로 되돌리는 비용, 경상개발비는 자산 요건을 못 채운 연구·개발비, 개발비는 요건을 채워 자산으로 인식한 금액이라 상각 계정이 아닙니다."}}];
 
 /* ---------------- 상태 ---------------- */
-let S = {rec:{general:{},closing:{}},days:{},mode:'general',last:{general:0,closing:0},fav:{},favAt:{},memo:{},memoAt:{},bm:[],bmDel:{},examDate:'',vow:''};
+let S = {rec:{general:{},closing:{}},days:{},mode:'general',last:{general:0,closing:0},fav:{},favAt:{},memo:{},memoAt:{},bm:[],bmDel:{},examDate:'',vow:'',basics:'learn'};
 let Q = null;
 let TH = {star:{}, rec:{}};
 let CK = {f:{}, n:{}, sf:{}, sn:{}};
@@ -1498,14 +1560,14 @@ let ui = {tab:'home', pairOpen:{}, elem:{i:0,ans:null,score:0,total:0}, starter:
   acct:{sub:'cards', cardtab:'all', filter:'전체', fq:'전체', pool:[], pos:0, ans:'', checked:null, hint:false, reveal:false, fqOpen:false, q:''},
   learn:{sub:'concept'}, basics:'learn', pinOpen:true,
   th:{sub:'quiz', scope:'unit', unit:'전체', round:128, idx:0, sel:null, onlyWrong:false, onlyStar:false, order:[], label:'', diff:'전체', hint:false, reveal:false, chipOpen:null, grid:false, cls:'diff', queue:null, queueLabel:''},
-  note:{open:{}, onlyStar:false},
-  calc:{mode:'formula', idx:0, sel:null, ans:'', checked:null, order:[], onlyWrong:false, onlyStar:false, diff:'전체', reveal:false, chipOpen:null},
+  note:{open:{}, onlyStar:false, trap:{}},
+  calc:{mode:'ft', idx:0, sel:null, ans:'', checked:null, order:[], onlyWrong:false, onlyStar:false, diff:'전체', reveal:false, chipOpen:null, grid:false},
   solve:{view:'diff'},
-  fav:{grid:false},
+  fav:{grid:false}, bmFold:{}, bmQ:'',
   exec:{sub:'vou'},
   vou:{idx:0, filter:'전체', diff:'전체', hint:false, selT:null, selE:null, selB:null, graded:false, order:[], reveal:false, chipOpen:null,
     accOn:false, accDr:[], accCr:[], accPty:{}, accChecked:false, view:'quiz', grid:false, cls:'diff'},
-  ledg:{idx:0, filter:'전체', diff:'전체', cat:'전체', hint:false, sel:null, order:[], reveal:false, chipOpen:null},
+  ledg:{idx:0, filter:'전체', diff:'전체', cat:'전체', hint:false, sel:null, order:[], reveal:false, chipOpen:null, grid:true},
   pair:{mode:'list', pair:null, order:[], pos:0, sel:null, checked:null, right:0, tries:0},
   report:{catOpen:false},
   sq:{order:[], pos:0, e:null, s:null, checked:null, streak:0, filter:'전체', reveal:false, auto:false},
@@ -1547,6 +1609,8 @@ function load(){
       /* v22: 🔖 북마크 · 페이지별 메모 */
       S.bm=Array.isArray(o.bm)?o.bm:[];
       S.bmDel=(o.bmDel&&typeof o.bmDel==='object')?o.bmDel:{};
+      /* v24: 기초 탭에서 마지막에 보던 화면(8요소 / 계정과목) */
+      S.basics=(o.basics==='accounts')?'accounts':'learn';
       /* v10: 마이그레이션 완료 표시를 함께 불러온다.
          (v9까지는 표시를 저장만 하고 불러오지 않아, 앱을 열 때마다 MIG_V6·MIG_V7이 다시 돌아
           풀이 기록·⭐가 엉뚱한 번호로 옮겨지거나 사라졌다.) */
@@ -2018,6 +2082,9 @@ function viewHome(){
     </div>
   </section>
   <button class="btn block" data-act="resume">이어서 풀기</button>
+  <div class="btnrow" style="margin-top:8px">
+    <button class="btn ghost" data-act="timer">⏱️ 실전 60분 타이머</button>
+  </div>
 
   <div class="card">
     <div class="vow"><label for="vowIn">나의 목표:</label><input id="vowIn" type="text" maxlength="80" autocomplete="off" placeholder="오늘의 목표를 적어 보세요" value="${esc(S.vow||'')}"></div>
@@ -2027,18 +2094,18 @@ function viewHome(){
   <h2 class="sec">공부 길잡이</h2>
   <div class="card" style="padding:4px 15px">
     <button class="road" data-act="tab" data-tab="basics">
-      <div class="num">1</div><div class="tx"><b>기초 · 8요소 + 계정과목</b><small>개념 카드 · 스피드 퀴즈 · 깜빡이 암기 ${ACCTQ.length}개 · 헷갈리는 ${PAIRS.length}쌍</small></div><div class="go">›</div></button>
+      <div class="num">1</div><div class="tx"><b>기초 · 8요소 + 계정과목</b><small>개념·스피드 퀴즈·암기 ${ACCTQ.length}·${PAIRS.length}쌍</small></div><div class="go">›</div></button>
     <button class="road" data-act="theory-home">
-      <div class="num">2</div><div class="tx"><b>필기 기출</b><small>제101~128회 ${THEORY.length}문항 · 번호표 · 핵심이론 · 계산공식</small></div><div class="go">›</div></button>
+      <div class="num">2</div><div class="tx"><b>필기 기출</b><small>${THEORY.length}문항 · 번호표·핵심이론</small></div><div class="go">›</div></button>
     <button class="road" data-act="mode" data-mode="general">
-      <div class="num">3</div><div class="tx"><b>분개 · 일반분개 / 결산정리</b><small>일반 ${DATA.general.length} · 결산 ${DATA.closing.length} · 현금·채권·자본·부가세·오류수정</small></div><div class="go">›</div></button>
+      <div class="num">3</div><div class="tx"><b>분개 · 일반분개 / 결산정리</b><small>일반 ${DATA.general.length} · 결산 ${DATA.closing.length} · 7유형</small></div><div class="go">›</div></button>
     <button class="road" data-act="exec" data-sub="vou">
-      <div class="num">4</div><div class="tx"><b>실기 · 매입매출전표</b><small>제101~128회 ${VOUCH.length}제 · 유형코드·전자·분개 3칸 고르기</small></div><div class="go">›</div></button>
+      <div class="num">4</div><div class="tx"><b>실기 · 매입매출전표</b><small>${VOUCH.length}제 · 유형·전자·분개 3칸</small></div><div class="go">›</div></button>
     <button class="road" data-act="exec" data-sub="ledg">
-      <div class="num">5</div><div class="tx"><b>실기 · 장부조회</b><small>제101~128회 ${LEDG.length}제 · 케이렙 메뉴판에서 장부 고르기</small></div><div class="go">›</div></button>
+      <div class="num">5</div><div class="tx"><b>실기 · 장부조회</b><small>${LEDG.length}제 · 메뉴판에서 장부 고르기</small></div><div class="go">›</div></button>
   </div>
   <div class="foot">학습 기록은 이 기기에 자동 저장됩니다</div>
-  <div class="ver">버전 : 261202.v23</div>`;
+  <div class="ver">버전 : 261202.v24</div>`;
 }
 function last10(){
   const out=[]; const names=['일','월','화','수','목','금','토'];
@@ -2120,7 +2187,7 @@ function viewSpeedQuiz(){
     <div class="sqacct">${esc(q.q)}</div>
     ${q.ex?`<div class="sqex">예) ${esc(q.ex)}</div>`:''}
     <div class="sqask">어느 요소이고, 차변일까요 대변일까요?</div>
-    ${showAns?'':`<div class="ansinline"><button data-act="sq-answer">정답 보기</button></div>`}
+    ${showAns?'':`<div class="ansinline"><button data-act="sq-answer">정답 보기</button><button class="pass" data-act="sq-pass">모르겠어 → 정답</button></div>`}
     <div class="sqelems">${ELEMNAMES.map(e=>{
       const cls=showAns?(e===q.e?'ok':(s.e===e&&!revealed?'no':'')):(s.e===e?'sel':'');
       return `<button class="sqbtn ${cls}" data-act="sq-elem" data-v="${e}" ${showAns?'disabled':''}>${e}</button>`;
@@ -3039,7 +3106,7 @@ function examJump(kind,v){
   }
   if(kind==='ledg'){
     ui.tab='exec'; ui.exec.sub='ledg'; Q=null;
-    ui.ledg.filter='전체'; ui.ledg.diff='전체'; ui.ledg.cat='전체';
+    ui.ledg.filter='전체'; ui.ledg.diff='전체'; ui.ledg.cat='전체'; ui.ledg.grid=false;
     ledgBuild(true); render(); return;
   }
   if(kind==='closing'||kind==='general'){ examOpenSolve(kind,''); }
@@ -3110,6 +3177,11 @@ function viewReport(){
   ${examScoreHTML()}
   ${examWeakHTML()}
   <div class="card">
+    <div class="memorow" style="display:flex;align-items:center;gap:8px;padding:2px 0 8px;border-bottom:1px dashed #24303f">
+      <div style="flex:1;font-size:12.5px;font-weight:800;color:var(--txt)">⏱️ 실전 60분 타이머</div>
+      <button class="btn sm ghost" data-act="timer">${TIMER.started?'타이머 보기':'시작'}</button>
+      ${TIMER.started?`<button class="btn sm ghost" data-act="timer-reset">초기화</button>`:''}
+    </div>
     ${gAll.map(g=>`
       <div class="rgrp2">
         <div class="rgrph2"><span>${g.k}</span><b>${g.rate}%</b></div>
@@ -3124,6 +3196,15 @@ function viewReport(){
       <div class="barstat"><div class="nm">${esc(x.k)}</div><div class="bar"><i style="width:${x.rate}%"></i></div><div class="pc">${x.rate}%</div></div>
     `).join(''):'<div style="font-size:12.5px;color:var(--dim2)">아직 푼 문제가 없어요. 분개·결산 탭에서 시작해 보세요.</div>'}
   </div>`:''}
+
+  ${(()=>{const mr=memoRowsAll();
+    return `<h2 class="sec">📝 내 메모 <span class="mut">${mr.length}</span></h2>
+    <div class="card memolist">${mr.length?mr.slice(0,60).map(r=>`<div class="mrow">
+        <div class="mlab"><b>${esc(r.label)}</b><span>${esc(r.text)}</span></div>
+        <button class="mgo" data-act="memo-open" data-jump="${esc(r.jump)}">가기 ›</button></div>`).join('')
+      :'<div class="mempty">아직 적어 둔 메모가 없어요.<br>북마크에 적은 메모와 문제마다 적은 <b>📝 내 메모</b>가 여기에 한 번에 모여요.</div>'}
+      ${mr.length>60?'<div class="foot" style="padding:8px 0 0;text-align:left">최근 60개만 보여 줘요</div>':''}
+    </div>`;})()}
 
   <h2 class="sec">기록 관리</h2>
   <div class="card">
@@ -3142,6 +3223,49 @@ function viewReport(){
   </div>`;
 }
 
+
+/* ---------------- v24 · 내 메모 모아보기 ---------------- */
+function memoRowsAll(){
+  const rows=[];
+  bmList().forEach(b=>{
+    const n=String((b&&b.note)||'').trim(); if(!n) return;
+    rows.push({at:+b.at||0, label:'🔖 '+bmLabel(b.b), text:n, jump:'bm:'+b.id});
+  });
+  Object.keys(S.memo||{}).forEach(k=>{
+    const t=String(S.memo[k]||'').trim(); if(!t) return;
+    const m=/^(general|closing)-(\d+)$/.exec(k); if(!m) return;
+    const p=(DATA[m[1]]||[])[+m[2]]; if(!p) return;
+    rows.push({at:+((S.memoAt||{})[k]||0), label:'분개 · '+(m[1]==='closing'?'결산정리':'일반분개')+' · '+(+m[2]+1)+'번', text:t, jump:'s:'+k});
+  });
+  Object.keys(TH.memo||{}).forEach(id=>{
+    const t=String(TH.memo[id]||'').trim(); if(!t) return;
+    const q=THMAP[id]||{};
+    rows.push({at:+((TH.memoAt||{})[id]||0), label:'필기 · 제'+(q.r||'')+'회 '+(q.n||'')+'번', text:t, jump:'th:'+id});
+  });
+  Object.keys(VQ.memo||{}).forEach(id=>{
+    const t=String(VQ.memo[id]||'').trim(); if(!t) return;
+    const x=VOUCH.filter(y=>y.id===id)[0]||{};
+    rows.push({at:+((VQ.memoAt||{})[id]||0), label:'실기 · 매입매출전표 · 제'+(x.r||'')+'회 '+(x.n||'')+'번', text:t, jump:'vq:'+id});
+  });
+  Object.keys(LQ.memo||{}).forEach(id=>{
+    const t=String(LQ.memo[id]||'').trim(); if(!t) return;
+    const x=LEDG.filter(y=>y.id===id)[0]||{};
+    rows.push({at:+((LQ.memoAt||{})[id]||0), label:'실기 · 장부조회 · 제'+(x.r||'')+'회 '+(x.n||'')+'번', text:t, jump:'lq:'+id});
+  });
+  rows.sort((a,b)=>(b.at||0)-(a.at||0));
+  return rows;
+}
+function memoOpenRow(jump){
+  const s=String(jump||''), p=s.indexOf(':');
+  const kind=s.slice(0,p), key=s.slice(p+1);
+  if(kind==='bm'){ const it=bmFind(key); if(it) bmApply(it); return; }
+  if(kind==='s'){ const m=/^(general|closing)-(\d+)$/.exec(key); if(!m) return; ui.tab='solve'; openQuiz(m[1],+m[2]); return; }
+  if(kind==='th'){ thQueueOpen([key],'내 메모'); thOpenQ(0); return; }
+  if(kind==='vq'){ ui.tab='exec'; ui.exec.sub='vou'; ui.vou.filter='전체'; ui.vou.diff='전체'; ui.vou.cls='diff'; ui.vou.view='quiz'; ui.vou.grid=false;
+    const pos=vouBuild(true).indexOf(VOUCH.findIndex(y=>y.id===key)); ui.vou.idx=pos<0?0:pos; vouClear(); render(); window.scrollTo({top:0}); return; }
+  if(kind==='lq'){ ui.tab='exec'; ui.exec.sub='ledg'; ui.ledg.filter='전체'; ui.ledg.diff='전체'; ui.ledg.cat='전체'; ui.ledg.grid=false;
+    const pos=ledgBuild(true).indexOf(LEDG.findIndex(y=>y.id===key)); ui.ledg.idx=pos<0?0:pos; ui.ledg.sel=null; ui.ledg.reveal=false; render(); window.scrollTo({top:0}); return; }
+}
 function openDday(){
   navModalOpened();
   $('#modal').classList.remove('hidden');
@@ -3451,6 +3575,37 @@ function hintTip(q){
   if(a.length>=4 && tip.indexOf(a)>=0) tip=tip.split(a).join('○○');
   return tip;
 }
+
+/* v24: 힌트 = 그 문항의 단원·주제에 맞는 핵심 이론 요약(엉뚱한 한 줄 비유 대신) */
+function thNoteOf(q){ return THNOTES.filter(x=>x.u===(q&&q.u))[0]||null; }
+function thTopicRules(q){
+  const nt=thNoteOf(q);
+  const out={nt:nt, rules:[], fx:[], chk:[]};
+  if(!nt) return out;
+  const text=String((q&&q.q)||'')+' '+(((q&&q.o)||[]).join?((q.o||[]).join(' ')):'');
+  const toks=[]; const seen={};
+  text.split(/[^0-9A-Za-z가-힣]+/).forEach(w=>{ if(w&&w.length>=2&&!seen[w]){ seen[w]=1; toks.push(w); } });
+  const score=s=>{ let v=0; toks.forEach(w=>{ if(String(s).indexOf(w)>=0) v+=Math.min(w.length,6); }); return v; };
+  const ranked=(nt.rules||[]).map((r,i)=>({r:r,s:score(r),i:i})).sort((a,b)=>b.s-a.s||a.i-b.i);
+  let pick=ranked.filter(x=>x.s>0).slice(0,3);
+  if(!pick.length) pick=ranked.slice(0,2);
+  out.rules=pick.map(x=>x.r);
+  out.fx=(nt.fx||[]).filter(f=>score(f)>0).slice(0,2);
+  out.chk=(nt.chk||[]).slice(0,3);
+  return out;
+}
+function thHintHTML(q){
+  const r=thTopicRules(q), nt=r.nt, d=TH_DIAG[q.dk];
+  if(!nt) return `<div class="tipbox"><b>📖 핵심 이론</b>${esc(q.u)} 단원 요약이 아직 없어요.</div>`+(d?diagHTML(d):'');
+  return `<div class="tipbox hbx">
+    <b>📖 핵심 이론 · ${esc(q.u)}</b>
+    ${(d&&d.t)?`<div class="hbtopic">${esc(d.t)}</div>`:(nt.sub?`<div class="hbtopic">${esc(nt.sub)}</div>`:'')}
+    ${r.rules.length?`<ul class="caollist">${r.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    ${r.fx.length?`<div class="hbfx">${r.fx.map(x=>`<div>· ${esc(x)}</div>`).join('')}</div>`:''}
+    ${r.chk.length?`<div class="hbchk">${r.chk.map(c=>`<span>✓ ${c}</span>`).join('')}</div>`:''}
+    <button class="jumpbtn" data-act="th-hint-note" data-u="${esc(q.u)}">이 단원 핵심 이론 전체 보기 →</button>
+  </div>${diagHTML(d)}`;
+}
 function thKey(){ const t=ui.th; return (t.queue?('q'+t.queue.length):'')+'|'+t.scope+'|'+t.unit+'|'+t.round+'|'+t.onlyWrong+'|'+t.onlyStar+'|'+t.diff+'|'+t.cls; }
 function thBuild(reset){
   const t=ui.th, key=thKey();
@@ -3716,8 +3871,8 @@ function viewTheory(){
     ${graded?`<div class="thres ${ok?'good':'bad'}">${revealed?'정답 보기 · ':''}${ok?'정답이에요!':'정답은 '+('①②③④'[q.a-1])+'번이에요'}</div>`:''}
   </div>
   ${nav}
-  ${!graded?`<button class="btn sm ghost block" style="margin-top:10px" data-act="th-hint">${t.hint?'💡 힌트 접기':'💡 힌트 보기'}</button>`:''}
-  ${(!graded && t.hint)?`<div class="tipbox"><b>힌트 · 한 줄 비유</b>${esc(hintTip(q))}</div>${diagHTML(TH_DIAG[q.dk])}`:''}
+  ${!graded?`<button class="btn sm ghost block" style="margin-top:10px" data-act="th-hint">${t.hint?'📖 핵심 이론 접기':'📖 힌트 · 핵심 이론 보기'}</button>`:''}
+  ${(!graded && t.hint)?thHintHTML(q):''}
   ${graded?`<div class="ttl">💡 쉬운 해설</div>
   <div class="exp"><ol class="whylist">${q.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ol></div>
   <div class="tipbox"><b>한 줄 비유</b>${esc(q.tip)}</div>
@@ -3756,6 +3911,7 @@ function viewNotes(){
       ⭐ 표시한 단원이 아직 없어요. 단원 오른쪽 ⭐를 누르면 여기에 모아 볼 수 있어요.</div>`;
   return head + list.map(x=>{
     const on=!!n.open[x.u];
+    const trapOn=!!(n.trap&&n.trap[x.u]);
     return `<div class="nc ${on?'on':''}">
       <div class="nch" data-act="note-toggle" data-u="${esc(x.u)}">
         <span class="ncr">${on?'▾':'▸'}</span>
@@ -3766,8 +3922,9 @@ function viewNotes(){
         ${x.v3?v3TableHTML({jump:true}):''}
         ${x.pl?plTableHTML():''}
         <div class="analog"><b>🧸 이렇게 생각하면 쉬워요</b>${esc(x.analog)}</div>
-        <div class="ttl">시험에 그대로 나오는 핵심 · 함정</div>
-        <ul class="caollist">${x.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+        <button class="trapT ${trapOn?'on':''}" data-act="note-trap" data-u="${esc(x.u)}" aria-expanded="${trapOn?'true':'false'}">
+          <span class="ncr">${trapOn?'▾':'▸'}</span><span>시험에 나오는 핵심 함정</span><span class="tcnt">${x.rules.length}</span></button>
+        ${trapOn?`<ul class="caollist">${x.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
         ${x.flow?costFlowHTML():''}
         ${(x.cmp||[]).map(cmpTblHTML).join('')}
         ${x.t?tboxHTML(x.t):''}
@@ -3781,18 +3938,21 @@ function viewNotes(){
 }
 
 /* ---------------- 계산·공식 · T계정 · 숫자계산 퀴즈 ---------------- */
-function calcSrc(){ return ui.calc.mode==='formula'?CALCF:(ui.calc.mode==='tacc'?TACC:CALCN); }
+function calcSrc(){ const m=ui.calc.mode; return m==='ft'?CALCFT:(m==='formula'?CALCF:(m==='tacc'?TACC:CALCN)); }
 function calcStore(mode){ return mode==='formula'?CK.f:(mode==='tacc'?TQ.rec:CK.n); }
 function calcRecIdx(i){ return ui.calc.mode==='tacc'?TACC[i].id:i; }
 function calcRec(i){
   /* v21: 숫자 계산은 실제 기출(TH) 기록을 그대로 공유한다 */
-  if(ui.calc.mode==='num'){ const x=CALCN[i]; return x?TH.rec[x.id]:null; }
-  return calcStore(ui.calc.mode)[calcRecIdx(i)];
+  const m=ui.calc.mode;
+  if(m==='num'){ const x=CALCN[i]; return x?TH.rec[x.id]:null; }
+  if(m==='ft'){ return ftRec(CALCFT[i]); }
+  return calcStore(m)[calcRecIdx(i)];
 }
 function calcFiltered(){
   const m=ui.calc.mode, src=calcSrc(), d=ui.calc.diff||'전체';
   let idx=src.map((x,i)=>i);
-  if(m!=='formula' && d!=='전체') idx=idx.filter(i=>src[i].diff===d);
+  if(m==='ft'){ if(d!=='전체') idx=idx.filter(i=>src[i]._kind==='tacc' && src[i].diff===d); }
+  else if(m!=='formula' && d!=='전체') idx=idx.filter(i=>src[i].diff===d);
   if(ui.calc.onlyWrong) idx=idx.filter(i=>{const r=calcRec(i); return r&&!r.ok;});
   if(ui.calc.onlyStar) idx=idx.filter(i=>calcStarOn(i));
   return idx;
@@ -3817,6 +3977,7 @@ function calcStats(){
 function fmtWon(v){ return fmt(v)+'원'; }
 function calcWrongCount(){
   const src=calcSrc(), m=ui.calc.mode;
+  if(m==='ft') return ftWrongCount();
   if(m==='num') return CALCN.filter(x=>TH.rec[x.id]&&!TH.rec[x.id].ok).length;
   return src.map((x,i)=>i).filter(i=>{const r=calcStore(m)[m==='tacc'?src[i].id:i]; return r&&!r.ok;}).length;
 }
@@ -3825,7 +3986,7 @@ function calcPickF(i){
   if(!item||c.checked) return;
   const ch=item.c[i], ok=(ch===item.a);
   c.reveal=false; c.sel=i; c.checked=ok?'ok':'bad';
-  CK.f[c.order[c.idx]]={ok:ok,sel:i};
+  CK.f[(item._i!==undefined?item._i:c.order[c.idx])]={ok:ok,sel:i};
   saveCK(); render();
 }
 function calcPickN(i){
@@ -3850,13 +4011,121 @@ function calcGo(d){
   if(!o.length) return;
   c.idx=(c.idx+d+o.length)%o.length; c.sel=null; c.ans=''; c.checked=null; c.reveal=false; render(); toCard('.thq');
 }
-function viewCalc(){
-  const c=ui.calc, item=calcCur(), st=calcStats();
-  const modes=`<div class="mode3">
-    <button data-act="calc-mode" data-v="formula" class="${c.mode==='formula'?'on':''}">공식 빈칸 ${CALCF.length}</button>
-    <button data-act="calc-mode" data-v="tacc" class="${c.mode==='tacc'?'on':''}">T계정 빈칸 ${TACC.length}</button>
+
+/* ---------------- v24 · 공식 빈칸 + T계정 빈칸 = 한 탭 · 번호표 ---------------- */
+const CALCFT = CALCF.map((x,i)=>Object.assign({_kind:'formula',_i:i},x))
+  .concat(TACC.map((x,i)=>Object.assign({_kind:'tacc',_i:i},x)));
+function ftRec(it){ if(!it) return null; return it._kind==='tacc' ? TQ.rec[it.id] : CK.f[it._i]; }
+function ftStarOn(it){ if(!it) return false; return it._kind==='tacc' ? !!(TQ.star&&TQ.star[it.id]) : !!(CK.sf&&CK.sf[it._i]); }
+function ftStarCount(){ return CALCFT.filter(ftStarOn).length; }
+function ftWrongCount(){ return CALCFT.filter(it=>{ const r=ftRec(it); return r&&!r.ok; }).length; }
+function calcCells(){
+  const c=ui.calc, o=calcBuild();
+  if(c.mode==='ft') return o.map(i=>{ const it=CALCFT[i]||{}; return {it:it, rec:ftRec(it), star:ftStarOn(it),
+    sub:(it._kind==='tacc'?(it.diff||'T계정'):'공식')}; });
+  if(c.mode==='num') return o.map(i=>{ const it=CALCN[i]||{}; return {it:it, rec:TH.rec[it.id], star:!!calcStarOn(i),
+    sub:(it.diff==='쉬움'?'기본':it.diff==='보통'?'중급':it.diff==='도전'?'심화':(it.diff||'계산'))}; });
+  return o.map(i=>{ const it=calcSrc()[i]||{}; return {it:it, rec:calcRec(i), star:calcStarOn(i), sub:String(it.t||'').slice(0,5)}; });
+}
+function calcGridHTML(){
+  const c=ui.calc, st=calcStats(), cells=calcCells();
+  const label=c.mode==='ft'?'공식·T계정 빈칸':(c.mode==='num'?'숫자 계산':'계산·공식');
+  if(!cells.length) return `<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
+  return `<div class="btnrow" style="margin-bottom:9px">
+      <button class="btn" data-act="calc-go-first">${st.done>=st.n?'처음부터 다시 풀기':'이어서 풀기'}</button>
+    </div>
+    <div class="card ordgrid" style="padding:8px 12px 10px">
+      <div class="dsec">
+        <div class="dhead"><span class="dname">${label} · ${cells.length}문제</span><span class="dcount">${st.ok}/${cells.length}</span></div>
+        <div class="grid5">${cells.map((x,pos)=>`<button class="cell hasub ${x.rec?(x.rec.ok?'ok':'no'):''}" data-act="calc-open" data-i="${pos}" aria-label="${pos+1}번 · ${esc(x.sub)}">`
+          +(x.star?'<span class="cellfav" aria-hidden="true">⭐</span>':'')
+          +`<span class="cellnum">${pos+1}</span><span class="cellsub">${esc(x.sub)}</span></button>`).join('')}</div>
+      </div>
+      <div class="legend">
+        <span><em style="background:var(--green)"></em>정답</span>
+        <span><em style="background:var(--red)"></em>오답</span>
+        <span>색 없는 번호는 아직 안 푼 문제</span>
+      </div>
+    </div>
+    ${statLine(st)}
+    <div class="foot">번호를 누르면 그 문제가 열려요 · 문제 화면에서 <b>‹ 번호표</b>를 누르면 여기로 돌아와요<br>공식 ${CALCF.length} + T계정 ${TACC.length} = ${CALCFT.length}문제를 한 번에 이어서 풀 수 있어요</div>`;
+}
+function calcModesHTML(){
+  const c=ui.calc;
+  const ftOn=(c.mode==='ft'||c.mode==='formula'||c.mode==='tacc');
+  return `<div class="mode">
+    <button data-act="calc-mode" data-v="ft" class="${ftOn?'on':''}">공식·T계정 빈칸 ${CALCFT.length}</button>
     <button data-act="calc-mode" data-v="num" class="${c.mode==='num'?'on':''}">숫자 계산 ${CALCN.length}</button>
   </div>`;
+}
+function viewCalcFT(){
+  const c=ui.calc, item=calcCur(), st=calcStats();
+  const diffBar=`<button class="selbar ${c.chipOpen==='diff'?'on':''}" data-act="calc-bar" aria-label="난이도 선택">난이도: <b>${esc(c.diff||'전체')}</b> ▾</button>`;
+  const dch=(c.chipOpen!=='diff')?'':diffChips('calc-diff', c.diff||'전체', calcDiffCount);
+  const tools=`<div class="filterrow">${diffBar}
+    <button class="chipbtn ${c.onlyWrong?'on':''}" data-act="calc-wrong" ${calcWrongCount()?'':'disabled'}>오답 다시 풀기 ${calcWrongCount()}</button>
+    <button class="chipbtn ${c.onlyStar?'on':''}" data-act="calc-starfilter">⭐ ${calcStarCount()}</button>
+    <button class="chipbtn" data-act="calc-all">전체 다시 풀기</button>
+  </div>`;
+  const head=`<div class="qhead" style="margin-bottom:8px">
+    <button class="back" data-act="calc-list">‹ 번호표</button>
+    <div class="l">${item&&item._kind==='tacc'?'T계정 빈칸':'공식 빈칸'} · <span class="qnum">${c.idx+1} / ${st.n}</span></div>
+    <div></div></div>`;
+  if(c.grid||!item) return calcModesHTML()+dch+tools+calcGridHTML();
+  const revealed=!c.checked && !!c.reveal;
+  const graded=c.checked!=null||revealed;
+  const ok=c.checked==='ok';
+  const nav=`<div class="thnav">
+    <button class="btn ghost" data-act="calc-prev" ${c.idx<=0?'disabled':''}>‹ 이전</button>
+    ${graded?`<button class="btn ghost" data-act="calc-retry">다시 풀기</button>`:`<button class="btn ghost" data-act="calc-answer">정답 보기</button>`}
+    <button class="btn" data-act="calc-next">${c.idx+1>=st.n?'처음으로':'다음 ›'}</button></div>`;
+  const resBox=txt=>`<div class="thres ${ok?'good':'bad'}">${revealed?'정답 보기 · ':''}${txt}</div>`;
+  if(item._kind==='tacc'){
+    return calcModesHTML()+dch+tools+head+`<div class="thq">
+      <div class="thtop"><span class="thround">T계정 ${c.idx+1} / ${st.n}</span>
+        <div style="display:flex;align-items:center;gap:6px"><span class="tdiff ${dcls(item.diff)}">${item.diff}</span>${calcStarBtn()}</div></div>
+      <div class="thstem">${esc(item.q)}</div>
+      ${taccHTML(item,{checked:(graded?(ok?'ok':'bad'):null),sel:c.sel})}
+      <div class="vchips" style="margin-top:10px">${item.o.map((o,i)=>{
+        let cls='chipbtn';
+        if(graded){ if(i===item.ai) cls+=' good'; else if(i===c.sel) cls+=' bad'; }
+        else if(i===c.sel) cls+=' on';
+        return `<button class="${cls}" data-act="calc-topt" data-v="${i}" ${graded?'disabled':''}>${esc(o)}</button>`;
+      }).join('')}</div>
+      ${graded?resBox(ok?'정답이에요!':'정답은 “'+esc(item.o[item.ai])+'” 예요'):''}
+    </div>
+    ${nav}
+    ${graded?`<div class="ttl">왜 그렇까요</div><div class="exp"><ol class="whylist">${item.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ol></div>
+    <div class="tipbox"><b>한 줄 비유</b>${esc(item.tip)}</div>`:''}
+    ${calcRelHTML(item,'실제 기출')}
+    ${statLine(st)}
+    <div class="foot">T계정 그림의 ① 자리를 채우는 문제예요 · 빈칸 옆 금액과 차변·대변 합계를 함께 보세요</div>`;
+  }
+  const parts=String(item.f||'').split('( 빈칸 )');
+  return calcModesHTML()+dch+tools+head+`<div class="thq">
+    <div class="thtop"><span class="thround">공식 ${c.idx+1} / ${st.n}</span>
+      <div style="display:flex;align-items:center;gap:6px"><span class="thunit">${esc(item.t)}</span>${calcStarBtn()}</div></div>
+    <div class="fmch" style="margin-top:0;margin-bottom:0;grid-template-columns:1fr">
+      <div class="fmbox">${esc(parts[0])}<span class="fmblank">${graded?esc(item.a):'빈칸'}</span>${esc(parts[1]||'')}</div>
+    </div>
+    ${calcTaccHTML(item)}
+    <div class="fmch">${item.c.map((ch,i)=>{
+      let cls='chipbtn'; if(graded){ if(ch===item.a) cls+=' on'; else if(i===c.sel) cls+=' bad'; }
+      return `<button class="${cls}" data-act="calc-opt" data-v="${i}" ${graded?'disabled':''}>${esc(ch)}</button>`;
+    }).join('')}</div>
+    ${graded?resBox(ok?'정답이에요!':'정답은 “'+esc(item.a)+'” 예요'):''}
+  </div>
+  ${nav}
+  ${graded?`<div class="ttl">계산·공식 풀이</div><div class="exp"><ol class="whylist">${item.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ol></div>
+  <div class="tipbox"><b>한 줄 비유</b>${esc(item.tip)}</div>${diagHTML(item.d)}`:''}
+  ${calcRelHTML(item,'실제 기출')}
+  ${statLine(st)}
+  <div class="foot">빈칸에 들어갈 말을 골라 보세요 · 틀린 문제는 ‘오답 다시 풀기’로 모아 풀 수 있어요</div>`;
+}
+function viewCalc(){
+  const c=ui.calc, item=calcCur(), st=calcStats();
+  if(c.mode==='ft') return viewCalcFT();
+  const modes=calcModesHTML();
   const diffBar = c.mode==='formula' ? '' : `<button class="selbar ${c.chipOpen==='diff'?'on':''}" data-act="calc-bar" aria-label="난이도 선택">난이도: <b>${esc(c.diff||'전체')}</b> ▾</button>`;
   const dch = (c.mode==='formula' || c.chipOpen!=='diff') ? '' : diffChips('calc-diff', c.diff||'전체', calcDiffCount);
   const tools = `<div class="filterrow">${diffBar}
@@ -3864,6 +4133,7 @@ function viewCalc(){
     <button class="chipbtn ${c.onlyStar?'on':''}" data-act="calc-starfilter">⭐ ${calcStarCount()}</button>
     <button class="chipbtn" data-act="calc-all">전체 다시 풀기</button>
   </div>`;
+  if(c.mode==='num' && (c.grid||!item)) return modes+dch+tools+calcGridHTML();
   if(!item) return modes+dch+tools+`<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">${c.onlyStar?'⭐ 표시한 문제가 아직 없어요. 문제 카드 오른쪽 ⭐를 누르면 여기에 모을 수 있어요.':(c.onlyWrong?'오답이 없어요! 전체 다시 풀기로 넘어가 보세요.':'이 조건에 맞는 문제가 없어요.')}</div>`+statLine(st);
   const revealed = !c.checked && !!c.reveal;
   const graded = c.checked!=null || revealed;
@@ -3916,7 +4186,10 @@ function viewCalc(){
     ${statLine(st)}
     <div class="foot">T계정 그림의 ① 자리를 채우는 문제예요 · 빈칸 옆 금액과 차변·대변 합계를 함께 보세요</div>`;
   }
-  return modes+dch+tools+`<div class="thq">
+  return modes+dch+tools+`<div class="qhead" style="margin-bottom:8px">
+    <button class="back" data-act="calc-list">‹ 번호표</button>
+    <div class="l">숫자 계산 · <span class="qnum">${c.idx+1} / ${st.n}</span></div><div></div></div>
+  <div class="thq">
     <div class="thtop"><span class="thround">계산 ${c.idx+1} / ${st.n}</span>
       <div style="display:flex;align-items:center;gap:6px">
         <span class="tdiff ${dcls(item.diff)}">${item.diff}</span>
@@ -4468,6 +4741,38 @@ function ledgBoard(it,graded,picked){
       }).join('')}</div>
     </div>`).join('')+`</div>`;
 }
+
+/* ---------------- v24 · 장부조회 번호표 ---------------- */
+function ledgCellSub(it){ return it.diff==='쉬움'?'기본':it.diff==='보통'?'중급':it.diff==='도전'?'심화':(it.diff||'장부'); }
+function ledgGridHTML(){
+  const l=ui.ledg, o=ledgBuild(), st=ledgStats();
+  if(!o.length) return `<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
+  const gs=[]; let last=null;
+  o.forEach((vi,pos)=>{
+    const it=LEDG[vi]; if(!it) return;
+    const k=ledgCatKey(it);
+    let g=gs[gs.length-1];
+    if(!g||g.key!==k){ g={key:k,label:k,items:[],ok:0}; gs.push(g); }
+    const r=LQ.rec[it.id]; if(r&&r.ok) g.ok++;
+    g.items.push(`<button class="cell hasub ${r?(r.ok?'ok':'no'):''}" data-act="ledg-open" data-i="${pos}" aria-label="${pos+1}번 · ${esc(it.menu)}">`
+      +(r&&(LQ.star&&LQ.star[it.id])?'<span class="cellfav" aria-hidden="true">⭐</span>':'')
+      +`<span class="cellnum">${pos+1}</span><span class="cellsub">${esc(ledgCellSub(it))}</span></button>`);
+  });
+  return `<div class="btnrow" style="margin-bottom:9px">
+      <button class="btn" data-act="ledg-go-first">${st.done>=st.n?'처음부터 다시 풀기':'이어서 풀기'}</button>
+    </div>
+    <div class="card ordgrid" style="padding:8px 12px 10px">
+      ${gs.map(g=>`<div class="dsec"><div class="dhead"><span class="dname">${esc(g.label)} · ${g.items.length}문제</span><span class="dcount">${g.ok}/${g.items.length}</span></div>
+        <div class="grid5">${g.items.join('')}</div></div>`).join('')}
+      <div class="legend">
+        <span><em style="background:var(--green)"></em>정답</span>
+        <span><em style="background:var(--red)"></em>오답</span>
+        <span>색 없는 번호는 아직 안 푼 문제</span>
+      </div>
+    </div>
+    ${statLine(st)}
+    <div class="foot">번호를 누르면 그 장부 문제가 열려요 · 문제 화면에서 <b>‹ 번호표</b>를 누르면 여기로 돌아와요<br>같은 장부 묶음끼리 모아 두었어요</div>`;
+}
 function viewLedg(){
   const l=ui.ledg, st=ledgStats();
   const catBar=`<button class="selbar ${l.chipOpen==='cat'?'on':''}" data-act="ledg-bar" data-v="cat">장부 선택: <b>${esc(l.cat)}</b> <span class="cv">${ledgCatCount(l.cat)}</span> ▾</button>`;
@@ -4479,6 +4784,7 @@ function viewLedg(){
     <button class="chipbtn ${l.filter==='별표'?'on':''}" data-act="ledg-filter" data-v="별표">⭐ ${ledgStarCount()}</button>
     <button class="chipbtn ${l.filter==='전체'?'on':''}" data-act="ledg-filter" data-v="전체">전체</button>
   </div>`;
+  if(l.grid) return filt+catChips+diffChips_+ledgGridHTML();
   const it=ledgCur();
   if(!it) return filt+catChips+diffChips_+`<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
   const rec=LQ.rec[it.id];
@@ -4493,7 +4799,10 @@ function viewLedg(){
     <button class="btn" data-act="ledg-next">다음 ›</button>
   </div>`;
   return filt+catChips+diffChips_+
-  `<div class="thq">
+  `<div class="qhead" style="margin-bottom:8px">
+    <button class="back" data-act="ledg-list">‹ 번호표</button>
+    <div class="l">장부조회 · <span class="qnum">${ui.ledg.idx+1} / ${st.n}</span></div><div></div></div>
+  <div class="thq">
     <div class="thtop">
       <span class="thround">제${it.r}회 ${it.n}번</span>
       <div style="display:flex;align-items:center;gap:6px">
@@ -4530,18 +4839,21 @@ function viewExec(){
 
 /* ---------- T계정 · 숫자계산 보조 ---------- */
 function calcDiffCount(d){
-  const src=calcSrc(); if(ui.calc.mode==='formula') return src.length;
+  const src=calcSrc(), m=ui.calc.mode;
+  if(m==='formula') return src.length;
+  if(m==='ft') return d==='전체'?src.length:src.filter(x=>x._kind==='tacc'&&x.diff===d).length;
   return d==='전체'?src.length:src.filter(x=>x.diff===d).length;
 }
 /* v10: 계산·공식 ⭐ — 공식(CK.sf)·T계정(TQ.star)·숫자계산(CK.sn) 별표를 이 기기에 저장한다 */
 function calcStarStore(mode){ const m=mode||ui.calc.mode; return m==='formula'?CK.sf:(m==='tacc'?TQ.star:CK.sn); }
 function calcStarKey(i){ return calcRecIdx(i); }
-function calcStarOn(i){ const s=calcStarStore(); return !!(s && s[calcStarKey(i)]); }
+function calcStarOn(i){ if(ui.calc.mode==='ft') return ftStarOn(CALCFT[i]); const s=calcStarStore(); return !!(s && s[calcStarKey(i)]); }
 function calcStarCount(){
+  if(ui.calc.mode==='ft') return ftStarCount();
   const src=calcSrc(), s=calcStarStore()||{};
   return src.map((x,i)=>i).filter(i=>s[calcStarKey(i)]).length;
 }
-function calcStarSave(){ if(ui.calc.mode==='tacc') saveTQ(); else saveCK(); }
+function calcStarSave(){ if(ui.calc.mode==='ft'){ saveCK(); saveTQ(); } else if(ui.calc.mode==='tacc') saveTQ(); else saveCK(); }
 function calcStarBtn(){
   const c=ui.calc, i=c.order[c.idx];
   const on=(i!=null) && calcStarOn(i);
@@ -4581,7 +4893,7 @@ document.addEventListener('click',e=>{
   if(act==='acct-home'){ ui.tab='basics'; ui.basics='accounts'; if(!ui.acct.sub) ui.acct.sub='cards'; Q=null; render(); window.scrollTo({top:0}); return; }
   if(act==='acct-cardtab'){ ui.acct.cardtab=el.dataset.v; render(); return; }
   if(act==='exec'){ ui.tab='exec'; ui.exec.sub=el.dataset.sub||'vou'; Q=null; render(); window.scrollTo({top:0}); return; }
-  if(act==='exec-sub'){ ui.exec.sub=el.dataset.v; if(ui.exec.sub==='vou') ui.vou.grid=true; render(); window.scrollTo({top:0}); return; }
+  if(act==='exec-sub'){ ui.exec.sub=el.dataset.v; if(ui.exec.sub==='vou') ui.vou.grid=true; if(ui.exec.sub==='ledg') ui.ledg.grid=true; render(); window.scrollTo({top:0}); return; }
   /* 매입매출전표 */
   if(act==='vou-filter'){ ui.vou.filter=el.dataset.v; ui.vou.grid=true; ui.vou.view='quiz'; vouBuild(true); render(); window.scrollTo({top:0}); return; }
   if(act==='vou-cls'){ ui.vou.cls=el.dataset.v; ui.vou.view='quiz'; ui.vou.grid=true; vouBuild(true); render(); window.scrollTo({top:0}); return; }
@@ -4600,7 +4912,10 @@ document.addEventListener('click',e=>{
   if(act==='vou-star'){ const it=vouCur(); if(!it) return; VQ.star[it.id]=VQ.star[it.id]?0:1; saveVQ(); render(); return; }
   if(act==='vou-retry'){ const it=vouCur(); if(!it) return; if(VQ.rec[it.id]) delete VQ.rec[it.id]; saveVQ(); vouClear(); render(); window.scrollTo({top:0}); return; }
   /* 장부조회 */
-  if(act==='ledg-filter'){ ui.ledg.filter=el.dataset.v; ledgBuild(true); render(); window.scrollTo({top:0}); return; }
+  if(act==='ledg-filter'){ ui.ledg.filter=el.dataset.v; ui.ledg.grid=true; ledgBuild(true); render(); window.scrollTo({top:0}); return; }
+  if(act==='ledg-open'){ const l=ui.ledg; l.idx=Math.max(0,+el.dataset.i||0); l.grid=false; l.sel=null; l.hint=false; l.reveal=false; render(); window.scrollTo({top:0}); return; }
+  if(act==='ledg-list'){ ui.ledg.grid=true; ui.ledg.sel=null; ui.ledg.hint=false; ui.ledg.reveal=false; render(); window.scrollTo({top:0}); return; }
+  if(act==='ledg-go-first'){ ui.ledg.grid=false; ui.ledg.reveal=false; render(); window.scrollTo({top:0}); return; }
   if(act==='ledg-cat'){ ui.ledg.cat=el.dataset.v; ledgBuild(true); render(); window.scrollTo({top:0}); return; }
   if(act==='ledg-diff'){ ui.ledg.diff=el.dataset.v; ledgBuild(true); render(); window.scrollTo({top:0}); return; }
   if(act==='ledg-pick'){ ledgPick(el.dataset.v); return; }
@@ -4668,14 +4983,14 @@ function bmScheduleSave(){ if(BM_SAVE_T) return; BM_SAVE_T=setTimeout(()=>{ BM_S
 function bmAdd(){
   const b=bmCur();
   const it={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), b:b, note:'', pin:false, at:Date.now()};
-  bmList().unshift(it); save(); render();
+  bmList().unshift(it); if(ui.bmFold) delete ui.bmFold[it.id]; save(); render();
   toast('🔖 북마크에 담았어요 · '+bmLabel(b));
 }
 function bmApply(it){
   const b=(it&&it.b)||{};
   Q=null;
   if(b.tab==='basics'){
-    ui.tab='basics'; ui.basics=(b.sub==='accounts')?'accounts':'learn';
+    ui.tab='basics'; ui.basics=(b.sub==='accounts')?'accounts':'learn'; S.basics=ui.basics;
     if(b.learnSub) ui.learn.sub=b.learnSub;
     if(b.acctSub) ui.acct.sub=b.acctSub;
     if(b.acctCard) ui.acct.cardtab=b.acctCard;
@@ -4696,7 +5011,7 @@ function bmApply(it){
     }
   } else if(b.tab==='exec'){
     ui.tab='exec'; ui.exec.sub=(b.sub==='ledg')?'ledg':'vou';
-    if(ui.exec.sub==='ledg'){ ui.ledg.filter=b.ledgFilter||'전체'; ui.ledg.cat=b.ledgCat||'전체'; ui.ledg.idx=0; }
+    if(ui.exec.sub==='ledg'){ ui.ledg.filter=b.ledgFilter||'전체'; ui.ledg.cat=b.ledgCat||'전체'; ui.ledg.idx=0; ui.ledg.grid=true; }
     else { ui.vou.filter=b.vouFilter||'전체'; ui.vou.diff=b.vouDiff||'전체'; ui.vou.view='quiz'; }
   } else if(b.tab==='home'){ ui.tab='home'; }
   else if(b.tab==='report'){ ui.tab='report'; }
@@ -4706,12 +5021,18 @@ function bmApply(it){
 }
 function bmCardHTML(it,i){
   const lab=bmLabel(it.b);
-  return `<div class="bmcard">
+  const folded=!!(ui.bmFold&&ui.bmFold[it.id]);
+  const note=String(it.note||'');
+  const pv=note?note.replace(/\s+/g,' ').slice(0,70):'메모 없음 — 펼쳐서 적어 보세요';
+  return `<div class="bmcard" data-bmtext="${esc((lab+' '+note).toLowerCase())}">
     <div class="bmhead">
       <div class="bmn">${esc(lab)}</div>
-      <button class="bmpin ${it.pin?'on':''}" data-act="bm-pin" data-id="${esc(it.id)}" title="상시 보기 / 접어 보기">${it.pin?'📌 상시':'📍 접힘'}</button>
+      ${i>0?`<button class="bmup" data-act="bm-up" data-id="${esc(it.id)}" aria-label="한 칸 위로 올리기" title="한 칸 위로">↑</button>`:''}
+      <button class="bmpin ${it.pin?'on':''}" data-act="bm-pin" data-id="${esc(it.id)}" title="상시 메모 바에 띄우기 / 내리기">${it.pin?'📌 띄우는 중':'📌 띄우기'}</button>
+      <button class="bmfold" data-act="bm-fold" data-id="${esc(it.id)}" aria-expanded="${folded?'false':'true'}">${folded?'메모 펼치기 ▾':'메모 접기 ▴'}</button>
     </div>
-    <textarea class="bmnote" rows="3" data-bm-note="${esc(it.id)}" placeholder="모르는 거 / 아는 거 / 알 거 — 이 화면에 적어 두기">${esc(it.note||'')}</textarea>
+    ${folded?`<button class="bmpv" data-act="bm-fold" data-id="${esc(it.id)}">${esc(pv)}</button>`
+      :`<textarea class="bmnote" rows="2" data-bm-note="${esc(it.id)}" placeholder="모르는 거 / 아는 거 / 알 거 — 이 화면에 적어 두기">${esc(note)}</textarea>`}
     <div class="bmbtns">
       <button class="jump" data-act="bm-open" data-id="${esc(it.id)}">이 화면으로 가기 ›</button>
       <button class="del" data-act="bm-del" data-id="${esc(it.id)}">삭제</button>
@@ -4719,12 +5040,15 @@ function bmCardHTML(it,i){
   </div>`;
 }
 function viewBm(){
-  const list=bmList().slice().sort((a,b)=>(+b.at||0)-(+a.at||0));
-  const pinned=list.filter(x=>x.pin&&String(x.note||'').trim()).length;
+  const q=String(ui.bmQ||'').trim().toLowerCase();
+  const all=bmList().slice();
+  const list=q?all.filter(x=>((bmLabel(x.b)+' '+(x.note||'')).toLowerCase().indexOf(q)>=0)):all;
+  const pinned=all.filter(x=>x.pin&&String(x.note||'').trim()).length;
   return `
   <div class="bmtop">
     <button class="btn block" data-act="bm-add">🔖 현재 위치 북마크 추가</button>
-    <div class="bmsub">지금 보고 있는 탭·단원·문제가 그대로 담겨요 · ${list.length}개${pinned?(' · 📌 상시 '+pinned):''}</div>
+    <input class="bmsearch" id="bmSearch" value="${esc(ui.bmQ||'')}" placeholder="라벨·메모 검색 (예: 필기, 대손)" autocomplete="off">
+    <div class="bmsub">지금 보고 있는 탭·단원·문제가 그대로 담겨요 · ${all.length}개${pinned?(' · 📌 띄우는 중 '+pinned):''}${q?(' · 검색 '+list.length+'개'):''}${all.length>1?'<br>↑ 로 순서를 한 칸 위로 올릴 수 있어요':''}</div>
   </div>
   ${list.length?list.map((x,i)=>bmCardHTML(x,i)).join(''):`<div class="bmempty">아직 북마크가 없어요.<br>어느 화면에서든 오른쪽 아래 <b>🔖</b>를 누르면<br>지금 위치가 여기에 담깁니다.<br><br>메모에 <b>모르는 거 / 아는 거 / 알 거</b>를 적고<br><b>📌 상시</b>로 두면 화면 위에 계속 떠 있어요.</div>`}`;
 }
@@ -4735,7 +5059,7 @@ function renderPin(){
   if(!pins.length){ if(!el.classList.contains('hidden')){ el.classList.add('hidden'); el.innerHTML=''; } document.body.style.paddingBottom=''; return; }
   const open=ui.pinOpen!==false;
   el.classList.remove('hidden');
-  el.innerHTML=`<div class="pinh"><span>📌 메모 ${pins.length}개</span><button data-act="pin-toggle">${open?'접어 두기 ▾':'펼치기 ▴'}</button></div>`
+  el.innerHTML=`<div class="pinh"><span>📌 메모 ${pins.length}개</span><button data-act="pin-toggle">${open?'메모 접기 ▾':'메모 펼치기 ▴'}</button></div>`
     +(open?`<div class="pinb">${pins.map(x=>`<div class="pinrow"><div class="pinl">${esc(bmLabel(x.b))}</div><div class="pinm">${esc(x.note)}</div></div>`).join('')}</div>`:'');
   let h=el.offsetHeight||0;
   document.body.style.paddingBottom=(h>0?(h+68):'')+'px';
@@ -4761,6 +5085,18 @@ function render(){
 /* ---------------- 이벤트 ---------------- */
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(t&&t.id==='bmSearch'){
+    const q=String(t.value||'').trim().toLowerCase();
+    ui.bmQ=q;
+    let n=0;
+    document.querySelectorAll('.bmcard[data-bmtext]').forEach(c=>{
+      const ok=!q||String(c.dataset.bmtext||'').indexOf(q)>=0;
+      if(ok){ c.removeAttribute('hidden'); n++; } else { c.setAttribute('hidden','hidden'); }
+    });
+    const sub=document.querySelector('.bmsub');
+    if(sub) sub.innerHTML='검색 '+n+'개 · 라벨과 메모에서 찾아요';
+    return;
+  }
   if(t&&t.id==='acctSearch'){
     ui.acct.q=t.value||'';
     const key=normAcct(t.value);
@@ -4777,7 +5113,7 @@ document.addEventListener('input',e=>{
   if(!t||!t.dataset||!t.dataset.bmNote) return;
   const it=bmFind(t.dataset.bmNote); if(!it) return;
   it.note=String(t.value||''); it.at=Date.now(); bmScheduleSave();
-  try{ t.style.height='auto'; t.style.height=Math.min(260,Math.max(76,t.scrollHeight))+'px'; }catch(e){}
+  try{ t.style.height='auto'; t.style.height=Math.min(240,Math.max(38,t.scrollHeight))+'px'; }catch(e){}
 });
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');
@@ -4794,6 +5130,7 @@ document.addEventListener('click',e=>{
   if(act==='sq-star'){ const k=sqKeyCur(); if(!k) return; SQSTAR[k]=SQSTAR[k]?0:1; saveSQ(); render(); return; }
   if(act==='sq-prev'){ sqPrev(); return; }
   if(act==='sq-answer'){ ui.sq.reveal=true; render(); return; }
+  if(act==='sq-pass'){ ui.sq.reveal=true; ui.sq.e=null; ui.sq.s=null; ui.sq.checked=null; render(); toast('정답과 이유를 확인하고 다음 ›을 눌러요'); return; }
   if(act==='sq-auto'){ ui.sq.auto=!ui.sq.auto; if(!ui.sq.auto && SQ_AUTO_T){ clearTimeout(SQ_AUTO_T); SQ_AUTO_T=null; } render(); toast(ui.sq.auto?'정답이면 0.9초 뒤 자동으로 넘어가요':'정답 이유를 읽고 직접 다음을 눌러요'); return; }
   if(act==='sq-jump'){ const q=sqCur(); if(!q) return; const jl=accJumpList(q.n); if(!jl.length){ toast('이 계정이 나온 분개 기출이 없어요'); return; } jumpItems(jl, q.n+' 기출'); return; }
   if(act==='acc-jump'){ const nm=el.dataset.n||''; const jl=accJumpList(nm); if(!jl.length){ toast(nm+' 계정이 나온 분개 기출이 없어요'); return; } jumpItems(jl, nm+' 기출'); return; }
@@ -4837,17 +5174,28 @@ document.addEventListener('click',e=>{
   if(act==='solve-group'){ const k=el.dataset.g, gs=solveGroups(), g=gs.filter(x=>x.key===k)[0]; if(!g||!g.items.length){ toast('이 뭸음에 문제가 없어요'); return; } openQuiz(S.mode, g.items[0], g.items.slice(), 0, g.label); return; }
   if(act==='solve-exp'){ if(!Q) return; Q.open=!Q.open; render(); if(Q.open) toCard('.ttl'); return; }
   if(act==='reveal'){ if(!Q) return; Q.reveal=true; Q.graded=false; Q.res=null; render(); toCard('.qcard'); return; }
-  if(act==='basics-sub'){ ui.basics=el.dataset.v; Q=null; render(); window.scrollTo({top:0}); return; }
+  if(act==='basics-sub'){ ui.basics=el.dataset.v; S.basics=ui.basics; save(); Q=null; render(); window.scrollTo({top:0}); return; }
   if(act==='bm-add'){ bmAdd(); return; }
   if(act==='bm-open'){ const it=bmFind(el.dataset.id); if(it) bmApply(it); return; }
-  if(act==='bm-pin'){ const it=bmFind(el.dataset.id); if(!it) return; it.pin=!it.pin; it.at=Date.now(); save(); render(); toast(it.pin?'📌 위에 항상 띄워 둘게요':'📍 접어 뒀어요 — 메모는 남아 있어요'); return; }
+  if(act==='bm-pin'){ const it=bmFind(el.dataset.id); if(!it) return; it.pin=!it.pin; save(); render(); toast(it.pin?'📌 화면 위에 계속 띄워 둘게요':'📌 상시 메모 바에서 내렸어요 — 메모는 남아 있어요'); return; }
+  if(act==='bm-fold'){ const id=el.dataset.id; if(!id) return; ui.bmFold=ui.bmFold||{}; ui.bmFold[id]=ui.bmFold[id]?0:1; render(); return; }
+  if(act==='bm-up'){ const id=el.dataset.id, arr=bmList(); const i=arr.findIndex(x=>x&&x.id===id);
+    if(i>0){ const t=arr[i-1]; arr[i-1]=arr[i]; arr[i]=t; save(); render(); toast('한 칸 위로 올렸어요'); } return; }
   if(act==='bm-del'){ const id=el.dataset.id, it=bmFind(id); if(!it) return;
     if(!confirm('이 북마크를 지울까요?\n('+bmLabel(it.b)+')')) return;
     S.bm=bmList().filter(x=>x.id!==id); S.bmDel=S.bmDel||{}; S.bmDel[id]=Date.now();
     bulkSave(save); render(); toast('북마크를 지웠어요'); return; }
   if(act==='pin-toggle'){ ui.pinOpen=!ui.pinOpen; renderPin(); return; }
-  if(act==='tab'){ ui.tab=el.dataset.tab; Q=null; if(el.dataset.tab==='solve') ui.fav.grid=false; if(el.dataset.tab==='theory'&&ui.th.sub==='quiz'){ ui.th.grid=true; ui.th.queue=null; } if(el.dataset.tab==='exec'&&(ui.exec.sub||'vou')==='vou') ui.vou.grid=true; render(); window.scrollTo({top:0}); return; }
+  if(act==='tab'){ ui.tab=el.dataset.tab; Q=null; if(el.dataset.tab==='solve') ui.fav.grid=false; if(el.dataset.tab==='theory'&&ui.th.sub==='quiz'){ ui.th.grid=true; ui.th.queue=null; } if(el.dataset.tab==='exec'&&(ui.exec.sub||'vou')==='vou') ui.vou.grid=true; if(el.dataset.tab==='exec'&&(ui.exec.sub||'vou')==='ledg') ui.ledg.grid=true; render(); window.scrollTo({top:0}); return; }
   if(act==='theory-home'){ ui.tab='theory'; Q=null; render(); window.scrollTo({top:0}); return; }
+  if(act==='timer'){
+    if(!TIMER.started){ TIMER.left=TIMER.total; timerStart(); try{ toast('⏱️ 실전 60분 타이머를 시작했어요'); }catch(e){} }
+    else { timerStart(); if(ui.tab==='report') render(); }
+    timerDraw(); return;
+  }
+  if(act==='timer-toggle'){ if(TIMER.run) timerPause(); else timerStart(); if(ui.tab==='report') render(); return; }
+  if(act==='timer-reset'){ timerReset(); try{ toast('타이머를 60분으로 되돌렸어요'); }catch(e){} return; }
+  if(act==='timer-close'){ timerClose(); if(ui.tab==='report') render(); return; }
   if(act==='dday'){ openDday(); return; }
   if(act==='theme'){ setTheme(themeNow()==='light'?'dark':'light'); toast(themeNow()==='light'?'화이트 모드로 바꿨어요':'다크 모드로 바꿨어요'); return; }
   if(act==='dday-save'){
@@ -4889,6 +5237,7 @@ document.addEventListener('click',e=>{
     thBuild(true); render(); window.scrollTo({top:0}); return;
   }
   if(act==='th-hint'){ ui.th.hint=!ui.th.hint; render(); return; }
+  if(act==='th-hint-note'){ const u=el.dataset.u||''; ui.th.sub='note'; ui.th.hint=false; if(u) ui.note.open[u]=true; render(); window.scrollTo({top:0}); return; }
   if(act==='th-retry'){
     const q=thCur(); if(!q) return;
     ui.th.sel=null; ui.th.hint=false; ui.th.reveal=false;
@@ -4930,7 +5279,7 @@ document.addEventListener('click',e=>{
   if(act==='th-wrongfilter'){ ui.th.onlyWrong=!ui.th.onlyWrong; ui.th.reveal=false; ui.th.grid=true; thBuild(true); render(); return; }
   if(act==='th-restart'){ ui.th.idx=0; ui.th.sel=null; ui.th.reveal=false; ui.th.grid=true; render(); window.scrollTo({top:0}); return; }
   if(act==='th-filter-reset'){ ui.th.onlyWrong=false; ui.th.onlyStar=false; ui.th.diff='전체'; ui.th.hint=false; ui.th.reveal=false; ui.th.grid=true; thBuild(true); render(); return; }
-  if(act==='calc-mode'){ ui.calc.mode=el.dataset.v; ui.calc.onlyWrong=false; ui.calc.onlyStar=false; ui.calc.diff='전체'; ui.calc.chipOpen=null; ui.calc.reveal=false; calcBuild(true); render(); return; }
+  if(act==='calc-mode'){ ui.calc.mode=el.dataset.v; ui.calc.onlyWrong=false; ui.calc.onlyStar=false; ui.calc.diff='전체'; ui.calc.chipOpen=null; ui.calc.reveal=false; ui.calc.grid=true; calcBuild(true); render(); return; }
   if(act==='calc-retry'){ const c=ui.calc; c.sel=null; c.ans=''; c.checked=null; c.reveal=false; render(); return; }
   if(act==='calc-opt'){ calcPickF(+el.dataset.v); return; }
   if(act==='calc-next'){ calcGo(1); return; }
@@ -4940,6 +5289,13 @@ document.addEventListener('click',e=>{
   if(act==='calc-starfilter'){ ui.calc.onlyStar=!ui.calc.onlyStar; calcBuild(true); render(); window.scrollTo({top:0}); return; }
   if(act==='calc-star'){
     const c=ui.calc, i=c.order[c.idx]; if(i==null) return;
+    if(c.mode==='ft'){
+      const it=CALCFT[i]; if(!it) return;
+      const on=ftStarOn(it);
+      if(it._kind==='tacc'){ TQ.star=TQ.star||{}; TQ.star[it.id]=on?0:1; }
+      else { CK.sf=CK.sf||{}; CK.sf[it._i]=on?0:1; }
+      calcStarSave(); render(); toast(on?'⭐에서 뺐어요':'⭐ 모아풀기에 담았어요'); return;
+    }
     const s=calcStarStore(); if(!s) return;
     const k=calcStarKey(i);
     s[k]=s[k]?0:1;
@@ -4948,6 +5304,9 @@ document.addEventListener('click',e=>{
     return;
   }
   if(act==='calc-bar'){ ui.calc.chipOpen=(ui.calc.chipOpen==='diff')?null:'diff'; render(); return; }
+  if(act==='calc-open'){ const c=ui.calc; c.idx=Math.max(0,+el.dataset.i||0); c.grid=false; c.sel=null; c.checked=null; c.reveal=false; render(); window.scrollTo({top:0}); return; }
+  if(act==='calc-list'){ ui.calc.grid=true; ui.calc.sel=null; ui.calc.checked=null; ui.calc.reveal=false; render(); window.scrollTo({top:0}); return; }
+  if(act==='calc-go-first'){ ui.calc.grid=false; ui.calc.reveal=false; render(); window.scrollTo({top:0}); return; }
   if(act==='prev'){
     if(!Q) return;
     if(Q.queue && Q.qpos>0){
@@ -5025,6 +5384,7 @@ document.addEventListener('click',e=>{
     if(p<0){ toast('방금 ⭐에서 뺐어요'); render(); return; }
     openQuiz(q[p].m, q[p].i, q, p, '⭐ 즐겨찾기'); return;
   }
+  if(act==='note-trap'){ const u=el.dataset.u||''; ui.note.trap=ui.note.trap||{}; ui.note.trap[u]=ui.note.trap[u]?0:1; render(); return; }
   if(act==='note-toggle'){ const u=el.dataset.u; ui.note.open[u]=!ui.note.open[u]; render(); return; }
   if(act==='note-star'){
     const u=el.dataset.u;
@@ -5128,10 +5488,11 @@ document.addEventListener('click',e=>{
   if(act==='sq-elem'){ if(!ui.sq.checked){ ui.sq.e=el.dataset.v; sqCheck(); } return; }
   if(act==='sq-side'){ if(!ui.sq.checked){ ui.sq.s=el.dataset.v; sqCheck(); } return; }
   if(act==='sq-next'){ sqNext(); return; }
+  if(act==='memo-open'){ memoOpenRow(el.dataset.jump||''); return; }
   if(act==='export'){
-    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},bm:S.bm||[],bmDel:S.bmDel||{},examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v23',
+    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},bm:S.bm||[],bmDel:S.bmDel||{},basics:S.basics||'learn',examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v24',
       th:TH,ck:CK,note:NOTE,ac:AC,vq:VQ,lq:LQ,tq:TQ,sq:{best:SQBEST,star:SQSTAR,rec:SQREC},pr:{rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star},
-      exportedAt:new Date().toISOString(),build:'v23-2026-12-02'};
+      exportedAt:new Date().toISOString(),build:'v24-2026-12-02'};
     const blob=new Blob([JSON.stringify(dump,null,1)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='전산회계-학습기록-'+todayKey()+'.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -5203,6 +5564,7 @@ document.addEventListener('change',e=>{
       S.memoAt=(o.memoAt&&typeof o.memoAt==='object')?o.memoAt:{};
       S.bm=Array.isArray(o.bm)?o.bm:[];
       S.bmDel=(o.bmDel&&typeof o.bmDel==='object')?o.bmDel:{};
+      S.basics=(o.basics==='accounts')?'accounts':'learn';
       if(typeof o.vow==='string') S.vow=o.vow;
       if(o.examDate) S.examDate=o.examDate;
       if(o.th) TH={star:o.th.star||{},rec:o.th.rec||{}};
@@ -5957,6 +6319,63 @@ async function syncDoPull(){
   openSync(true);
 }
 
+
+/* ---------------- v24 · 실전 60분 타이머 ---------------- */
+const TIMER={total:60*60, left:60*60, run:false, started:false, id:null, at:0};
+function timerFmt(s){ s=Math.max(0,Math.floor(s)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function timerDraw(){
+  const el=(typeof $==='function')?$('#timerbar'):null; if(!el) return;
+  if(!TIMER.started){ el.classList.add('hidden'); el.innerHTML=''; barsLayout(); return; }
+  el.classList.remove('hidden');
+  const low=TIMER.left<=300;
+  barsLayout();
+  el.innerHTML=`<div class="tbh"><span class="tbw">⏱️ 실전 60분</span><b class="tbt ${low?'low':''}">${timerFmt(TIMER.left)}</b>
+    <button data-act="timer-toggle">${TIMER.run?'일시정지':'계속'}</button>
+    <button data-act="timer-reset">처음부터</button>
+    <button class="x" data-act="timer-close" aria-label="타이머 닫기">✕</button></div>`;
+}
+function timerTick(){
+  if(!TIMER.run) return;
+  const now=Date.now();
+  TIMER.left-=(now-TIMER.at)/1000; TIMER.at=now;
+  if(TIMER.left<=0){
+    TIMER.left=0; TIMER.run=false;
+    if(TIMER.id){ try{ clearInterval(TIMER.id); }catch(e){} TIMER.id=null; }
+    timerDraw(); try{ toast('⏱️ 60분이 끝났어요 — 수고했어요!'); }catch(e){}
+    return;
+  }
+  timerDraw();
+}
+function timerStart(){
+  if(TIMER.run) return;
+  TIMER.started=true; TIMER.run=true; TIMER.at=Date.now();
+  if(!TIMER.id && typeof setInterval==='function'){ TIMER.id=setInterval(timerTick,1000); }
+  timerDraw();
+}
+function timerPause(){
+  TIMER.run=false; TIMER.started=true;
+  if(TIMER.id){ try{ clearInterval(TIMER.id); }catch(e){} TIMER.id=null; }
+  timerDraw();
+}
+function timerReset(){
+  TIMER.left=TIMER.total; TIMER.at=Date.now(); TIMER.started=true;
+  if(!TIMER.run){ timerDraw(); } else { timerTick(); }
+}
+function barsLayout(){
+  const pin=(typeof $==='function')?$('#pinbar'):null;
+  const tb=(typeof $==='function')?$('#timerbar'):null;
+  const pinOn=!!(pin&&pin.classList&&!pin.classList.contains('hidden'));
+  const tbOn=!!(tb&&tb.classList&&!tb.classList.contains('hidden'));
+  if(pin&&pin.style) pin.style.bottom=tbOn?'calc(60px + 46px + env(safe-area-inset-bottom))':'';
+  const pinH=pinOn?((pin&&pin.offsetHeight)||0):0;
+  const tbH=tbOn?((tb&&tb.offsetHeight)||46):0;
+  try{ document.body.style.paddingBottom=(60+pinH+tbH+16)+'px'; }catch(e){}
+}
+function timerClose(){
+  TIMER.run=false; TIMER.started=false; TIMER.left=TIMER.total;
+  if(TIMER.id){ try{ clearInterval(TIMER.id); }catch(e){} TIMER.id=null; }
+  timerDraw();
+}
 /* ---------------- v19: 기기 뒤로가기 ---------------- */
 /* 뒤로가기가 앱을 바로 닫지 않도록, 화면이 바뀔 때마다 그 직전 화면(탭·필터·보던 문항)을
    스택에 쌓고 히스토리 항목 하나를 함께 만든다. 뒤로가기가 오면
@@ -5972,7 +6391,7 @@ function navSig(){
     ui.acct.sub, ui.acct.cardtab, ui.acct.filter, ui.acct.fq, ui.acct.pos,
     ui.vou.idx, ui.vou.filter, ui.vou.diff, ui.vou.view,
     ui.ledg.idx, ui.ledg.filter, ui.ledg.diff, ui.ledg.cat,
-    ui.calc.mode, ui.calc.idx, ui.calc.diff,
+    ui.calc.mode, ui.calc.idx, ui.calc.diff, ui.calc.grid?1:0, ui.ledg.grid?1:0,
     ui.sq.pos, ui.sq.filter, ui.pair.mode, ui.pair.pos, ui.report.catOpen?1:0,
     ui.fav.grid?1:0, ui.th.grid?1:0, ui.th.cls, ui.vou.grid?1:0, ui.vou.cls].join('|');
 }
@@ -6078,6 +6497,7 @@ loadNOTE();
 loadStore(VQKEY,VQ); loadStore(LQKEY,LQ); loadStore(TQKEY,TQ);
 loadPR();
 ui.tab='home';
+ui.basics=(S.basics==='accounts')?'accounts':'learn';
 if(!ui.pairOpen['0-0']) PAIRS.forEach((p,pi)=>p.rows.forEach((r,ri)=>{ui.pairOpen[pi+'-'+ri]=true;}));
 ui.elem.i=Math.floor(Math.random()*ELEMS.length);
 render();
