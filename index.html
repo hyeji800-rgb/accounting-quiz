@@ -1381,15 +1381,17 @@ html.light .bmfold{color:#1d4ed8;border-color:#d5e4f4}
   border:1px dashed #24344a;border-radius:10px;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit}
 html.light .bmpv{background:#f7f9fc;border-color:#dde5ee;color:#59697b}
 .bmcard[hidden]{display:none}
+.bmrow{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:-2px 0 6px}
+.bmhead{margin-bottom:0}
 .ansinline{gap:6px;flex-wrap:wrap}
 .ansinline button.pass{color:#fbbf24;border-color:#a16207;background:rgba(245,158,11,.1)}
 html.light .ansinline button.pass{color:#92400e;border-color:#d97706;background:#fef3c7}
-.tbar{position:fixed;z-index:58;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;
-  background:#0f1a26;border:1px solid #24344a;border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+.tbar{position:relative;margin:8px 0 0;background:#0f1a26;border:1px solid #3a4d63;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .tbar.hidden{display:none}
-.tbh{display:flex;align-items:center;gap:7px;padding:6px 11px}
+.tbh{display:flex;align-items:center;gap:7px;padding:4px 9px}
 .tbw{font-size:10.5px;font-weight:800;color:#8fb8ee;white-space:nowrap}
-.tbt{flex:1;font-size:17px;font-weight:900;color:#e9eef5;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.tbt{font-variant-numeric:tabular-nums}
+.tbt{flex:1;font-size:16px;font-weight:900;color:#e9eef5;font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .tbt.low{color:#fca5a5}
 .tbh button{font-size:10.5px;font-weight:800;border:1px solid #26374a;background:#131e29;color:#9db0c5;border-radius:8px;padding:5px 8px}
 .tbh button.x{border:0;background:none;color:#7f93a8;font-size:14px;padding:2px 4px}
@@ -1426,11 +1428,11 @@ html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
         <button class="ibtn syncbtn" id="syncBtn" data-act="sync" aria-label="기기 동기화" title="기기 동기화"><svg viewBox="0 0 24 24"><path d="M6.5 18h11a3.5 3.5 0 0 0 .3-6.98A5.5 5.5 0 0 0 7.1 9.7A4.15 4.15 0 0 0 6.5 18z"/></svg></button>
       </div>
     </div>
+    <div id="timerbar" class="tbar hidden"></div>
   </header>
   <main id="view"></main>
   <button id="bmfab" class="bmfab" data-act="bm-add" aria-label="현재 화면을 북마크에 담기">🔖</button>
   <div id="pinbar" class="hidden"></div>
-  <div id="timerbar" class="tbar hidden"></div>
   <nav class="tabbar" id="tabs"></nav>
 </div>
 <div id="modal" class="modal hidden"></div>
@@ -5029,8 +5031,8 @@ function bmCardHTML(it,i){
   const note=String(it.note||'');
   const pv=note?note.replace(/\s+/g,' ').slice(0,70):'메모 없음 — 펼쳐서 적어 보세요';
   return `<div class="bmcard" data-bmtext="${esc((lab+' '+note).toLowerCase())}">
-    <div class="bmhead">
-      <div class="bmn">${esc(lab)}</div>
+    <div class="bmhead"><div class="bmn">${esc(lab)}</div></div>
+    <div class="bmrow">
       ${i>0?`<button class="bmup" data-act="bm-up" data-id="${esc(it.id)}" aria-label="한 칸 위로 올리기" title="한 칸 위로">↑</button>`:''}
       <button class="bmpin ${it.pin?'on':''}" data-act="bm-pin" data-id="${esc(it.id)}" title="상시 메모 바에 띄우기 / 내리기">${it.pin?'📌 띄우는 중':'📌 띄우기'}</button>
       <button class="bmfold" data-act="bm-fold" data-id="${esc(it.id)}" aria-expanded="${folded?'false':'true'}">${folded?'메모 펼치기 ▾':'메모 접기 ▴'}</button>
@@ -6368,13 +6370,9 @@ function timerReset(){
 }
 function barsLayout(){
   const pin=(typeof $==='function')?$('#pinbar'):null;
-  const tb=(typeof $==='function')?$('#timerbar'):null;
   const pinOn=!!(pin&&pin.classList&&!pin.classList.contains('hidden'));
-  const tbOn=!!(tb&&tb.classList&&!tb.classList.contains('hidden'));
-  if(pin&&pin.style) pin.style.bottom=tbOn?'calc(60px + 46px + env(safe-area-inset-bottom))':'';
   const pinH=pinOn?((pin&&pin.offsetHeight)||0):0;
-  const tbH=tbOn?((tb&&tb.offsetHeight)||46):0;
-  try{ document.body.style.paddingBottom=(60+pinH+tbH+16)+'px'; }catch(e){}
+  try{ document.body.style.paddingBottom=pinH?(pinH+68)+'px':''; }catch(e){}
 }
 function timerClose(){
   TIMER.run=false; TIMER.started=false; TIMER.left=TIMER.total;
