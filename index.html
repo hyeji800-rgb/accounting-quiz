@@ -1397,6 +1397,8 @@ html.light .tbar{background:#fff;border-color:#dde5ee}
 html.light .tbw{color:#1d4ed8}
 html.light .tbt{color:#16202b}
 html.light .tbh button{background:#f2f6fa;border-color:#dde5ee;color:#4a5d72}
+.cmptbl td.cmplb{font-weight:800;color:#e4edf7}
+:where(html.light) .cmptbl td.cmplb{color:#16283a}
 .memolist .mrow{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-top:1px dashed #24303f}
 .memolist .mrow:first-child{border-top:0}
 .memolist .mlab{flex:1;min-width:0}
@@ -1404,7 +1406,9 @@ html.light .tbh button{background:#f2f6fa;border-color:#dde5ee;color:#4a5d72}
 .memolist .mlab span{display:block;font-size:12px;color:#c3d4e4;line-height:1.55;white-space:pre-wrap;word-break:keep-all;margin-top:2px}
 .memolist .mgo{flex:none;font-size:10.5px;font-weight:800;color:#8fb8ee;background:none;border:1px solid #26374a;border-radius:8px;padding:4px 8px;white-space:nowrap}
 .memolist .mempty{font-size:12.5px;color:var(--dim2);line-height:1.7}
-html.light .memolist .mrow{border-top-color:#e9eef5}
+html.light .cmptbl td.cmplb{font-weight:800;color:#e4edf7}
+:where(html.light) .cmptbl td.cmplb{color:#16283a}
+.memolist .mrow{border-top-color:#e9eef5}
 html.light .memolist .mlab b{color:#1d4ed8}
 html.light .memolist .mlab span{color:#2c3846}
 html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
@@ -3486,7 +3490,7 @@ function unitDiagHTML(u,opt){
 function cmpTblHTML(t){
   if(!t||!t.h) return '';
   return `<table class="cmptbl"><thead><tr>${t.h.map((h,i)=>`<th>${esc(h)}</th>`).join('')}</tr></thead>
-    <tbody>${(t.r||[]).map(r=>`<tr>${r.map((c,i)=>`<td${i===0?' style="font-weight:800;color:#dbe9fb"':''}${t.hl&&t.hl.indexOf(i)>=0?' class="hl"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    <tbody>${(t.r||[]).map(r=>`<tr>${r.map((c,i)=>`<td${i===0?' class="cmplb"':''}${(t.hl&&t.hl.indexOf(i)>=0)?' class="hl"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function chkListHTML(arr){
   return `<div class="ugt" style="margin:8px 0 0">✔ 시험 직전 30초 체크</div><ul class="caollist">${arr.map(s=>`<li>${s}</li>`).join('')}</ul>`;
@@ -4022,7 +4026,7 @@ function ftWrongCount(){ return CALCFT.filter(it=>{ const r=ftRec(it); return r&
 function calcCells(){
   const c=ui.calc, o=calcBuild();
   if(c.mode==='ft') return o.map(i=>{ const it=CALCFT[i]||{}; return {it:it, rec:ftRec(it), star:ftStarOn(it),
-    sub:(it._kind==='tacc'?(it.diff||'T계정'):'공식')}; });
+    sub:(it._kind==='tacc'?(it.diff==='쉬움'?'기본':it.diff==='보통'?'중급':it.diff==='도전'?'심화':(it.diff||'T계정')):'공식')}; });
   if(c.mode==='num') return o.map(i=>{ const it=CALCN[i]||{}; return {it:it, rec:TH.rec[it.id], star:!!calcStarOn(i),
     sub:(it.diff==='쉬움'?'기본':it.diff==='보통'?'중급':it.diff==='도전'?'심화':(it.diff||'계산'))}; });
   return o.map(i=>{ const it=calcSrc()[i]||{}; return {it:it, rec:calcRec(i), star:calcStarOn(i), sub:String(it.t||'').slice(0,5)}; });
