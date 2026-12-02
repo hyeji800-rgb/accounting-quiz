@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
 <title>혜지의 전산회계 1급</title>
-<meta name="app-build" content="v27-2026-12-02">
+<meta name="app-build" content="v28-2026-12-02">
 <script>try{var t=localStorage.getItem("jh_theme_v1");if(t==="light"){document.documentElement.className="light";document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -2192,7 +2192,7 @@ function viewHome(){
   </div>
   ${songHTML('home')}
   <div class="foot">학습 기록은 이 기기에 자동 저장됩니다</div>
-  <div class="ver">버전 : 261202.v27</div>`;
+  <div class="ver">버전 : 261202.v28</div>`;
 }
 function last10(){
   const out=[]; const names=['일','월','화','수','목','금','토'];
@@ -4791,7 +4791,9 @@ const LEDGMENU=[
   {t:'결산/재무제표', w:false, items:[['합계잔액시산표'],['재무상태표'],['손익계산서']]},
   {t:'부가가치세', w:true, items:[['부가가치세신고서'],['세금계산서(계산서)합계표','세금계산서합계표']]}
 ];
-const LEDGCATS=['전체','거래처원장','부가세신고서','총계정원장','일계표·월계표','세금계산서합계표','기타'];
+/* v28: 장부 묶음 순서 — 번호표와 장부 선택 칩이 같은 순서로 보이게 한다(케이렙 메뉴판 흐름) */
+const LEDGCATS=['전체','거래처원장','일계표·월계표','총계정원장','부가세신고서','세금계산서합계표','기타'];
+function ledgCatRank(it){ const i=LEDGCATS.indexOf(ledgCatKey(it)); return i<0?LEDGCATS.length:i; }
 function ledgCatKey(it){
   const m=it.menu;
   if(m==='부가가치세신고서') return '부가세신고서';
@@ -4818,7 +4820,10 @@ function ledgKey(){ return ui.ledg.cat+'|'+ui.ledg.filter+'|'+ui.ledg.diff; }
 function ledgBuild(reset){
   const l=ui.ledg, key=ledgKey();
   if(reset||!l.order.length||l.order._key!==key){
-    l.order=ledgScope(); l.order._key=key;
+    /* v28: 회차 순서 그대로 두면 같은 장부가 번호표에서 1칸씩 흩어진다.
+       장부 묶음 순서(LEDGCATS)로 이어 놓아 번호가 1·2·3… 으로 붙고, 묶음도 한 덩어리가 된다. */
+    l.order=ledgScope().slice().sort((a,b)=>ledgCatRank(LEDG[a])-ledgCatRank(LEDG[b]) || a-b);
+    l.order._key=key;
     const saved=posGet('ledg',key);
     l.idx=(saved!=null && saved<l.order.length)?saved:firstUnsolved(l.order,i=>LQ.rec[LEDG[i].id]);
     l.sel=null; l.hint=false; l.reveal=false;
@@ -4867,17 +4872,20 @@ function ledgCellSub(it){ return it.diff==='쉬움'?'기본':it.diff==='보통'?
 function ledgGridHTML(){
   const l=ui.ledg, o=ledgBuild(), st=ledgStats();
   if(!o.length) return `<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
-  const gs=[]; let last=null;
+  /* v28: 바로 앞 묶음만 비교하면 회차 순서 때문에 같은 장부가 매번 새 묶음이 된다(84문제 → 78묶음).
+     장부별로 map 에 모은 뒤 LEDGCATS 순서로 꺼내 6묶음으로 보여 준다. */
+  const map={}, gs=[];
   o.forEach((vi,pos)=>{
     const it=LEDG[vi]; if(!it) return;
     const k=ledgCatKey(it);
-    let g=gs[gs.length-1];
-    if(!g||g.key!==k){ g={key:k,label:k,items:[],ok:0}; gs.push(g); }
+    let g=map[k];
+    if(!g){ g={key:k,label:k,items:[],ok:0}; map[k]=g; }
     const r=LQ.rec[it.id]; if(r&&r.ok) g.ok++;
     g.items.push(`<button class="cell hasub ${r?(r.ok?'ok':'no'):''}" data-act="ledg-open" data-i="${pos}" aria-label="${pos+1}번 · ${esc(it.menu)}">`
       +(r&&(LQ.star&&LQ.star[it.id])?'<span class="cellfav" aria-hidden="true">⭐</span>':'')
       +`<span class="cellnum">${pos+1}</span><span class="cellsub">${esc(ledgCellSub(it))}</span></button>`);
   });
+  LEDGCATS.forEach(k=>{ if(k!=='전체'&&map[k]) gs.push(map[k]); });
   return `<div class="btnrow" style="margin-bottom:9px">
       <button class="btn" data-act="ledg-go-first">${st.done>=st.n?'처음부터 다시 풀기':'이어서 풀기'}</button>
     </div>
@@ -5749,9 +5757,9 @@ document.addEventListener('click',e=>{
   if(act==='sq-next'){ sqNext(); return; }
   if(act==='memo-open'){ memoOpenRow(el.dataset.jump||''); return; }
   if(act==='export'){
-    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},bm:S.bm||[],bmDel:S.bmDel||{},basics:S.basics||'learn',examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v27',
+    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},bm:S.bm||[],bmDel:S.bmDel||{},basics:S.basics||'learn',examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v28',
       th:TH,ck:CK,note:NOTE,ac:AC,vq:VQ,lq:LQ,tq:TQ,sq:{best:SQBEST,star:SQSTAR,rec:SQREC},pr:{rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star},
-      exportedAt:new Date().toISOString(),build:'v27-2026-12-02'};
+      exportedAt:new Date().toISOString(),build:'v28-2026-12-02'};
     const blob=new Blob([JSON.stringify(dump,null,1)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='전산회계-학습기록-'+todayKey()+'.json'; a.click(); URL.revokeObjectURL(a.href);
