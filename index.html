@@ -1561,7 +1561,7 @@ let ui = {tab:'home', pairOpen:{}, elem:{i:0,ans:null,score:0,total:0}, starter:
   learn:{sub:'concept'}, basics:'learn', pinOpen:true,
   th:{sub:'quiz', scope:'unit', unit:'전체', round:128, idx:0, sel:null, onlyWrong:false, onlyStar:false, order:[], label:'', diff:'전체', hint:false, reveal:false, chipOpen:null, grid:false, cls:'diff', queue:null, queueLabel:''},
   note:{open:{}, onlyStar:false, trap:{}},
-  calc:{mode:'ft', idx:0, sel:null, ans:'', checked:null, order:[], onlyWrong:false, onlyStar:false, diff:'전체', reveal:false, chipOpen:null, grid:false},
+  calc:{mode:'ft', idx:0, sel:null, ans:'', checked:null, order:[], onlyWrong:false, onlyStar:false, diff:'전체', reveal:false, chipOpen:null, grid:true},
   solve:{view:'diff'},
   fav:{grid:false}, bmFold:{}, bmQ:'',
   exec:{sub:'vou'},
@@ -5186,8 +5186,8 @@ document.addEventListener('click',e=>{
     S.bm=bmList().filter(x=>x.id!==id); S.bmDel=S.bmDel||{}; S.bmDel[id]=Date.now();
     bulkSave(save); render(); toast('북마크를 지웠어요'); return; }
   if(act==='pin-toggle'){ ui.pinOpen=!ui.pinOpen; renderPin(); return; }
-  if(act==='tab'){ ui.tab=el.dataset.tab; Q=null; if(el.dataset.tab==='solve') ui.fav.grid=false; if(el.dataset.tab==='theory'&&ui.th.sub==='quiz'){ ui.th.grid=true; ui.th.queue=null; } if(el.dataset.tab==='exec'&&(ui.exec.sub||'vou')==='vou') ui.vou.grid=true; if(el.dataset.tab==='exec'&&(ui.exec.sub||'vou')==='ledg') ui.ledg.grid=true; render(); window.scrollTo({top:0}); return; }
-  if(act==='theory-home'){ ui.tab='theory'; Q=null; render(); window.scrollTo({top:0}); return; }
+  if(act==='tab'){ ui.tab=el.dataset.tab; Q=null; if(el.dataset.tab==='solve') ui.fav.grid=false; if(el.dataset.tab==='theory'&&ui.th.sub==='quiz'){ ui.th.grid=true; ui.th.queue=null; } if(el.dataset.tab==='theory'&&ui.th.sub==='calc'){ ui.calc.grid=true; } if(el.dataset.tab==='exec'&&(ui.exec.sub||'vou')==='vou') ui.vou.grid=true; if(el.dataset.tab==='exec'&&(ui.exec.sub||'vou')==='ledg') ui.ledg.grid=true; render(); window.scrollTo({top:0}); return; }
+  if(act==='theory-home'){ ui.tab='theory'; Q=null; if(ui.th.sub==='quiz') ui.th.grid=true; if(ui.th.sub==='calc') ui.calc.grid=true; render(); window.scrollTo({top:0}); return; }
   if(act==='timer'){
     if(!TIMER.started){ TIMER.left=TIMER.total; timerStart(); try{ toast('⏱️ 실전 60분 타이머를 시작했어요'); }catch(e){} }
     else { timerStart(); if(ui.tab==='report') render(); }
@@ -5209,6 +5209,7 @@ document.addEventListener('click',e=>{
   if(act==='th-sub'){
     ui.th.sub=el.dataset.v; ui.th.onlyWrong=false; ui.th.onlyStar=false; ui.th.diff='전체'; ui.th.hint=false; ui.th.reveal=false; ui.th.chipOpen=null; ui.th.queue=null;
     if(ui.th.sub==='quiz'){ ui.th.scope='unit'; if(!ui.th.round) ui.th.round=128; ui.th.grid=true; }
+    if(ui.th.sub==='calc'){ ui.calc.grid=true; ui.calc.onlyWrong=false; ui.calc.onlyStar=false; ui.calc.diff='전체'; ui.calc.chipOpen=null; ui.calc.reveal=false; calcBuild(true); }
     thBuild(true); render(); window.scrollTo({top:0}); return;
   }
   if(act==='th-cls'){ ui.th.cls=el.dataset.v; ui.th.grid=true; thBuild(true); render(); window.scrollTo({top:0}); return; }
