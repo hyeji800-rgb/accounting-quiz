@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
 <title>혜지의 전산회계 1급</title>
-<meta name="app-build" content="v26-2026-12-02">
+<meta name="app-build" content="v27-2026-12-02">
 <script>try{var t=localStorage.getItem("jh_theme_v1");if(t==="light"){document.documentElement.className="light";document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1458,6 +1458,40 @@ html.light .tbh button{background:#f2f6fa;border-color:#dde5ee;color:#4a5d72}
 html.light .memolist .mlab b{color:#1d4ed8}
 html.light .memolist .mlab span{color:#2c3846}
 html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
+
+/* ===== v27: 🎵 헷갈리는 13쌍 암기송 플레이어 ===== */
+.songcard{margin:11px 0 5px;border:1px solid #2a4a6e;border-radius:14px;padding:10px 11px 11px;
+  background:linear-gradient(160deg,rgba(29,111,243,.16),rgba(29,111,243,.03) 62%),#101a26}
+.songtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.songttl{font-size:13px;font-weight:900;letter-spacing:-.02em;color:#e6f0fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.songtime{font-size:11.5px;font-weight:800;color:#9dbce0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.songbar{margin-top:8px;height:5px;border-radius:99px;background:#1b2c3f;overflow:hidden}
+.songbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1d6ff3,#4d97ff);transition:width .18s linear}
+.songbtns{margin-top:9px;display:flex;gap:6px;align-items:stretch}
+.songplay{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;background:#1d6ff3;color:#fff;border:1px solid #1d6ff3;
+  border-radius:10px;padding:9px 8px;font-size:13px;font-weight:900;letter-spacing:-.01em}
+.songplay.on{background:rgba(29,111,243,.16);color:#cfe3ff;border-color:#3b7fd4}
+.songmini{background:#152537;border:1px solid #2a4a6e;color:#cfe3ff;border-radius:10px;padding:9px 9px;font-size:12px;font-weight:800;white-space:nowrap}
+.songmini.on{background:rgba(29,111,243,.24);border-color:#3b7fd4;color:#e6f0fb}
+.songlyr{margin-top:9px;max-height:252px;overflow:auto;-webkit-overflow-scrolling:touch;border-top:1px dashed #2a4a6e;padding-top:8px;
+  font-size:12px;line-height:1.6;color:#dbe9fb}
+.songlyr[hidden]{display:none}
+.songsec{margin:8px 0 3px;font-size:11px;font-weight:900;color:#7fb0e8;letter-spacing:.05em}
+.songsec:first-child{margin-top:0}
+.songln{font-weight:700;word-break:keep-all}
+.songln+.songln{margin-top:2px}
+.songtag{color:#9dc4ee;font-weight:900}
+:where(html.light) .songcard{background:linear-gradient(160deg,#e7f1ff,#f7fbff 64%);border-color:#b9d0ea;box-shadow:var(--shadow,0 6px 18px rgba(24,39,58,.10))}
+:where(html.light) .songttl{color:#10253e}
+:where(html.light) .songtime{color:#2c5f9e}
+:where(html.light) .songbar{background:#dbe7f4}
+:where(html.light) .songplay{background:#2563eb;color:#fff;border-color:#2563eb}
+:where(html.light) .songplay.on{background:#e4eefc;color:#1d4ed8;border-color:#a9c7ee}
+:where(html.light) .songmini{background:#eef5fc;border-color:#b9d0ea;color:#1d4ed8}
+:where(html.light) .songmini.on{background:#d8e7fb;border-color:#8fb8e8;color:#12386b}
+:where(html.light) .songlyr{border-top-color:#c9daec;color:#16283a}
+:where(html.light) .songsec{color:#1d4ed8}
+:where(html.light) .songtag{color:#2c5f9e}
 </style>
 </head>
 <body>
@@ -1479,6 +1513,7 @@ html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
   <div id="pinbar" class="hidden"></div>
   <nav class="tabbar" id="tabs"></nav>
 </div>
+<audio id="songPlayer" preload="none" playsinline src="./audio/13pairs.mp3" aria-label="헷갈리는 13쌍 암기송"></audio>
 <div id="modal" class="modal hidden"></div>
 <div id="toast" class="toast"></div>
 <script>
@@ -1619,6 +1654,7 @@ let ui = {tab:'home', pairOpen:{}, elem:{i:0,ans:null,score:0,total:0}, starter:
     accOn:false, accDr:[], accCr:[], accPty:{}, accChecked:false, view:'quiz', grid:false, cls:'diff'},
   ledg:{idx:0, filter:'전체', diff:'전체', cat:'전체', hint:false, sel:null, order:[], reveal:false, chipOpen:null, grid:true},
   pair:{mode:'list', pair:null, order:[], pos:0, sel:null, checked:null, right:0, tries:0},
+  song:{lyr:false},
   report:{catOpen:false},
   sq:{order:[], pos:0, e:null, s:null, checked:null, streak:0, filter:'전체', reveal:false, auto:false},
   pos:{th:{},calc:{},vou:{},ledg:{}}};
@@ -2154,8 +2190,9 @@ function viewHome(){
     <button class="road" data-act="exec" data-sub="ledg">
       <div class="num">5</div><div class="tx"><b>실기 · 장부조회</b><small>${LEDG.length}제 · 메뉴판에서 장부 고르기</small></div><div class="go">›</div></button>
   </div>
+  ${songHTML('home')}
   <div class="foot">학습 기록은 이 기기에 자동 저장됩니다</div>
-  <div class="ver">버전 : 261202.v26</div>`;
+  <div class="ver">버전 : 261202.v27</div>`;
 }
 function last10(){
   const out=[]; const names=['일','월','화','수','목','금','토'];
@@ -2289,8 +2326,8 @@ function viewAcctCards(){
     if(ui.pair.mode==='quiz') return tabs + viewPairQuiz();
     const allVis = PAIRS.every((p,pi)=>p.rows.every((r,ri)=>ui.pairOpen[pi+'-'+ri]));
     const pcnt=pi=>PAIRQ.filter(x=>x.p===pi).length;
-    return tabs + `
-    <div class="btnrow" style="margin-bottom:6px">
+    return tabs + songHTML('pairs') + `
+    <div class="btnrow" style="margin-bottom:6px;margin-top:2px">
       <button class="btn sm" data-act="pair-all">구분 퀴즈 ${PAIRQ.length}제</button>
       <button class="btn sm ghost" data-act="mask-all" data-v="${allVis?'hide':'show'}">${allVis?'전체 가리기':'모두 보기'}</button>
     </div>
@@ -4973,6 +5010,9 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');
   if(!el) return;
   const act=el.dataset.act;
+  if(act==='song-play'){ songToggle(); return; }
+  if(act==='song-loop'){ songLoop(); return; }
+  if(act==='song-lyrics'){ songLyrics(); return; }
   if(act==='acct-home'){ ui.tab='basics'; ui.basics='accounts'; if(!ui.acct.sub) ui.acct.sub='cards'; Q=null; render(); window.scrollTo({top:0}); return; }
   if(act==='acct-cardtab'){ ui.acct.cardtab=el.dataset.v; render(); return; }
   if(act==='exec'){ ui.tab='exec'; ui.exec.sub=el.dataset.sub||'vou'; Q=null; render(); window.scrollTo({top:0}); return; }
@@ -5148,6 +5188,137 @@ function renderPin(){
   document.body.style.paddingBottom=(h>0?(h+68):'')+'px';
 }
 function syncBmFab(){ const f=$('#bmfab'); if(f) f.style.display=(ui.tab==='bm')?'none':'flex'; }
+
+/* ================= v27: 🎵 헷갈리는 13쌍 암기송 (공용 오디오 1개 + 플레이어 2곳) ================= */
+const SONG_LEN=98;   /* 오디오 길이(초). preload="none" 이라 메타데이터가 오기 전 표시용 */
+const SONG={playing:false, cur:0, dur:0, loop:false, err:false};
+const SONG_LYR=[
+  '[Intro] 헷갈리는 열세 쌍, 한 번에 끝!',
+  '[Verse 1]',
+  '깎아 주면, 매입 할인! 빚 없애면, 채무 면제 이익!',
+  '외상 깎아, 매출 할인! 어음 팔면, 매출채권 처분 손실!',
+  '상품이면, 외상 매입, 외상 매출!',
+  '상품 아니면, 미지급금, 미수금!',
+  '[Verse 2]',
+  '남이 쓴 수표, 현금! 내가 쓴 수표, 당좌 예금!',
+  '공짜로 주면, 기부금! 공짜로 받으면, 자산 수증 이익!',
+  '단기 매매 수수료는, 비용 처리!',
+  '매도 가능 만기 보유, 원가 포함!',
+  '[Chorus]',
+  '자본금은 무조건, 액면가 기준!',
+  '디씨형은, 퇴직 급여! 디비형은, 운용 자산!',
+  '남의 세금 예수금, 내 세금 선납세금!',
+  '회사 몫은 세금과공과, 안 낸 건 미지급세금!',
+  '[Verse 3]',
+  '내가 쓸 땅, 토지! 투자할 땅, 투자 부동산!',
+  '먼저 주면 선급금, 먼저 받으면 선수금, 모르면 가지급금!',
+  '내 거 팔면 매출, 대신 팔면 수수료, 환율은 외환 차익!',
+  '고치면 수선비, 연구는 경상 개발비, 자산 되면 개발비!',
+  '[Outro]',
+  '열세 쌍, 헷갈릴 일 끝! 전산회계 일급, 합격이다!'
+];
+function songEl(){ try{ return document.getElementById('songPlayer'); }catch(e){ return null; } }
+function songFmt(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
+function songDur(){
+  const a=songEl();
+  const d=(a&&isFinite(a.duration)&&a.duration>0)?a.duration:(SONG.dur||0);
+  return d||SONG_LEN;
+}
+function songLyricsHTML(){
+  const on=!!(ui.song&&ui.song.lyr);
+  const rows=SONG_LYR.map(l=>{
+    let m=/^\[([^\]]+)\]\s*$/.exec(l);
+    if(m) return '<div class="songsec">'+esc(m[1])+'</div>';
+    m=/^\[([^\]]+)\]\s+(.+)$/.exec(l);
+    if(m) return '<div class="songln"><b class="songtag">['+esc(m[1])+']</b> '+esc(m[2])+'</div>';
+    return '<div class="songln">'+esc(l)+'</div>';
+  }).join('');
+  return '<div class="songlyr" data-songlyr'+(on?'':' hidden')+'>'+rows+'</div>';
+}
+function songHTML(where){
+  const dur=songDur(), cur=SONG.cur||0, on=!!(ui.song&&ui.song.lyr);
+  const pct=dur?Math.min(100,cur/dur*100):0;
+  return `<div class="songcard" data-song="${esc(where||'')}">
+    <div class="songtop"><div class="songttl">🎵 헷갈리는 13쌍 암기송</div><div class="songtime" data-songtime>${songFmt(cur)} / ${songFmt(dur)}</div></div>
+    <div class="songbar" data-songbar aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div>
+    <div class="songbtns">
+      <button class="songplay${SONG.playing?' on':''}" data-act="song-play" data-songplay aria-label="${SONG.playing?'일시정지':'듣기'}">${SONG.playing?'⏸ 일시정지':'▶ 듣기'}</button>
+      <button class="songmini${SONG.loop?' on':''}" data-act="song-loop" data-songloop aria-pressed="${SONG.loop?'true':'false'}">🔁 반복</button>
+      <button class="songmini${on?' on':''}" data-act="song-lyrics" data-songlyrics aria-pressed="${on?'true':'false'}">📜 가사</button>
+    </div>
+    ${songLyricsHTML()}
+  </div>`;
+}
+/* 플레이어 2곳·오디오 이벤트를 같은 상태로 맞춘다(화면 전체를 다시 그리지 않는다) */
+function songSync(){
+  const dur=songDur(), cur=SONG.cur||0;
+  const pct=dur?Math.min(100,cur/dur*100):0;
+  const on=!!(ui.song&&ui.song.lyr);
+  try{
+    document.querySelectorAll('[data-songtime]').forEach(el=>{ el.textContent=songFmt(cur)+' / '+songFmt(dur); });
+    document.querySelectorAll('[data-songbar] > i').forEach(el=>{ el.style.width=pct.toFixed(1)+'%'; });
+    document.querySelectorAll('[data-songplay]').forEach(el=>{
+      el.textContent=SONG.playing?'⏸ 일시정지':'▶ 듣기';
+      el.setAttribute('aria-label',SONG.playing?'일시정지':'듣기');
+      el.classList.toggle('on',!!SONG.playing);
+    });
+    document.querySelectorAll('[data-songloop]').forEach(el=>{
+      el.classList.toggle('on',!!SONG.loop); el.setAttribute('aria-pressed',SONG.loop?'true':'false');
+    });
+    document.querySelectorAll('[data-songlyrics]').forEach(el=>{
+      el.classList.toggle('on',on); el.setAttribute('aria-pressed',on?'true':'false');
+    });
+    document.querySelectorAll('[data-songlyr]').forEach(el=>{
+      if(on) el.removeAttribute('hidden'); else el.setAttribute('hidden','hidden');
+    });
+  }catch(e){}
+}
+function songToggle(){
+  const a=songEl();
+  if(SONG.playing){
+    SONG.playing=false;
+    if(a&&a.pause){ try{ a.pause(); }catch(e){} }
+  }else{
+    SONG.playing=true;
+    if(a){
+      try{ a.loop=!!SONG.loop; }catch(e){}
+      if(a.play){
+        try{
+          const p=a.play();
+          if(p&&p.catch) p.catch(()=>{ SONG.playing=false; songSync(); try{ toast('노래를 불러오지 못했어요 · 잠시 뒤 다시 눌러 주세요'); }catch(e){} });
+        }catch(e){ SONG.playing=false; }
+      }
+    }
+  }
+  songSync();
+}
+function songLoop(){
+  SONG.loop=!SONG.loop;
+  const a=songEl(); if(a){ try{ a.loop=SONG.loop; }catch(e){} }
+  songSync();
+}
+function songLyrics(){
+  ui.song=ui.song||{lyr:false};
+  ui.song.lyr=!ui.song.lyr;
+  songSync();
+}
+function songWire(){
+  const a=songEl(); if(!a||!a.addEventListener) return;
+  try{ a.loop=!!SONG.loop; }catch(e){}
+  const upd=()=>{
+    if(typeof a.currentTime==='number') SONG.cur=a.currentTime;
+    if(isFinite(a.duration)&&a.duration>0) SONG.dur=a.duration;
+    songSync();
+  };
+  a.addEventListener('loadedmetadata',upd);
+  a.addEventListener('durationchange',upd);
+  a.addEventListener('timeupdate',upd);
+  a.addEventListener('seeked',upd);
+  a.addEventListener('play',()=>{ SONG.playing=true; songSync(); });
+  a.addEventListener('pause',()=>{ SONG.playing=false; songSync(); });
+  a.addEventListener('ended',()=>{ SONG.playing=false; songSync(); });
+  a.addEventListener('error',()=>{ SONG.playing=false; SONG.err=true; songSync(); try{ toast('노래 파일을 불러오지 못했어요 · 인터넷 연결을 확인해 주세요'); }catch(e){} });
+}
 
 /* ---------------- 렌더 ---------------- */
 function render(){
@@ -5578,9 +5749,9 @@ document.addEventListener('click',e=>{
   if(act==='sq-next'){ sqNext(); return; }
   if(act==='memo-open'){ memoOpenRow(el.dataset.jump||''); return; }
   if(act==='export'){
-    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},bm:S.bm||[],bmDel:S.bmDel||{},basics:S.basics||'learn',examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v26',
+    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},bm:S.bm||[],bmDel:S.bmDel||{},basics:S.basics||'learn',examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v27',
       th:TH,ck:CK,note:NOTE,ac:AC,vq:VQ,lq:LQ,tq:TQ,sq:{best:SQBEST,star:SQSTAR,rec:SQREC},pr:{rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star},
-      exportedAt:new Date().toISOString(),build:'v26-2026-12-02'};
+      exportedAt:new Date().toISOString(),build:'v27-2026-12-02'};
     const blob=new Blob([JSON.stringify(dump,null,1)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='전산회계-학습기록-'+todayKey()+'.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -6585,6 +6756,7 @@ ui.basics=(S.basics==='accounts')?'accounts':'learn';
 if(!ui.pairOpen['0-0']) PAIRS.forEach((p,pi)=>p.rows.forEach((r,ri)=>{ui.pairOpen[pi+'-'+ri]=true;}));
 ui.elem.i=Math.floor(Math.random()*ELEMS.length);
 render();
+try{ songWire(); }catch(e){}
 backBoot();
 /* v20: 자동 동기화 없음 — 앱을 열어도 원격을 먼저 확인하지 않는다(☁️ 안의 수동 버튼만) */
 syncHeaderDot();
