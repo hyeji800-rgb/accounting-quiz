@@ -3030,7 +3030,7 @@ function viewQuiz(){
     <span>${sumStatusText(dsum,csum,locked)}</span>
     <span class="sum" id="sum">${fmt(dsum)} / ${fmt(csum)}</span>
   </div>
-  ${!locked?`<div class="chips">${['현금','보통예금','외상매출금','외상매입금','받을어음','지급어음','미지급금','현금과부족'].map(a=>`<button class="chipbtn" data-act="chip" data-name="${a}">${a}</button>`).join('')}</div>`:''}
+  <!-- v31: 계정과목 빠른 입력 칩 줄 제거(사용자 요청 2026-12-03) -->
 
   ${Q.hint>0?`<div class="hint"><div class="t">힌트 ${Q.hint}단계</div><ol>${p.hints.slice(0,Q.hint).map(h=>`<li>${esc(h)}</li>`).join('')}</ol></div>`:''}
 
