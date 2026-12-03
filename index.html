@@ -1525,6 +1525,26 @@ html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
 :where(html.light) .songmode button.on,:where(html.light) .songextra button.on{background:#d8e7fb;border-color:#8fb8e8;color:#12386b}
 .songnone{color:#9dbce0;line-height:1.7}
 :where(html.light) .songnone{color:#2c5f9e}
+
+/* ===== v29: 정답 보기 뒤 스스로 채점 ===== */
+.selfgrade{margin:10px 0 2px;border:1px solid #2f4055;border-radius:13px;padding:10px 11px 11px;background:#101a26}
+.selfgrade .sgl{font-size:11.5px;font-weight:700;color:#9dbce0;line-height:1.55;word-break:keep-all}
+.selfgrade .sgbtn{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.selfgrade button{border-radius:11px;padding:11px 4px;font-size:13.5px;font-weight:900;letter-spacing:-.02em;border:1px solid}
+.selfgrade .sgy{background:rgba(34,197,94,.16);border-color:#22c55e;color:#57dd8b}
+.selfgrade .sgn{background:rgba(239,68,68,.15);border-color:#ef4444;color:#fca5a5}
+:where(html.light) .selfgrade{background:#f6faf6;border-color:#cfe3d3}
+:where(html.light) .selfgrade .sgl{color:#3d5a45}
+:where(html.light) .selfgrade .sgy{background:#e7f8ec;border-color:#34a853;color:#1b7a38}
+:where(html.light) .selfgrade .sgn{background:#fdecec;border-color:#e05252;color:#a32626}
+
+/* ===== v29: 회차 구간 모아풀기 바 ===== */
+.rrange{display:flex;align-items:center;gap:5px;margin:0 0 9px}
+.rrange select{flex:1 1 0;min-width:0;background:#16212d;border:1px solid #2b3a4c;color:#cfe0f2;font-size:12.5px;font-weight:800;padding:8px 2px;border-radius:10px;text-align:center;text-align-last:center}
+.rrange span{flex:0 0 auto;color:#8fa0b3;font-weight:800;font-size:12px}
+.rrange .btn{flex:0 0 auto;padding:8px 10px;font-size:12px;white-space:nowrap;letter-spacing:-.02em}
+:where(html.light) .rrange select{background:#f3f6fa;border-color:#d7e0ea;color:#1d2b3a}
+:where(html.light) .rrange span{color:#5c6c7e}
 </style>
 </head>
 <body>
@@ -2327,6 +2347,7 @@ function viewSpeedQuiz(){
       <div>정답은 <b>${q.e} · ${q.side}</b> · 이번 풀이는 기록에 남지 않아요</div>
       <div class="rx">${esc(q.why)}</div>
     </div>`:''}
+    ${revealed?selfGradeHTML('sq'):''}
     ${showAns?(()=>{const jl=accJumpList(q.n);
       return jl.length?`<button class="jumpbtn" data-act="sq-jump">이 계정이 나온 실제 기출 풀기 (${jl.length}) →</button>`:
       `<div class="foot" style="margin-top:8px">이 계정이 나온 분개 기출은 아직 없어요</div>`;})():''}
@@ -2442,6 +2463,7 @@ function viewAcctQuiz(){
       <div>정답은 <b>${esc(q.n)}</b> · 이번 풀이는 기록에 남지 않아요</div>
       <div class="rx">${esc(q.x)}</div>
     </div>`:''}
+    ${revealed?selfGradeHTML('acq'):''}
     <div class="acqstat"><span class="okb">맞힌 개수 <b>${AC.right}</b></span><span>시도 <b>${AC.tries}</b></span><span>정답률 <b>${pct}%</b></span></div>
   </div>
   <div class="thnav">
@@ -2540,7 +2562,7 @@ function viewPairQuiz(){
     ${mid}
     <button class="btn" data-act="pair-next">${P.pos+1>=list.length?'처음으로':'다음 ›'}</button></div>`;
   const res = revealed
-    ? `<div class="thres good">정답은 “${esc(q.o[q.a])}” 예요</div>${nav}`
+    ? `<div class="thres good">정답은 “${esc(q.o[q.a])}” 예요</div>${selfGradeHTML('pair')}${nav}`
     : `<div class="thres ${ok?'good':'bad'}">${ok?'정답이에요!':'정답은 “'+esc(q.o[q.a])+'” 예요'}</div>${nav}`;
   return `<div class="filterrow">
     <button class="chipbtn" data-act="pair-back">‹ 쌍 목록</button>
@@ -2701,6 +2723,7 @@ function viewSolve(){
     <button class="btn ghost" data-act="wrong" ${wrong?'':'disabled'}>오답 다시풀기 (${wrong})</button>
     <button class="btn ghost stockbtn" data-act="stock">주식·유가증권 풀기 (${queueSolved(stockQueue())}/${stockQueue().length})</button>
   </div>
+  ${ui.solve.view==='round'?roundBarHTML(S.mode):''}
   <div class="card" style="padding:8px 12px 10px">
     ${gs.map(g=>`
       <div class="dsec">
@@ -2857,9 +2880,11 @@ function openQuiz(mode,idx,queue,qpos,qlabel){
   const p=DATA[mode][idx];
   ui.tab='solve';
   const sv=savedAnswer(mode,idx);
+  const rc=S.rec[mode]&&S.rec[mode][idx];
   Q={mode,idx,
      dr: sv?sv.dr:[{a:'',p:'',v:0}], cr: sv?sv.cr:[{a:'',p:'',v:0}],
-     hint:0,graded:!!sv,res:sv?sv.res:null,reveal:false,open:sv?(!sv.res.ok):false,
+     hint:0,graded:sv?true:!!(rc&&rc.self),res:sv?sv.res:((rc&&rc.self)?{ok:!!rc.ok,notes:[]}:null),
+     reveal:false,open:sv?(!sv.res.ok):((rc&&rc.self)?true:false),self:(rc&&rc.self)?(rc.ok?1:0):null,
      queue:queue||null,qpos:qpos||0,qlabel:qlabel||null};
   render();
   window.scrollTo({top:0});
@@ -2969,6 +2994,83 @@ function navSolve(){
   </div>`;
 }
 function resultNav(){ return navSolve(); }
+/* v29: 정답 보기로 눈으로 푼 경우 — 파트마다 같은 두 버튼으로 스스로 채점한다 */
+function selfGradeHTML(forKey){
+  return `<div class="selfgrade">
+    <div class="sgl">눈으로 풀고 정답을 봤나요? 스스로 채점하면 이 파트 번호표에 색이 칠해져요</div>
+    <div class="sgbtn">
+      <button class="sgy" data-act="self-grade" data-for="${esc(forKey)}" data-v="1">⭕ 맞았어</button>
+      <button class="sgn" data-act="self-grade" data-for="${esc(forKey)}" data-v="0">❌ 틀렸어</button>
+    </div>
+  </div>`;
+}
+function selfGradeGo(forKey, ok){
+  const msg=ok?'⭕ 맞았어로 기록했어요 · 번호표에 초록으로 나와요':'❌ 틀렸어로 기록했어요 · 번호표에 빨강으로 나와요';
+  if(forKey==='solve'){
+    if(!Q) return;
+    const mode=Q.mode, idx=Q.idx;
+    if(!S.rec[mode]) S.rec[mode]={};
+    S.rec[mode][idx]={ok:ok,res:{ok:ok,notes:[]},self:1,ts:Date.now()};
+    Q.graded=true; Q.reveal=false; Q.res={ok:ok,notes:[]}; Q.self=ok?1:0; Q.open=true;
+    save(); render(); toast(msg); return;
+  }
+  if(forKey==='th'){
+    const q=thCur(); if(!q) return;
+    TH.rec[q.id]={sel:ok?q.a:(q.a===1?2:1),ok:ok,self:1,tries:1,ts:Date.now()};
+    saveTH(); ui.th.reveal=false; render(); toast(msg); return;
+  }
+  if(forKey==='calc'){
+    const c=ui.calc, item=calcCur(); if(!item) return;
+    if(item._kind==='tacc'){
+      TQ.rec[item.id]={ok:ok,sel:ok?item.ai:0,self:1}; saveTQ();
+    } else if(item._kind==='formula'){
+      CK.f[item._i]={ok:ok,sel:ok?item.c.indexOf(item.a):0,self:1}; saveCK();
+    } else if(c.mode==='formula'){
+      CK.f[c.order[c.idx]]={ok:ok,sel:0,self:1}; saveCK();
+    } else {
+      if(item.id){ TH.rec[item.id]={sel:ok?item.ai+1:0,ok:ok,self:1}; saveTH(); }
+      else { CK.n[c.order[c.idx]]={ok:ok,sel:0,self:1}; saveCK(); }
+    }
+    c.reveal=false; c.checked=ok?'ok':'bad'; c.sel=null; render(); toast(msg); return;
+  }
+  if(forKey==='vou'){
+    const it=vouCur(); if(!it) return;
+    VQ.rec[it.id]={t:it.t,e:it.e[0]||'',b:it.b[0],ok:ok,self:1,ts:Date.now()};
+    saveVQ();
+    ui.vou.reveal=false; ui.vou.graded=true;
+    ui.vou.selT=it.tc[0]; ui.vou.selE=it.e[0]||null; ui.vou.selB=it.b[0];
+    render(); toast(msg); return;
+  }
+  if(forKey==='ledg'){
+    const it=ledgCur(); if(!it) return;
+    LQ.rec[it.id]={sel:it.acc[0],ok:ok,self:1,ts:Date.now()};
+    saveLQ(); ui.ledg.reveal=false; render(); toast(msg); return;
+  }
+  if(forKey==='acq'){
+    const a=ui.acct, pool=acctPool(), idx=pool[a.pos%pool.length];
+    if(idx!=null){
+      if(ok){ if(AC.wrong) delete AC.wrong[idx]; }
+      else { AC.wrong=AC.wrong||{}; AC.wrong[idx]=1; }
+      AC.tries=(AC.tries||0)+1; if(ok) AC.right=(AC.right||0)+1;
+      saveAC();
+    }
+    a.reveal=false; a.checked=ok?'ok':'bad'; render(); toast(msg); return;
+  }
+  if(forKey==='sq'){
+    const s=ui.sq, k=sqKeyCur();
+    if(k) SQREC[k]={ok:ok};
+    s.reveal=false; s.checked=ok?'ok':'bad';
+    if(ok) s.streak=(s.streak||0)+1; else s.streak=0;
+    saveSQ(); render(); toast(msg); return;
+  }
+  if(forKey==='pair'){
+    const P=ui.pair, qi=P.order[P.pos];
+    if(qi==null) return;
+    const q=PAIRQ[qi]; if(!q) return;
+    P.sel=ok?q.a:(q.a===0?1:0); P.reveal=false;
+    prMark(qi,ok); render(); toast(msg); return;
+  }
+}
 function resultHTML(p){
   const r=Q.res||{ok:false,notes:[]};
   const reveal=!!Q.reveal;
@@ -2986,13 +3088,19 @@ function resultHTML(p){
       ${m.note?`<div class="wnote">${esc(m.note)}</div>`:''}
     </div>`;
   }).join('');
+  /* v29: 정답 보기로 눈으로 푼 경우 — 스스로 맞았어/틀렸어로 기록한다 */
   const head = reveal
-    ? `<div class="revealnote">🔎 정답 보기 — 이번 풀이는 기록에 남지 않아요</div>`
-    : `<div class="result ${r.ok?'good':'bad'}">
+    ? `<div class="revealnote">🔎 정답 보기 — 이번 풀이는 아직 기록에 남지 않아요</div>` + selfGradeHTML('solve')
+    : (Q.self!=null
+      ? `<div class="result ${r.ok?'good':'bad'}">
+    <div class="rt">${r.ok?'⭕ 맞았어로 기록했어요':'❌ 틀렸어로 기록했어요'}</div>
+    <div class="rs">번호표에 ${r.ok?'초록':'빨강'}으로 표시됩니다 · 해설은 아래에서 그대로 볼 수 있어요.</div>
+  </div>`
+      : `<div class="result ${r.ok?'good':'bad'}">
     <div class="rt">${r.ok?'정답입니다!':'조금 더 볼까요'}</div>
     <div class="rs">${r.ok?'차변·대변 계정과 금액이 모두 맞았습니다.':(r.notes.length?r.notes.length+'가지를 확인해 보세요.':'다시 확인해 보세요.')}</div>
     ${r.notes.length?`<ul class="notes">${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
-  </div>`;
+  </div>`);
   const detail = `<div class="ttl">모범 답안</div>
   <div class="ans"><table class="anstbl"><thead><tr><th>구분</th><th>차변</th><th style="text-align:right">대변</th></tr></thead><tbody>${drRows}${crRows}</tbody></table></div>
   <div class="balcheck">차변 합계 ${fmt(dt)}원 = 대변 합계 ${fmt(ct)}원</div>
@@ -3905,7 +4013,7 @@ function thGridHTML(){
   const empty = !o.length
     ? `<div class="favempty">${(ui.th.onlyWrong||ui.th.onlyStar)?'이 조건에 맞는 문제가 아직 없어요. 필터를 풀어 보세요.':'문제가 없어요.'}</div>`
     : gs.map(g=>cellSectionHTML(g)).join('');
-  return `<div class="btnrow" style="margin-bottom:9px">
+  return `${ui.th.cls==='round'?roundBarHTML('th'):''}<div class="btnrow" style="margin-bottom:9px">
       <button class="btn" data-act="th-go" ${o.length?'':'disabled'}>${o.length?(doneN>=o.length?'처음부터 다시 풀기':'이어서 풀기'):'문제가 없어요'}</button>
       ${ui.th.queue?`<button class="btn ghost" data-act="th-queue-close">‹ 계산·공식으로</button>`:''}
     </div>
@@ -4049,6 +4157,7 @@ function viewTheory(){
     ${q.tbl?tblHTML(q.tbl):(q.gfx?gfxHTML(q.gfx):(q.box?`<div class="thbox">${esc(q.box)}</div>`:''))}
     <div class="thopts">${opts}</div>
     ${graded?`<div class="thres ${ok?'good':'bad'}">${revealed?'정답 보기 · ':''}${ok?'정답이에요!':'정답은 '+('①②③④'[q.a-1])+'번이에요'}</div>`:''}
+    ${revealed?selfGradeHTML('th'):''}
   </div>
   ${nav}
   ${!graded?`<button class="btn sm ghost block" style="margin-top:10px" data-act="th-hint">${t.hint?'📖 핵심 이론 접기':'📖 힌트 · 핵심 이론 보기'}</button>`:''}
@@ -4280,7 +4389,7 @@ function viewCalcFT(){
     <button class="btn ghost" data-act="calc-prev" ${c.idx<=0?'disabled':''}>‹ 이전</button>
     ${graded?`<button class="btn ghost" data-act="calc-retry">다시 풀기</button>`:`<button class="btn ghost" data-act="calc-answer">정답 보기</button>`}
     <button class="btn" data-act="calc-next">${c.idx+1>=st.n?'처음으로':'다음 ›'}</button></div>`;
-  const resBox=txt=>`<div class="thres ${ok?'good':'bad'}">${revealed?'정답 보기 · ':''}${txt}</div>`;
+  const resBox=txt=>`<div class="thres ${ok?'good':'bad'}">${revealed?'정답 보기 · ':''}${txt}</div>`+(revealed?selfGradeHTML('calc'):'');
   if(item._kind==='tacc'){
     return calcModesHTML()+dch+tools+head+`<div class="thq">
       <div class="thtop"><span class="thround">T계정 ${c.idx+1} / ${st.n}</span>
@@ -4343,7 +4452,7 @@ function viewCalc(){
     <button class="btn ghost" data-act="calc-prev" ${c.idx<=0?'disabled':''}>‹ 이전</button>
     ${graded?`<button class="btn ghost" data-act="calc-retry">다시 풀기</button>`:`<button class="btn ghost" data-act="calc-answer">정답 보기</button>`}
     <button class="btn" data-act="calc-next">${c.idx+1>=st.n?'처음으로':'다음 ›'}</button></div>`;
-  const resBox=(txt)=>`<div class="thres ${ok?'good':'bad'}">${revealed?'정답 보기 · ':''}${txt}</div>`;
+  const resBox=(txt)=>`<div class="thres ${ok?'good':'bad'}">${revealed?'정답 보기 · ':''}${txt}</div>`+(revealed?selfGradeHTML('calc'):'');
   if(c.mode==='formula'){
     const parts=String(item.f).split('( 빈칸 )');
     return modes+dch+tools+`<div class="thq">
@@ -4741,7 +4850,7 @@ function vouGridGroups(){
 function vouGridHTML(){
   const v=ui.vou, o=vouBuild(), st=vouStats(), gs=vouGridGroups();
   if(!o.length) return `<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
-  return `<div class="btnrow" style="margin-bottom:9px">
+  return `${v.cls==='round'?roundBarHTML('vou'):''}<div class="btnrow" style="margin-bottom:9px">
       <button class="btn" data-act="vou-go">${st.done>=st.n?'처음부터 다시 풀기':'이어서 풀기'}</button>
     </div>
     <div class="card ordgrid" style="padding:8px 12px 10px">
@@ -4839,6 +4948,7 @@ function viewVou(){
     ${(!showAns||editing)?`<div class="acts" style="grid-template-columns:1fr">
       <button class="btn" data-act="vou-grade" ${ready?'':'disabled'}>${editing?'다시 채점하기':'채점하기'}</button></div>`:''}
     ${showAns?`<div class="thres ${ok?'good':'bad'}">${revealed?'정답 보기 · ':''}${ok?'정답이에요!':'정답과 달라요 · 아래 해설을 확인하세요'}</div>`:''}
+    ${revealed?selfGradeHTML('vou'):''}
   </div>
   ${showAns?`<div class="ttl">정답 · 해설</div>
   <div class="exp">
@@ -4968,7 +5078,7 @@ function ledgGridHTML(){
       +`<span class="cellnum">${pos+1}</span><span class="cellsub">${esc(ledgCellSub(it))}</span></button>`);
   });
   LEDGCATS.forEach(k=>{ if(k!=='전체'&&map[k]) gs.push(map[k]); });
-  return `<div class="btnrow" style="margin-bottom:9px">
+  return `${roundBarHTML('ledg')}<div class="btnrow" style="margin-bottom:9px">
       <button class="btn" data-act="ledg-go-first">${st.done>=st.n?'처음부터 다시 풀기':'이어서 풀기'}</button>
     </div>
     <div class="card ordgrid" style="padding:8px 12px 10px">
@@ -5021,6 +5131,7 @@ function viewLedg(){
       </div>
     </div>
     <div class="thstem">${esc(it.q)}</div>
+    ${revealed?selfGradeHTML('ledg'):''}
     ${showAns?`<div class="thres ${ok?'good':'bad'}">${revealed?'정답 보기 · ':''}${ok?'정답이에요!':'틀렸어요 · 정답은 초록 네모 위치예요'}</div>
     <div class="exp" style="margin-top:9px">
       <div class="vgsum"><span>정답 <b>${esc(it.menu)}</b></span>${it.acc.length>1?`<span>또는 <b>${esc(it.acc.slice(1).join(' / '))}</b></span>`:''}<span>답 <b>${esc(it.ans)}</b></span></div>
@@ -5564,6 +5675,66 @@ function songWire(){
   a.addEventListener('error',()=>{ SONG.playing=false; SONG.err=true; songSync(); try{ toast('노래 파일을 불러오지 못했어요 · 인터넷 연결을 확인해 주세요'); }catch(e){} });
 }
 
+/* v29: 회차 구간 모아풀기 — 기본 122~128회(올해만), 원하는 구간을 골라 이어서 푼다 */
+const ROUND_MIN=101, ROUND_MAX=128;
+function roundBarHTML(key){
+  ui.range=ui.range||{};
+  const r=ui.range[key]||(ui.range[key]={a:122,b:128});
+  const opts=n=>{ let s=''; for(let i=ROUND_MIN;i<=ROUND_MAX;i++) s+='<option value="'+i+'"'+(i===n?' selected':'')+'>'+i+'</option>'; return s; };
+  return `<div class="rrange" data-rb="${esc(key)}">
+    <select data-range="${esc(key)}" data-k="a" aria-label="시작 회차">${opts(r.a)}</select>
+    <span>~</span>
+    <select data-range="${esc(key)}" data-k="b" aria-label="끝 회차">${opts(r.b)}</select>
+    <button class="btn sm" data-act="range-go" data-for="${esc(key)}">모아풀기</button>
+  </div>`;
+}
+function rangeOf(key){
+  const r=(ui.range&&ui.range[key])||{a:122,b:128};
+  return [Math.min(r.a,r.b),Math.max(r.a,r.b)];
+}
+function rangeFirstUnsolved(it,recOf){
+  for(let i=0;i<it.length;i++){ if(!recOf(i)) return i; }
+  return 0;
+}
+function rangeGo(key){
+  const ab=rangeOf(key), a=ab[0], b=ab[1];
+  if(key==='general'||key==='closing'){
+    const list=DATA[key], items=[];
+    list.forEach((p,i)=>{ const r=solveRoundOf(p); if(r>=a&&r<=b) items.push(i); });
+    items.sort((x,y)=>solveRoundOf(list[x])-solveRoundOf(list[y]));
+    if(!items.length){ toast(a+'~'+b+'회 문제가 없어요'); return; }
+    openQuiz(key, items[0], items, 0, a+'~'+b+'회');
+    return;
+  }
+  if(key==='th'){
+    const ids=[];
+    thBuild().forEach(id=>{ const x=THMAP[id]; if(x&&x.r>=a&&x.r<=b) ids.push(id); });
+    if(!ids.length){ toast(a+'~'+b+'회 문제가 없어요'); return; }
+    thQueueOpen(ids, a+'~'+b+'회');
+    const pos=rangeFirstUnsolved(ids, i=>TH.rec[ids[i]]);
+    thOpenQ(pos);
+    return;
+  }
+  if(key==='vou'){
+    const idx=VOUCH.map((x,i)=>i).filter(i=>VOUCH[i].r>=a&&VOUCH[i].r<=b)
+      .sort((x,y)=>VOUCH[x].r-VOUCH[y].r||VOUCH[x].n-VOUCH[y].n);
+    if(!idx.length){ toast(a+'~'+b+'회 전표 문제가 없어요'); return; }
+    const v=ui.vou;
+    v.order=idx; v.order._key=vouKey(); v.grid=false; vouClear();
+    v.idx=rangeFirstUnsolved(idx, i=>VQ.rec[VOUCH[idx[i]].id]);
+    render(); window.scrollTo({top:0}); return;
+  }
+  if(key==='ledg'){
+    const idx=LEDG.map((x,i)=>i).filter(i=>LEDG[i].r>=a&&LEDG[i].r<=b)
+      .sort((x,y)=>LEDG[x].r-LEDG[y].r||LEDG[x].n-LEDG[y].n);
+    if(!idx.length){ toast(a+'~'+b+'회 장부 문제가 없어요'); return; }
+    const l=ui.ledg;
+    l.order=idx; l.order._key=ledgKey(); l.grid=false; l.sel=null; l.hint=false; l.reveal=false;
+    l.idx=rangeFirstUnsolved(idx, i=>LQ.rec[LEDG[idx[i]].id]);
+    render(); window.scrollTo({top:0}); return;
+  }
+}
+
 /* ---------------- 렌더 ---------------- */
 
 function render(){
@@ -5957,6 +6128,8 @@ document.addEventListener('click',e=>{
     render(); return;
   }
   if(act==='hint'){ Q.hint=Math.min(3,Q.hint+1); render(); return; }
+  if(act==='range-go'){ rangeGo(el.dataset.for); return; }
+  if(act==='self-grade'){ selfGradeGo(el.dataset.for, el.dataset.v==='1'); return; }
   if(act==='grade'){ gradeNow(); return; }
   if(act==='retry'){ Q.dr=[{a:'',p:'',v:0}];Q.cr=[{a:'',p:'',v:0}];Q.hint=0;Q.graded=false;Q.res=null;Q.reveal=false;Q.open=false;render();return; }
   if(act==='clear-rec'){
@@ -6098,6 +6271,15 @@ document.addEventListener('change',e=>{
   }
 });
 
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(!t||!t.dataset||!t.dataset.range) return;
+  const k=t.dataset.range;
+  ui.range=ui.range||{};
+  const r=ui.range[k]||(ui.range[k]={a:122,b:128});
+  const v=Number(t.value)||r[t.dataset.k];
+  if(t.dataset.k==='a') r.a=v; else r.b=v;
+});
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='vowIn'){ S.vow=t.value.slice(0,80); save(); return; }
