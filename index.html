@@ -1515,6 +1515,14 @@ html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
 .songchip.on b{color:#cfe3ff}
 :where(html.light) .songchip{background:#eef5fc;border-color:#b9d0ea;color:#1d4ed8}
 :where(html.light) .songchip.on{background:#d8e7fb;border-color:#8fb8e8;color:#12386b}
+.songmode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:7px}
+.songmode button,.songextra button{background:#0f1c29;border:1px solid #22364c;color:#9dbce0;border-radius:9px;padding:7px 2px;font-size:10.4px;font-weight:800;white-space:nowrap;letter-spacing:-.04em;min-width:0}
+.songmode button.on,.songextra button.on{background:rgba(29,111,243,.3);border-color:#3b7fd4;color:#fff}
+.songnav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;margin-top:8px;align-items:stretch}
+.songnav .songmini{padding:9px 2px;text-align:center;font-size:14px;line-height:1}
+.songextra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
+:where(html.light) .songmode button,:where(html.light) .songextra button{background:#eef5fc;border-color:#b9d0ea;color:#2c5f9e}
+:where(html.light) .songmode button.on,:where(html.light) .songextra button.on{background:#d8e7fb;border-color:#8fb8e8;color:#12386b}
 .songnone{color:#9dbce0;line-height:1.7}
 :where(html.light) .songnone{color:#2c5f9e}
 </style>
@@ -5094,6 +5102,10 @@ document.addEventListener('click',e=>{
   if(!el) return;
   const act=el.dataset.act;
   if(act==='song-pick'){ songPick(el.dataset.i); return; }
+  if(act==='song-mode'){ songMode(el.dataset.v); return; }
+  if(act==='song-prev'){ songSkip(-1); return; }
+  if(act==='song-next'){ songSkip(1); return; }
+  if(act==='song-rate'){ songRate(el.dataset.v); return; }
   if(act==='song-play'){ songToggle(); return; }
   if(act==='song-loop'){ songLoop(); return; }
   if(act==='song-lyrics'){ songLyrics(); return; }
@@ -5273,7 +5285,7 @@ function renderPin(){
 }
 function syncBmFab(){ const f=$('#bmfab'); if(f) f.style.display=(ui.tab==='bm')?'none':'flex'; }
 
-/* ================= v29: 🎵 암기송 3곡 (공용 오디오 1개 + 플레이어 2곳) ================= */
+/* ================= v29: 🎵 암기송 8곡 (공용 오디오 1개 + 플레이어 2곳) ================= */
 const SONGS=[
   {id:'pairs', title:'헷갈리는 13쌍', chip:'13쌍', file:'./audio/13pairs.mp3', len:98, lyr:[
     '[Intro] 헷갈리는 열세 쌍, 한 번에 끝!',
@@ -5342,12 +5354,15 @@ const SONGS=[
     '외상매입금은 줄 돈이고, 빚은 오른쪽이니까!'
   ]},
   {id:'closing', title:'결산 무조건 왼쪽오른쪽', chip:'왼쪽오른쪽', file:'./audio/closing-song.mp3', len:99, lyr:[]},
-  {id:'cost1', title:'원가회계1번', chip:'원가1번', file:'./audio/cost1.mp3', len:177, lyr:[]},
-  {id:'cost2', title:'원가회계2번', chip:'원가2번', file:'./audio/cost2.mp3', len:149, lyr:[]},
-  {id:'vat1', title:'부가세1번', chip:'부가세1번', file:'./audio/vat1.mp3', len:170, lyr:[]},
-  {id:'vat2', title:'부가세2번', chip:'부가세2번', file:'./audio/vat2.mp3', len:149, lyr:[]}
+  {id:'cost1', title:'원가회계 ① 개념', chip:'원가①', file:'./audio/cost1.mp3', len:177, lyr:[]},
+  {id:'cost2', title:'원가회계 ②', chip:'원가②', file:'./audio/cost2.mp3', len:149, lyr:[]},
+  {id:'vat1', title:'부가세 ①', chip:'부가세①', file:'./audio/vat1.mp3', len:170, lyr:[]},
+  {id:'vat2', title:'부가세 ②', chip:'부가세②', file:'./audio/vat2.mp3', len:149, lyr:[]}
 ];
-const SONG={i:0, playing:false, cur:0, dur:0, loop:false, err:false};
+/* v29: 재생 모드 — 한곡듣기(one) · 한곡반복(oneLoop) · 전체듣기(all) · 전체반복(allLoop) */
+const SONG_MODES=[['one','한곡듣기'],['oneLoop','한곡반복'],['all','전체듣기'],['allLoop','전체반복']];
+const SONG={i:0, playing:false, cur:0, dur:0, loop:false, err:false, mode:'one', rate:1};
+const SONG_RATES=[1,1.25,1.5];
 /* v27 테스트·옛 코드 호환: 13쌍 가사 배열 이름 */
 const SONG_LYR=SONGS[0].lyr;
 function songCur(){ return SONGS[Math.max(0,Math.min(SONGS.length-1,SONG.i||0))]||SONGS[0]; }
@@ -5377,17 +5392,26 @@ function songSelHTML(){
   const cur=SONG.i||0;
   return '<div class="songsel">'+SONGS.map((s,i)=>`<button class="songchip${i===cur?' on':''}" data-act="song-pick" data-i="${i}" aria-pressed="${i===cur?'true':'false'}"><b>${i+1}</b> ${esc(s.chip)}</button>`).join('')+'</div>';
 }
+function songModeHTML(){
+  const m=SONG.mode||'one';
+  return '<div class="songmode">'+SONG_MODES.map(x=>`<button class="${m===x[0]?'on':''}" data-act="song-mode" data-v="${x[0]}" aria-pressed="${m===x[0]?'true':'false'}">${esc(x[1])}</button>`).join('')+'</div>';
+}
 function songHTML(where){
   const s=songCur(), dur=songDur(), cur=SONG.cur||0, on=!!(ui.song&&ui.song.lyr);
   const pct=dur?Math.min(100,cur/dur*100):0;
   return `<div class="songcard" data-song="${esc(where||'')}">
     <div class="songtop"><div class="songttl">🎵 <span data-songttl>${esc(s.title)}</span></div><div class="songtime" data-songtime>${songFmt(cur)} / ${songFmt(dur)}</div></div>
     ${songSelHTML()}
+    ${songModeHTML()}
     <div class="songbar" data-songbar aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div>
-    <div class="songbtns">
+    <div class="songnav">
+      <button class="songmini" data-act="song-prev" aria-label="이전 곡">⏮</button>
       <button class="songplay${SONG.playing?' on':''}" data-act="song-play" data-songplay aria-label="${SONG.playing?'일시정지':'듣기'}">${SONG.playing?'⏸ 일시정지':'▶ 듣기'}</button>
-      <button class="songmini${SONG.loop?' on':''}" data-act="song-loop" data-songloop aria-pressed="${SONG.loop?'true':'false'}">🔁 반복</button>
-      <button class="songmini${on?' on':''}" data-act="song-lyrics" data-songlyrics aria-pressed="${on?'true':'false'}">📜 가사</button>
+      <button class="songmini" data-act="song-next" aria-label="다음 곡">⏭</button>
+    </div>
+    <div class="songextra">
+      ${SONG_RATES.map(r=>`<button class="${(SONG.rate||1)===r?'on':''}" data-act="song-rate" data-v="${r}" aria-pressed="${(SONG.rate||1)===r?'true':'false'}" aria-label="${r}배속">${r.toFixed(r===1?1:2)}x</button>`).join('')}
+      <button class="${on?'on':''}" data-act="song-lyrics" data-songlyrics aria-pressed="${on?'true':'false'}">📜 가사</button>
     </div>
     ${songLyricsHTML()}
   </div>`;
@@ -5397,7 +5421,7 @@ function songSync(){
   const s=songCur(), dur=songDur(), cur=SONG.cur||0;
   const pct=dur?Math.min(100,cur/dur*100):0;
   const on=!!(ui.song&&ui.song.lyr);
-  const curI=SONG.i||0;
+  const curI=SONG.i||0, mode=SONG.mode||'one';
   try{
     document.querySelectorAll('[data-songttl]').forEach(el=>{ if(el.textContent!==s.title) el.textContent=s.title; });
     document.querySelectorAll('[data-songtime]').forEach(el=>{ el.textContent=songFmt(cur)+' / '+songFmt(dur); });
@@ -5412,8 +5436,15 @@ function songSync(){
       el.classList.toggle('on',i===curI);
       el.setAttribute('aria-pressed',i===curI?'true':'false');
     });
-    document.querySelectorAll('[data-songloop]').forEach(el=>{
-      el.classList.toggle('on',!!SONG.loop); el.setAttribute('aria-pressed',SONG.loop?'true':'false');
+    document.querySelectorAll('.songmode button').forEach(el=>{
+      const v=el.getAttribute('data-v');
+      el.classList.toggle('on',v===mode);
+      el.setAttribute('aria-pressed',v===mode?'true':'false');
+    });
+    document.querySelectorAll('[data-song-rate]').forEach(el=>{
+      const r=Number(el.dataset.v)||1;
+      el.classList.toggle('on',Math.abs((SONG.rate||1)-r)<0.001);
+      el.setAttribute('aria-pressed',Math.abs((SONG.rate||1)-r)<0.001?'true':'false');
     });
     document.querySelectorAll('[data-songlyrics]').forEach(el=>{
       el.classList.toggle('on',on); el.setAttribute('aria-pressed',on?'true':'false');
@@ -5424,7 +5455,7 @@ function songSync(){
     });
   }catch(e){}
 }
-/* 지금 고른 곡을 오디오 요소에 물린다 */
+/* 지금 고른 곡을 오디오 요소에 물린다(곡이 바뀔 때만 src 를 새로 건다) */
 function songApply(){
   const a=songEl(); if(!a) return;
   try{
@@ -5433,8 +5464,27 @@ function songApply(){
       a.src=songCur().file;
       try{ a.load(); }catch(e){}
     }
-    a.loop=!!SONG.loop;
+    a.loop=false;   /* 반복은 ended 에서 직접 처리한다(모드 4가지) */
+    a.playbackRate=SONG.rate||1;
   }catch(e){}
+}
+function songPlayAudio(){
+  const a=songEl(); if(!a||!a.play) return;
+  try{
+    const p=a.play();
+    if(p&&p.catch) p.catch(()=>{ SONG.playing=false; songSync(); try{ toast('노래를 불러오지 못했어요 · 잠시 뒤 다시 눌러 주세요'); }catch(e){} });
+  }catch(e){ SONG.playing=false; }
+}
+/* 곡을 바꿔 싣는다. play=true 면 바로 재생 */
+function songLoad(i, play){
+  i=Math.max(0,Math.min(SONGS.length-1,Number(i)||0));
+  const a=songEl();
+  SONG.i=i; SONG.cur=0; SONG.dur=0; SONG.err=false;
+  if(a){ try{ a.pause(); }catch(e){} }
+  songApply();
+  SONG.playing=!!play;
+  if(play) songPlayAudio();
+  songSync();
 }
 function songToggle(){
   const a=songEl();
@@ -5443,18 +5493,32 @@ function songToggle(){
     if(a&&a.pause){ try{ a.pause(); }catch(e){} }
     songSync(); return;
   }
-  SONG.playing=true; songApply();
-  if(a&&a.play){
-    try{
-      const p=a.play();
-      if(p&&p.catch) p.catch(()=>{ SONG.playing=false; songSync(); try{ toast('노래를 불러오지 못했어요 · 잠시 뒤 다시 눌러 주세요'); }catch(e){} });
-    }catch(e){ SONG.playing=false; }
+  SONG.playing=true; songApply(); songPlayAudio(); songSync();
+}
+/* 한 곡이 끝났을 때 — 재생 모드대로 다음 동작을 정한다 */
+function songEnded(){
+  const mode=SONG.mode||'one';
+  const i=SONG.i||0, last=SONGS.length-1;
+  if(mode==='oneLoop'){
+    const a=songEl();
+    if(a){ try{ a.currentTime=0; }catch(e){} }
+    SONG.playing=true; songPlayAudio(); songSync(); return;
   }
+  if(mode==='all'||mode==='allLoop'){
+    if(i<last){ songLoad(i+1,true); return; }
+    if(mode==='allLoop'){ songLoad(0,true); return; }
+    SONG.playing=false;
+    const a=songEl(); if(a){ try{ a.currentTime=0; }catch(e){} }
+    songSync(); return;
+  }
+  /* 한곡듣기 — 그 곡만 듣고 멈춘다 */
+  SONG.playing=false;
+  const a=songEl(); if(a){ try{ a.currentTime=0; }catch(e){} }
   songSync();
 }
-function songLoop(){
-  SONG.loop=!SONG.loop;
-  const a=songEl(); if(a){ try{ a.loop=SONG.loop; }catch(e){} }
+function songMode(v){
+  const ok=SONG_MODES.some(x=>x[0]===v);
+  if(ok) SONG.mode=v;
   songSync();
 }
 function songLyrics(){
@@ -5462,27 +5526,29 @@ function songLyrics(){
   ui.song.lyr=!ui.song.lyr;
   songSync();
 }
+/* 이전/다음 곡 — 지금 재생 중이면 그대로 이어서 재생한다 */
+function songSkip(step){
+  const n=SONGS.length;
+  const ni=((SONG.i||0)+step+n)%n;
+  songLoad(ni, !!SONG.playing);
+}
+/* 배속 — HTML5 Audio playbackRate 만 바꾼다(음질·파일 그대로) */
+function songRate(r){
+  r=Number(r);
+  if(SONG_RATES.indexOf(r)<0) return;   /* 1.0 · 1.25 · 1.5 만 */
+  SONG.rate=r;
+  const a=songEl(); if(a){ try{ a.playbackRate=r; }catch(e){} }
+  songSync();
+}
 /* 곡 칩: 다른 곡을 고르면 그 곡으로 바꿔 바로 재생, 같은 곡을 다시 누르면 재생/일시정지 */
 function songPick(i){
   i=Math.max(0,Math.min(SONGS.length-1,Number(i)||0));
   if(i===(SONG.i||0)){ songToggle(); return; }
-  const a=songEl(), was=!!SONG.playing;
-  SONG.i=i; SONG.cur=0; SONG.dur=0; SONG.err=false;
-  if(a){ try{ a.pause(); }catch(e){} }
-  songApply();
-  SONG.playing=true;
-  if(a&&a.play){
-    try{
-      const p=a.play();
-      if(p&&p.catch) p.catch(()=>{ SONG.playing=false; songSync(); try{ toast('노래를 불러오지 못했어요 · 잠시 뒤 다시 눌러 주세요'); }catch(e){} });
-    }catch(e){ SONG.playing=false; }
-  }
-  if(!was && !a) SONG.playing=false;
-  songSync();
+  songLoad(i,true);
 }
 function songWire(){
   const a=songEl(); if(!a||!a.addEventListener) return;
-  try{ a.loop=!!SONG.loop; a.setAttribute('data-s',String(SONG.i||0)); }catch(e){}
+  try{ a.loop=false; a.setAttribute('data-s',String(SONG.i||0)); }catch(e){}
   const upd=()=>{
     if(typeof a.currentTime==='number') SONG.cur=a.currentTime;
     if(isFinite(a.duration)&&a.duration>0) SONG.dur=a.duration;
@@ -5494,11 +5560,12 @@ function songWire(){
   a.addEventListener('seeked',upd);
   a.addEventListener('play',()=>{ SONG.playing=true; songSync(); });
   a.addEventListener('pause',()=>{ SONG.playing=false; songSync(); });
-  a.addEventListener('ended',()=>{ SONG.playing=false; songSync(); });
+  a.addEventListener('ended',()=>{ songEnded(); });
   a.addEventListener('error',()=>{ SONG.playing=false; SONG.err=true; songSync(); try{ toast('노래 파일을 불러오지 못했어요 · 인터넷 연결을 확인해 주세요'); }catch(e){} });
 }
 
 /* ---------------- 렌더 ---------------- */
+
 function render(){
   renderHeader(); renderTabs();
   let html='';
