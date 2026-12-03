@@ -2365,8 +2365,8 @@ function e129PartLabel(p){
   return f ? f[1] : p;
 }
 function e129ExMeta(part, ref){
-  if(part === 'vou'){ const x = VOUCHMAP[ref]; return x ? {sub:x.r + '·' + x.n, label:'제' + x.r + '회 ' + x.n + '번 매입매출전표'} : null; }
-  if(part === 'ledg'){ const x = LEDGMAP[ref]; return x ? {sub:x.r + '·' + x.n, label:'제' + x.r + '회 ' + x.n + '번 장부조회 ' + x.menu} : null; }
+  if(part === 'vou'){ const x = VOUCH[ref]; return x ? {sub:x.r + '·' + x.n, label:'제' + x.r + '회 ' + x.n + '번 매입매출전표'} : null; }
+  if(part === 'ledg'){ const x = LEDG[ref]; return x ? {sub:x.r + '·' + x.n, label:'제' + x.r + '회 ' + x.n + '번 장부조회 ' + x.menu} : null; }
   const x = (DATA[part] || [])[ref]; if(!x) return null;
   const m = /^(\d+)회\s*(\d+)번/.exec(String(x.src || ''));
   return {sub:m ? (m[1] + '·' + m[2]) : catShort(x.cat),
