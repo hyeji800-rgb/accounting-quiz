@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
 <title>혜지의 전산회계 1급</title>
-<meta name="app-build" content="v33-2026-12-04">
+<meta name="app-build" content="v34-2026-12-04">
 <script>try{var t=localStorage.getItem("jh_theme_v1");if(t==="light"){document.documentElement.className="light";document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1553,6 +1553,24 @@ html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
 .rrange .btn{flex:0 0 auto;padding:8px 10px;font-size:12px;white-space:nowrap;letter-spacing:-.02em}
 :where(html.light) .rrange select{background:#f3f6fa;border-color:#d7e0ea;color:#1d2b3a}
 :where(html.light) .rrange span{color:#5c6c7e}
+/* ===== v34: 🎯 129회 대비 ===== */
+.e129set{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 9px}
+.e129set button{display:flex;flex-direction:column;align-items:center;gap:2px;background:#18222e;border:1px solid #293849;border-radius:12px;padding:9px 6px;color:#d5e1f0;font-weight:800;font-size:11.5px;line-height:1.25;letter-spacing:-.02em}
+.e129set button b{font-size:13px;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+.e129set button small{font-size:10px;color:#8fa0b3;font-weight:800;white-space:nowrap}
+.e129set button.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(29,111,243,.28)}
+.e129set button.on small{color:#dbe9ff}
+:where(html.light) .e129set button{background:#eef2f7;border-color:#d7e0ea;color:#33465a}
+:where(html.light) .e129set button b{color:#12202e}
+:where(html.light) .e129set button small{color:#5c6c7e}
+.e129note{font-size:11.5px;line-height:1.6;color:#8fa0b3;font-weight:700;margin:0 0 4px}
+.e129note b{color:#cfe0f2}
+:where(html.light) .e129note{color:#5c6c7e}
+:where(html.light) .e129note b{color:#12202e}
+.cellfire{position:absolute;bottom:0;left:1px;font-size:8px;line-height:1;pointer-events:none}
+.e129banner{background:rgba(29,111,243,.08);border:1px solid rgba(29,111,243,.35);border-radius:12px;padding:9px 12px;margin-bottom:9px;font-size:12px;line-height:1.6;color:#c9dcf2;font-weight:700}
+.e129banner b{color:#fff}
+:where(html.light) .e129banner{background:#eaf2ff;border-color:#c3d9ff;color:#22405f}
 </style>
 </head>
 <body>
@@ -1706,19 +1724,20 @@ let NOTE = {star:{}};
 let ui = {tab:'home', pairOpen:{}, elem:{i:0,ans:null,score:0,total:0}, starter:null,
   acct:{sub:'cards', cardtab:'all', filter:'전체', fq:'전체', pool:[], pos:0, ans:'', checked:null, hint:false, reveal:false, fqOpen:false, q:''},
   learn:{sub:'concept'}, basics:'learn', pinOpen:true,
-  th:{sub:'quiz', scope:'unit', unit:'전체', round:128, idx:0, sel:null, onlyWrong:false, onlyStar:false, order:[], label:'', diff:'전체', hint:false, reveal:false, chipOpen:null, grid:false, cls:'diff', queue:null, queueLabel:''},
+  th:{sub:'quiz', scope:'unit', unit:'전체', round:128, idx:0, sel:null, onlyWrong:false, onlyStar:false, order:[], label:'', diff:'전체', hint:false, reveal:false, chipOpen:null, grid:false, cls:'diff', queue:null, queueLabel:'', e129:0},
   note:{open:{}, onlyStar:false, trap:{}, slides:{}},
   calc:{mode:'ft', idx:0, sel:null, ans:'', checked:null, order:[], onlyWrong:false, onlyStar:false, diff:'전체', reveal:false, chipOpen:null, grid:true},
   solve:{view:'diff',del:null},
   fav:{grid:false}, bmFold:{}, bmQ:'',
   exec:{sub:'vou'},
   vou:{idx:0, filter:'전체', diff:'전체', hint:false, selT:null, selE:null, selB:null, graded:false, order:[], reveal:false, chipOpen:null,
-    accOn:false, accDr:[], accCr:[], accPty:{}, accChecked:false, view:'quiz', grid:false, cls:'diff'},
-  ledg:{idx:0, filter:'전체', diff:'전체', cat:'전체', hint:false, sel:null, order:[], reveal:false, chipOpen:null, grid:true},
+    accOn:false, accDr:[], accCr:[], accPty:{}, accChecked:false, view:'quiz', grid:false, cls:'diff', e129Q:null},
+  ledg:{idx:0, filter:'전체', diff:'전체', cat:'전체', hint:false, sel:null, order:[], reveal:false, chipOpen:null, grid:true, e129Q:null},
   pair:{mode:'list', pair:null, order:[], pos:0, sel:null, checked:null, right:0, tries:0},
   song:{lyr:false},
   report:{catOpen:false},
   sq:{order:[], pos:0, e:null, s:null, checked:null, streak:0, filter:'전체', reveal:false, auto:false},
+  e129:{tab:'th', thSet:'hot', thUnit:'전체', exSet:'all', exPart:'전체'},
   pos:{th:{},calc:{},vou:{},ledg:{}}};
 /* 파트별 '풀던 위치' 저장 — 탭을 다녀와도 같은 문제가 열린다 */
 function posKey(o){ return String(o===undefined||o===null?'':o); }
@@ -2269,6 +2288,280 @@ function renderTabs(){
     `<button data-act="tab" data-tab="${k}" class="${ui.tab===k?'on':''}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${l}</button>`).join('');
 }
 
+/* ================= v34 · 🎯 129회 대비 (필기 · 실기) =================
+   · E129 안의 값은 전부 실제 기출의 인덱스(일반·오류수정·결산) 와 id(필기·매입매출·장부조회)다. 창작 0.
+   · 풀이는 기존 화면(필기 기출 · 분개 · 매입매출전표 · 장부조회)을 그대로 열어
+     기록(TH · S.rec · VQ · LQ)과 ⭐·📝 메모를 100% 같이 쓴다. */
+const E129 = {"th":{"hot":{"ids":["122-3","122-8","125-4","128-1","122-6","123-4","124-2","124-5","127-2","127-7","128-5","122-4","123-5","125-3","126-4","127-3","122-2","123-3","124-4","125-6","127-6","128-3","122-1","122-5","123-1","123-2","123-7","123-8","124-1","124-3","124-6","124-8","125-1","125-5","125-7","125-8","126-1","126-3","126-6","126-8","127-1","127-5","127-8","128-2","122-9","122-10","122-11","122-12","123-9","123-10","123-11","123-12","124-9","124-10","124-11","124-12","125-9","125-10","125-11","125-12","126-9","126-10","126-11","126-12","127-9","127-10","127-11","127-12","128-9","128-10","128-11","128-12","122-13","122-14","122-15","123-13","123-14","123-15","124-13","124-14","124-15","125-13","125-14","125-15","126-13","126-14","126-15","127-13","127-14","127-15","128-13","128-14","128-15"]},"core":{"ids":["128-1","128-5","126-4","128-3","126-6","128-12","102-11","124-11","128-13","125-15","128-15","127-13"]}},"ex":{"all":{"general":[144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167],"vou":[150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167],"correction":[0,1,2,3,4,5,6,7],"closing":[69,70,71,72,73,74,75,76,77,78,79,80],"ledg":[72,73,74,75,76,77,78,79,80,81,82,83]},"core":{"general":[162,163,164,165,166,167],"vou":[162,163,164,165,166,167],"correction":[7,6],"closing":[76,78,74,80],"ledg":[81,82,83]}}};
+const E129_EXPARTS = [['general','일반분개'],['vou','매입매출'],['correction','오류수정'],['closing','결산정리'],['ledg','장부조회']];
+const VOUCHMAP = {}; VOUCH.forEach(function(x){ VOUCHMAP[x.id] = x; });
+const LEDGMAP = {}; LEDG.forEach(function(x){ LEDGMAP[x.id] = x; });
+function e129St(){
+  ui.e129 = ui.e129 || {};
+  const s = ui.e129;
+  if(!s.tab) s.tab = 'th';
+  if(!s.thSet || !E129.th[s.thSet]) s.thSet = 'hot';
+  if(!s.thUnit) s.thUnit = '전체';
+  if(!s.exSet || !E129.ex[s.exSet]) s.exSet = 'all';
+  if(!s.exPart) s.exPart = '전체';
+  return s;
+}
+function e129SetLabel(k){ return k === 'core' ? '🔥 핵심 대표' : '📚 최빈출 전체'; }
+function e129ThIds(){ const s = e129St(); return (E129.th[s.thSet] || E129.th.hot).ids.slice(); }
+function e129ThUnits(){
+  const seen = {}, out = [];
+  e129ThIds().forEach(function(id){ const x = THMAP[id]; if(x && !seen[x.u]){ seen[x.u] = 1; out.push(x.u); } });
+  out.sort(function(a,b){ const ia = THUNIT.indexOf(a), ib = THUNIT.indexOf(b); return (ia<0?99:ia) - (ib<0?99:ib); });
+  return out;
+}
+function e129ThList(){
+  const s = e129St(), u = s.thUnit;
+  let ids = e129ThIds();
+  if(u && u !== '전체') ids = ids.filter(function(id){ return THMAP[id] && THMAP[id].u === u; });
+  return ids;
+}
+function e129Count(setKey, unit){
+  const arr = (E129.th[setKey] || {}).ids || [];
+  return (unit && unit !== '전체') ? arr.filter(function(id){ return THMAP[id] && THMAP[id].u === unit; }).length : arr.length;
+}
+function e129ThStats(ids){
+  let ok = 0, done = 0;
+  (ids || []).forEach(function(id){ const r = TH.rec[id]; if(r){ done++; if(r.ok) ok++; } });
+  return {n:(ids||[]).length, ok:ok, done:done};
+}
+function e129ThOpen(id){
+  const ids = e129ThList(); if(!ids.length) return;
+  const pos = ids.indexOf(id);
+  const t = ui.th;
+  t.queue = ids; t.queueLabel = '🎯 129회 대비 · ' + e129SetLabel(e129St().thSet);
+  t.sub = 'quiz'; t.scope = 'unit'; t.unit = '전체'; t.onlyWrong = false; t.onlyStar = false; t.diff = '전체';
+  t.cls = 'diff'; t.grid = false; t.idx = pos < 0 ? 0 : pos;
+  t.sel = null; t.reveal = false; t.hint = false; t.chipOpen = null; t.e129 = 1;
+  thBuild(true);
+  /* 129회 대비 세트는 난이도·회차로 다시 정렬하지 않고 세트에 담긴 순서 그대로 푼다 */
+  t.order = ids.slice(); t.order._key = thKey();
+  t.idx = pos < 0 ? 0 : pos; t.sel = null; t.reveal = false; t.hint = false;
+  ui.tab = 'theory'; render(); window.scrollTo({top:0});
+}
+function e129ThGo(){
+  const ids = e129ThList(); if(!ids.length) return;
+  e129ThOpen(ids[firstUnsolved(ids, function(id){ return TH.rec[id]; })]);
+}
+/* ---- 실기 ---- */
+function e129ExSet(){ const s = e129St(); return E129.ex[s.exSet] || E129.ex.all; }
+function e129Refs(part){ const set = e129ExSet(); return (set[part] || []).slice(); }
+function e129ExTotal(setKey){
+  const set = E129.ex[setKey] || {}; let n = 0;
+  E129_EXPARTS.forEach(function(p){ n += (set[p[0]] || []).length; });
+  return n;
+}
+function e129ExRows(setKey){
+  const set = E129.ex[setKey] || {}, out = [];
+  E129_EXPARTS.forEach(function(p){ (set[p[0]] || []).forEach(function(ref){ out.push({part:p[0], ref:ref}); }); });
+  return out;
+}
+function e129PartLabel(p){
+  const f = E129_EXPARTS.filter(function(x){ return x[0] === p; })[0];
+  return f ? f[1] : p;
+}
+function e129ExMeta(part, ref){
+  if(part === 'vou'){ const x = VOUCHMAP[ref]; return x ? {sub:x.r + '·' + x.n, label:'제' + x.r + '회 ' + x.n + '번 매입매출전표'} : null; }
+  if(part === 'ledg'){ const x = LEDGMAP[ref]; return x ? {sub:x.r + '·' + x.n, label:'제' + x.r + '회 ' + x.n + '번 장부조회 ' + x.menu} : null; }
+  const x = (DATA[part] || [])[ref]; if(!x) return null;
+  const m = /^(\d+)회\s*(\d+)번/.exec(String(x.src || ''));
+  return {sub:m ? (m[1] + '·' + m[2]) : catShort(x.cat),
+          label:(x.src || '') + ' ' + (x.cat || '')};
+}
+function e129Key(part, ref){
+  /* 매입매출·장부조회 기록은 문항 id 로, 일반·오류수정·결산은 번호로 저장된다 */
+  if(part === 'vou'){ const x = VOUCH[ref]; return x ? x.id : ref; }
+  if(part === 'ledg'){ const x = LEDG[ref]; return x ? x.id : ref; }
+  return ref;
+}
+function e129Rec(part, ref){
+  if(part === 'vou') return VQ.rec[e129Key('vou', ref)] || null;
+  if(part === 'ledg') return LQ.rec[e129Key('ledg', ref)] || null;
+  return ((S.rec && S.rec[part]) || {})[ref] || null;
+}
+function e129Star(part, ref){
+  if(part === 'vou') return !!(VQ.star && VQ.star[e129Key('vou', ref)]);
+  if(part === 'ledg') return !!(LQ.star && LQ.star[e129Key('ledg', ref)]);
+  return !!(S.fav && S.fav[favKey(part, ref)]);
+}
+function e129Memo(part, ref){
+  if(part === 'vou') return memoHas(VQ, e129Key('vou', ref));
+  if(part === 'ledg') return memoHas(LQ, e129Key('ledg', ref));
+  return !!(S.memo && S.memo[favKey(part, ref)]);
+}
+function e129ExList(){
+  const s = e129St();
+  return e129ExRows(s.exSet).filter(function(it){ return s.exPart === '전체' || s.exPart === it.part; });
+}
+function e129ExStats(list){
+  let ok = 0, done = 0;
+  (list || []).forEach(function(it){ const r = e129Rec(it.part, it.ref); if(r){ done++; if(r.ok) ok++; } });
+  return {n:(list||[]).length, ok:ok, done:done};
+}
+function e129ExOpen(part, ref){
+  const i = Number(ref);
+  if(part === 'vou'){
+    const q = e129Refs('vou'), v = ui.vou;
+    v.e129Q = q; v.filter = '전체'; v.diff = '전체'; v.cls = 'diff'; v.view = 'quiz'; v.grid = false; v.chipOpen = null;
+    v.idx = Math.max(0, q.indexOf(i));
+    vouClear();
+    ui.exec.sub = 'vou'; ui.tab = 'exec'; render(); window.scrollTo({top:0}); return;
+  }
+  if(part === 'ledg'){
+    const q = e129Refs('ledg'), l = ui.ledg;
+    l.e129Q = q; l.cat = '전체'; l.filter = '전체'; l.diff = '전체'; l.grid = false; l.chipOpen = null;
+    l.idx = Math.max(0, q.indexOf(i)); l.sel = null; l.hint = false; l.reveal = false;
+    ui.exec.sub = 'ledg'; ui.tab = 'exec'; render(); window.scrollTo({top:0}); return;
+  }
+  const q = e129Refs(part).map(function(x){ return {m:part, i:x}; });
+  let pos = 0; for(let k = 0; k < q.length; k++){ if(q[k].i === i){ pos = k; break; } }
+  openQuiz(part, i, q, pos, '🎯 129회 대비 · ' + e129PartLabel(part), 'e129');
+}
+function e129ExGo(){
+  const list = e129ExList();
+  if(!list.length) return;
+  for(let k = 0; k < list.length; k++){
+    const r = e129Rec(list[k].part, list[k].ref);
+    if(!(r && r.ok)){ e129ExOpen(list[k].part, list[k].ref); return; }
+  }
+  e129ExOpen(list[0].part, list[0].ref);
+}
+function e129Back(){
+  ui.tab = 'e129'; Q = null;
+  ui.th.e129 = 0; ui.th.queue = null; ui.th.grid = false;
+  ui.vou.e129Q = null; ui.vou.grid = false;
+  ui.ledg.e129Q = null; ui.ledg.grid = false;
+  render(); window.scrollTo({top:0});
+}
+function e129BannerHTML(name){
+  return `<div class="e129banner">🎯 <b>129회 대비 · ${esc(name)}</b> 세트로 이어서 푸는 중이에요. 아래 <b>‹ 이전 / 다음 ›</b> 으로 세트 안을 이동하고, 위 <b>‹ 129회 대비</b> 로 목록에 돌아와요.</div>`;
+}
+function e129CellHTML(attrs, rec, star, memo, fire, no, sub, label){
+  const c = rec ? (rec.ok ? 'ok' : 'no') : '';
+  return '<button class="cell hasub ' + c + '" ' + attrs + ' aria-label="' + esc(String(label)) + '">'
+    + (star ? '<span class="cellfav" aria-hidden="true">⭐</span>' : '')
+    + (memo ? '<span class="cellmemo" aria-hidden="true">📝</span>' : '')
+    + (fire ? '<span class="cellfire" aria-hidden="true">🔥</span>' : '')
+    + '<span class="cellnum">' + no + '</span><span class="cellsub">' + esc(String(sub)) + '</span></button>';
+}
+function e129SetBtnHTML(act, key, label, on, n, done){
+  return `<button class="${on?'on':''}" data-act="${act}" data-v="${key}"><b>${label}</b><small>${n}문제 · 푼 ${done}</small></button>`;
+}
+function e129Legend(){ return `<div class="legend"><span><em style="background:var(--green)"></em>정답</span><span><em style="background:var(--red)"></em>오답</span><span>색 없는 번호는 아직 안 푼 문제</span><span>🔥 = 핵심 대표</span></div>`; }
+function viewE129(){
+  const s = e129St();
+  const tabs = `<div class="mode">
+    <button data-act="e129-tab" data-v="th" class="${s.tab==='th'?'on':''}">📝 필기</button>
+    <button data-act="e129-tab" data-v="ex" class="${s.tab==='ex'?'on':''}">💻 실기</button>
+  </div>`;
+  return tabs + (s.tab === 'ex' ? e129ExHTML() : e129ThHTML());
+}
+function e129ThHTML(){
+  const s = e129St();
+  const hotN = e129Count('hot'), coreN = e129Count('core');
+  const hotSt = e129ThStats(E129.th.hot.ids), coreSt = e129ThStats(E129.th.core.ids);
+  const ids = e129ThIds(), list = e129ThList(), st = e129ThStats(list);
+  const coreMap = {}; (E129.th.core.ids || []).forEach(function(id){ coreMap[id] = 1; });
+  const units = e129ThUnits();
+  const setBar = `<div class="e129set">
+    ${e129SetBtnHTML('e129-thset','hot','📚 최빈출 전체', s.thSet==='hot', hotN, hotSt.done)}
+    ${e129SetBtnHTML('e129-thset','core','🔥 핵심 대표', s.thSet==='core', coreN, coreSt.done)}
+  </div>`;
+  const note = s.thSet === 'core'
+    ? `<div class="e129note">129회에 가장 나올 법한 단골 유형별 대표 <b>${coreN}제</b>예요. 시험에서 11~12문제는 맞힌다는 생각으로 고른 실제 기출입니다.</div>`
+    : `<div class="e129note">122~128회 실제 기출에서 단골 단원(원가·손익·부가세·재고·자본·유형·당좌)만 모은 <b>${hotN}제</b>예요. 중복 유형 포함 전부입니다.</div>`;
+  const chips = `<div class="chips filterchips">
+    <button class="chipbtn ${s.thUnit==='전체'?'on':''}" data-act="e129-thunit" data-v="전체">전체 ${ids.length}</button>
+    ${units.map(function(u){
+      const n = ids.filter(function(id){ return THMAP[id] && THMAP[id].u === u; }).length;
+      return `<button class="chipbtn ${s.thUnit===u?'on':''}" data-act="e129-thunit" data-v="${esc(u)}">${esc(u)} ${n}</button>`;
+    }).join('')}
+  </div>`;
+  const groups = [];
+  list.forEach(function(id, k){
+    const x = THMAP[id]; if(!x) return;
+    let g = groups[groups.length-1];
+    if(!g || g.u !== x.u){ g = {u:x.u, items:[]}; groups.push(g); }
+    g.items.push({id:id, no:k+1});
+  });
+  const grid = groups.map(function(g){
+    let okn = 0;
+    g.items.forEach(function(it){ const r = TH.rec[it.id]; if(r && r.ok) okn++; });
+    return `<div class="dsec"><div class="dhead"><span class="dname">${esc(g.u)} · ${g.items.length}문제</span><span class="dcount">${okn}/${g.items.length}</span></div>
+      <div class="grid5">${g.items.map(function(it){
+        const x = THMAP[it.id];
+        return e129CellHTML('data-act="e129-th-open" data-v="' + esc(it.id) + '"',
+          TH.rec[it.id] || null, !!TH.star[it.id], memoHas(TH, it.id), !!coreMap[it.id],
+          it.no, x.r + '·' + x.n, '제' + x.r + '회 ' + x.n + '번 ' + x.u);
+      }).join('')}</div></div>`;
+  }).join('');
+  return setBar + note + chips
+    + `<div class="btnrow" style="margin-bottom:9px">
+      <button class="btn" data-act="e129-th-go" ${list.length?'':'disabled'}>${(st.n && st.done>=st.n) ? '처음부터 다시 풀기' : '바로 풀기'}</button>
+    </div>`
+    + `<div class="card ordgrid" style="padding:8px 12px 10px">
+      ${list.length ? grid : '<div class="favempty">이 조건에 맞는 문제가 없어요.</div>'}
+      ${list.length ? e129Legend() : ''}
+    </div>`
+    + statLine(st)
+    + `<div class="foot">번호를 누르면 그 문제부터 <b>‹ 이전 / 다음 ›</b> 으로 세트 순서대로 이어서 풀려요<br>풀이·⭐·📝 메모는 <b>필기 기출</b>과 똑같은 기록을 씁니다</div>`;
+}
+function e129ExHTML(){
+  const s = e129St();
+  const set = E129.ex[s.exSet] || E129.ex.all;
+  const allRows = e129ExRows('all'), coreRows = e129ExRows('core');
+  const allSt = e129ExStats(allRows), coreSt = e129ExStats(coreRows);
+  const list = e129ExList(), st = e129ExStats(list);
+  const coreMap = {};
+  E129_EXPARTS.forEach(function(p){ (E129.ex.core[p[0]] || []).forEach(function(ref){ coreMap[p[0] + ':' + ref] = 1; }); });
+  const total = e129ExTotal(s.exSet);
+  const setBar = `<div class="e129set">
+    ${e129SetBtnHTML('e129-exset','all','📚 예상 전체', s.exSet==='all', e129ExTotal('all'), allSt.done)}
+    ${e129SetBtnHTML('e129-exset','core','🔥 핵심 대표', s.exSet==='core', e129ExTotal('core'), coreSt.done)}
+  </div>`;
+  const note = s.exSet === 'core'
+    ? `<div class="e129note">129회 실기 한 회차 구성에 맞춘 대표 <b>${e129ExTotal('core')}제</b> — 일반 6 · 매입매출 6 · 오류수정 2 · 결산 4 · 장부조회 3. 결산은 129회 예상 1~4순위(선급·선수 / 미수·미지급 / 감가·무형상각 / 부가세정리)로 골랐어요.</div>`
+    : `<div class="e129note">올해(125~128회) 단골 유형 중심으로 파트별 고루 모은 <b>${e129ExTotal('all')}제</b> — 일반 ${(set.general||[]).length} · 매입매출 ${(set.vou||[]).length} · 오류수정 ${(set.correction||[]).length} · 결산 ${(set.closing||[]).length} · 장부조회 ${(set.ledg||[]).length}. 전부 실제 기출입니다.</div>`;
+  const chips = `<div class="chips filterchips">
+    <button class="chipbtn ${s.exPart==='전체'?'on':''}" data-act="e129-expart" data-v="전체">전체 ${total}</button>
+    ${E129_EXPARTS.map(function(p){
+      const n = (set[p[0]] || []).length;
+      return n ? `<button class="chipbtn ${s.exPart===p[0]?'on':''}" data-act="e129-expart" data-v="${p[0]}">${p[1]} ${n}</button>` : '';
+    }).join('')}
+  </div>`;
+  const groups = [];
+  list.forEach(function(it, k){
+    let g = groups[groups.length-1];
+    if(!g || g.part !== it.part){ g = {part:it.part, items:[]}; groups.push(g); }
+    g.items.push({part:it.part, ref:it.ref, no:k+1});
+  });
+  const grid = groups.map(function(g){
+    let okn = 0;
+    g.items.forEach(function(it){ const r = e129Rec(it.part, it.ref); if(r && r.ok) okn++; });
+    return `<div class="dsec"><div class="dhead"><span class="dname">${esc(e129PartLabel(g.part))} · ${g.items.length}문제</span><span class="dcount">${okn}/${g.items.length}</span></div>
+      <div class="grid5">${g.items.map(function(it){
+        const m = e129ExMeta(it.part, it.ref) || {sub:'', label:''};
+        return e129CellHTML('data-act="e129-ex-open" data-part="' + it.part + '" data-ref="' + it.ref + '"',
+          e129Rec(it.part, it.ref), e129Star(it.part, it.ref), e129Memo(it.part, it.ref),
+          !!coreMap[it.part + ':' + it.ref], it.no, m.sub, e129PartLabel(it.part) + ' ' + m.label);
+      }).join('')}</div></div>`;
+  }).join('');
+  return setBar + note + chips
+    + `<div class="btnrow" style="margin-bottom:9px">
+      <button class="btn" data-act="e129-ex-go" ${list.length?'':'disabled'}>${(st.n && st.done>=st.n) ? '처음부터 다시 풀기' : '바로 풀기'}</button>
+    </div>`
+    + `<div class="card ordgrid" style="padding:8px 12px 10px">
+      ${list.length ? grid : '<div class="favempty">이 조건에 맞는 문제가 없어요.</div>'}
+      ${list.length ? e129Legend() : ''}
+    </div>`
+    + statLine(st)
+    + `<div class="foot">번호를 누르면 그 파트의 <b>기존 풀이 화면</b>이 열려요 · <b>‹ 129회 대비</b> 로 바로 돌아옵니다<br>풀이·⭐·📝 메모는 일반분개·매입매출전표·오류수정·결산정리·장부조회 기록을 그대로 씁니다</div>`;
+}
+
 /* ---------------- 홈 ---------------- */
 function viewHome(){
   const ok=okCount('general')+okCount('closing')+okCount('correction');
@@ -2308,10 +2601,12 @@ function viewHome(){
       <div class="num">4</div><div class="tx"><b>실기 · 매입매출전표</b><small>${VOUCH.length}제 · 유형·전자·분개 3칸</small></div><div class="go">›</div></button>
     <button class="road" data-act="exec" data-sub="ledg">
       <div class="num">5</div><div class="tx"><b>실기 · 장부조회</b><small>${LEDG.length}제 · 메뉴판에서 장부 고르기</small></div><div class="go">›</div></button>
+    <button class="road" data-act="e129">
+      <div class="num">6</div><div class="tx"><b>129회 대비 (필기·실기 출제예상)</b><small>필기 📚 ${E129.th.hot.ids.length}·🔥 ${E129.th.core.ids.length} · 실기 📚 ${e129ExTotal('all')}·🔥 ${e129ExTotal('core')}</small></div><div class="go">›</div></button>
   </div>
   ${songHTML('home')}
   <div class="foot">학습 기록은 이 기기에 자동 저장됩니다</div>
-  <div class="ver">버전 : 261204.v33</div>`;
+  <div class="ver">버전 : 261204.v34</div>`;
 }
 function last10(){
   const out=[]; const names=['일','월','화','수','목','금','토'];
@@ -2999,7 +3294,7 @@ function savedAnswer(mode,idx){
     : {ok:!!r.ok,notes:[]};
   return {dr:dr.length?dr:[{a:'',p:'',v:0}], cr:cr.length?cr:[{a:'',p:'',v:0}], res:res};
 }
-function openQuiz(mode,idx,queue,qpos,qlabel){
+function openQuiz(mode,idx,queue,qpos,qlabel,back){
   S.mode=mode; save();
   const p=DATA[mode][idx];
   ui.tab='solve';
@@ -3009,7 +3304,7 @@ function openQuiz(mode,idx,queue,qpos,qlabel){
      dr: sv?sv.dr:[{a:'',p:'',v:0}], cr: sv?sv.cr:[{a:'',p:'',v:0}],
      hint:0,graded:sv?true:!!(rc&&rc.self),res:sv?sv.res:((rc&&rc.self)?{ok:!!rc.ok,notes:[]}:null),
      reveal:false,open:sv?(!sv.res.ok):((rc&&rc.self)?true:false),self:(rc&&rc.self)?(rc.ok?1:0):null,
-     queue:queue||null,qpos:qpos||0,qlabel:qlabel||null};
+     queue:queue||null,qpos:qpos||0,qlabel:qlabel||null,back:back||null};
   render();
   window.scrollTo({top:0});
 }
@@ -3055,7 +3350,7 @@ function viewQuiz(){
   return `
   <div class="qhead">
     <div style="display:flex;gap:6px">
-      <button class="back" data-act="list">‹ 목록</button>
+      <button class="back" data-act="${Q.back==='e129'?'e129-back':'list'}">${Q.back==='e129'?'‹ 129회 대비':'‹ 목록'}</button>
       <button class="back" data-act="prev" ${prevOk()?'':'disabled'}>‹ 이전 문제</button>
     </div>
     <div class="l">${modeName(Q.mode)} · <span class="qnum">${esc(qcap)} ${qinfo}</span></div>
@@ -4293,9 +4588,9 @@ function viewTheory(){
   /* 문제 화면에서는 번호표용 필터·분류 줄을 접어 두어 문제에 집중한다 */
   return `${subs}
   <div class="qhead" style="margin-bottom:8px">
-    <button class="back" data-act="th-list">‹ 번호표</button>
+    <button class="back" data-act="${t.e129?'e129-back':'th-list'}">${t.e129?'‹ 129회 대비':'‹ 번호표'}</button>
     <div class="l">${t.queue?esc(t.queueLabel||'관련 기출'):'기출'} · <span class="qnum">${ui.th.idx+1} / ${st.n}</span></div>
-    <div style="display:flex;align-items:center;gap:5px">${t.queue?`<button class="back" data-act="th-queue-close">계산으로</button>`:''}</div>
+    <div style="display:flex;align-items:center;gap:5px">${t.queue?`<button class="back" data-act="${t.e129?'e129-back':'th-queue-close'}">${t.e129?'129회 대비':'계산으로'}</button>`:''}</div>
   </div>
   <div class="thq">
     <div class="thtop">
@@ -4718,7 +5013,7 @@ function vouDiffCount(d){
   const all=vouScope(); v.diff=back;
   return d==='전체'?all.length:all.filter(i=>VOUCH[i].diff===d).length;
 }
-function vouKey(){ return ui.vou.filter+'|'+ui.vou.diff+'|'+ui.vou.cls; }
+function vouKey(){ return ui.vou.filter+'|'+ui.vou.diff+'|'+ui.vou.cls+(ui.vou.e129Q?('|e129'+ui.vou.e129Q.length):''); }
 /* 회차순 대신 항상 같은 '섞인 순서'를 만든다(새로 열어도 번호가 그대로). */
 function seededOrder(n,seed){
   const a=[]; for(let i=0;i<n;i++) a.push(i);
@@ -4730,11 +5025,17 @@ function seededOrder(n,seed){
 function vouBuild(reset){
   const v=ui.vou, key=vouKey();
   if(reset||!v.order.length||v.order._key!==key){
-    let base=vouScope();
-    const seed=20261129+(v.filter||'').length*17+(v.diff==='전체'?0:v.diff.length*29);
-    let ord=seededOrder(base.length,seed).map(i=>base[i]);
-    /* v21: 번호표 분류에 맞춰 유형별·난이도별·회차별로 이어서 묶는다(번호가 1·2·3… 연속) */
-    ord=ord.slice().sort((a,b)=> vouGroupRank(VOUCH[a])-vouGroupRank(VOUCH[b]) || a-b);
+    let base=v.e129Q?v.e129Q.slice():vouScope();
+    let ord;
+    if(v.e129Q){
+      /* v34: 🎯 129회 대비 세트 — 세트에 담긴 순서 그대로 하나의 묶음으로 푼다 */
+      ord=base.slice();
+    } else {
+      const seed=20261129+(v.filter||'').length*17+(v.diff==='전체'?0:v.diff.length*29);
+      ord=seededOrder(base.length,seed).map(i=>base[i]);
+      /* v21: 번호표 분류에 맞춰 유형별·난이도별·회차별로 이어서 묶는다(번호가 1·2·3… 연속) */
+      ord=ord.slice().sort((a,b)=> vouGroupRank(VOUCH[a])-vouGroupRank(VOUCH[b]) || a-b);
+    }
     v.order=ord; v.order._key=key;
     const saved=posGet('vou',key);
     v.idx=(saved!=null && saved<v.order.length)?saved:firstUnsolved(v.order,i=>VQ.rec[VOUCH[i].id]);
@@ -5021,6 +5322,7 @@ function vouGridHTML(){
 function vouBackGrid(){ ui.vou.grid=true; vouClear(); render(); window.scrollTo({top:0}); }
 function viewVou(){
   const v=ui.vou, st=vouStats();
+  const e129=!!v.e129Q;
   const tabs=`<div class="mode">
     <button data-act="vou-cls" data-v="diff" class="${v.grid?'on':''}">🧾 전표 기출 ${VOUCH.length}</button>
     <button data-act="vou-view" data-v="guide" class="${v.view==='guide'?'on':''}">📋 유형·함정 정리</button>
@@ -5042,9 +5344,9 @@ function viewVou(){
     <button class="selbar ${v.cls==='unit'?'on':''}" data-act="vou-cls" data-v="unit" aria-pressed="${v.cls==='unit'}">유형별</button>
     <button class="selbar ${v.cls==='round'?'on':''}" data-act="vou-cls" data-v="round" aria-pressed="${v.cls==='round'}">회차별</button>
   </div>`;
-  if(v.grid) return tabs+filt+diffChips_+clsRow+v3CollapseHTML()+vouGridHTML();
+  if(v.grid && !e129) return tabs+filt+diffChips_+clsRow+v3CollapseHTML()+vouGridHTML();
   const it=vouCur();
-  if(!it) return tabs+filt+diffChips_+clsRow+`<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
+  if(!it) return (e129?'':tabs+filt+diffChips_+clsRow)+`<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
   const g=v.graded;
   const revealed=!g && !!v.reveal;
   const showAns=g||revealed;
@@ -5078,9 +5380,9 @@ function viewVou(){
   const accBlock = !v.accOn
     ? `<button class="btn ghost block" style="margin-top:10px" data-act="vou-acc-open">🧾 계정과목도 맞춰보기</button>`
     : vouAccHTML(it);
-  return tabs+
+  return (e129?e129BannerHTML('매입매출전표'):tabs)+
   `<div class="qhead" style="margin-bottom:8px">
-    <button class="back" data-act="vou-list">‹ 번호표</button>
+    <button class="back" data-act="${e129?'e129-back':'vou-list'}">${e129?'‹ 129회 대비':'‹ 번호표'}</button>
     <div class="l">매입매출전표 · <span class="qnum">${ui.vou.idx+1} / ${st.n}</span></div>
     <div style="display:flex;align-items:center;gap:5px"></div>
   </div>
@@ -5161,13 +5463,13 @@ function ledgDiffCount(d){
   const all=ledgScope(); l.diff=back;
   return d==='전체'?all.length:all.filter(i=>LEDG[i].diff===d).length;
 }
-function ledgKey(){ return ui.ledg.cat+'|'+ui.ledg.filter+'|'+ui.ledg.diff; }
+function ledgKey(){ return ui.ledg.cat+'|'+ui.ledg.filter+'|'+ui.ledg.diff+(ui.ledg.e129Q?('|e129'+ui.ledg.e129Q.length):''); }
 function ledgBuild(reset){
   const l=ui.ledg, key=ledgKey();
   if(reset||!l.order.length||l.order._key!==key){
     /* v28: 회차 순서 그대로 두면 같은 장부가 번호표에서 1칸씩 흩어진다.
        장부 묶음 순서(LEDGCATS)로 이어 놓아 번호가 1·2·3… 으로 붙고, 묶음도 한 덩어리가 된다. */
-    l.order=ledgScope().slice().sort((a,b)=>ledgCatRank(LEDG[a])-ledgCatRank(LEDG[b]) || a-b);
+    l.order=l.e129Q?l.e129Q.slice():ledgScope().slice().sort((a,b)=>ledgCatRank(LEDG[a])-ledgCatRank(LEDG[b]) || a-b);
     l.order._key=key;
     const saved=posGet('ledg',key);
     l.idx=(saved!=null && saved<l.order.length)?saved:firstUnsolved(l.order,i=>LQ.rec[LEDG[i].id]);
@@ -5250,6 +5552,7 @@ function ledgGridHTML(){
 }
 function viewLedg(){
   const l=ui.ledg, st=ledgStats();
+  const e129=!!l.e129Q;
   const catBar=`<button class="selbar ${l.chipOpen==='cat'?'on':''}" data-act="ledg-bar" data-v="cat">장부 선택: <b>${esc(l.cat)}</b> <span class="cv">${ledgCatCount(l.cat)}</span> ▾</button>`;
   const diffBar=`<button class="selbar ${l.chipOpen==='diff'?'on':''}" data-act="ledg-bar" data-v="diff">난이도: <b>${l.diff}</b> ▾</button>`;
   const catChips = l.chipOpen==='cat' ? `<div class="chips filterchips">${LEDGCATS.map(k=>`<button class="chipbtn ${l.cat===k?'on':''}" data-act="ledg-cat" data-v="${esc(k)}">${esc(k)} ${ledgCatCount(k)}</button>`).join('')}</div>` : '';
@@ -5259,9 +5562,9 @@ function viewLedg(){
     <button class="chipbtn ${l.filter==='별표'?'on':''}" data-act="ledg-filter" data-v="별표">⭐ ${ledgStarCount()}</button>
     <button class="chipbtn ${l.filter==='전체'?'on':''}" data-act="ledg-filter" data-v="전체">전체</button>
   </div>`;
-  if(l.grid) return filt+catChips+diffChips_+ledgGridHTML();
+  if(l.grid && !e129) return filt+catChips+diffChips_+ledgGridHTML();
   const it=ledgCur();
-  if(!it) return filt+catChips+diffChips_+`<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
+  if(!it) return (e129?'':filt+catChips+diffChips_)+`<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
   const rec=LQ.rec[it.id];
   const graded=!!rec;
   const revealed=!graded && !!l.reveal;
@@ -5273,9 +5576,9 @@ function viewLedg(){
     ${showAns?`<button class="btn ghost" data-act="ledg-retry">다시 풀기</button>`:`<button class="btn ghost" data-act="ledg-answer">정답 보기</button>`}
     <button class="btn" data-act="ledg-next">다음 ›</button>
   </div>`;
-  return filt+catChips+diffChips_+
+  return (e129?e129BannerHTML('장부조회'):filt+catChips+diffChips_)+
   `<div class="qhead" style="margin-bottom:8px">
-    <button class="back" data-act="ledg-list">‹ 번호표</button>
+    <button class="back" data-act="${e129?'e129-back':'ledg-list'}">${e129?'‹ 129회 대비':'‹ 번호표'}</button>
     <div class="l">장부조회 · <span class="qnum">${ui.ledg.idx+1} / ${st.n}</span></div><div></div></div>
   <div class="thq">
     <div class="thtop">
@@ -6191,6 +6494,7 @@ function render(){
   else if(ui.tab==='basics') html=viewBasics();
   else if(ui.tab==='solve') html=Q?viewQuiz():(ui.fav.grid?favGridHTML():viewSolve());
   else if(ui.tab==='theory') html=viewTheory();
+  else if(ui.tab==='e129') html=viewE129();
   else if(ui.tab==='exec') html=viewExec();
   else if(ui.tab==='report') html=viewReport();
   else if(ui.tab==='bm') html=viewBm();
@@ -6307,8 +6611,19 @@ document.addEventListener('click',e=>{
     S.bm=bmList().filter(x=>x.id!==id); S.bmDel=S.bmDel||{}; S.bmDel[id]=Date.now();
     bulkSave(save); render(); toast('북마크를 지웠어요'); return; }
   if(act==='pin-toggle'){ ui.pinOpen=!ui.pinOpen; renderPin(); return; }
-  if(act==='tab'){ ui.tab=el.dataset.tab; Q=null; if(el.dataset.tab==='solve') ui.fav.grid=false; if(el.dataset.tab==='theory'&&ui.th.sub==='quiz'){ ui.th.grid=true; ui.th.queue=null; } if(el.dataset.tab==='theory'&&ui.th.sub==='calc'){ ui.calc.grid=true; } if(el.dataset.tab==='exec'&&(ui.exec.sub||'vou')==='vou') ui.vou.grid=true; if(el.dataset.tab==='exec'&&(ui.exec.sub||'vou')==='ledg') ui.ledg.grid=true; render(); window.scrollTo({top:0}); return; }
+  if(act==='tab'){ ui.tab=el.dataset.tab; Q=null; ui.th.e129=0; ui.th.queue=null; ui.vou.e129Q=null; ui.ledg.e129Q=null; if(el.dataset.tab==='solve') ui.fav.grid=false; if(el.dataset.tab==='theory'&&ui.th.sub==='quiz'){ ui.th.grid=true; ui.th.queue=null; } if(el.dataset.tab==='theory'&&ui.th.sub==='calc'){ ui.calc.grid=true; } if(el.dataset.tab==='exec'&&(ui.exec.sub||'vou')==='vou') ui.vou.grid=true; if(el.dataset.tab==='exec'&&(ui.exec.sub||'vou')==='ledg') ui.ledg.grid=true; render(); window.scrollTo({top:0}); return; }
   if(act==='theory-home'){ ui.tab='theory'; Q=null; if(ui.th.sub==='quiz') ui.th.grid=true; if(ui.th.sub==='calc') ui.calc.grid=true; render(); window.scrollTo({top:0}); return; }
+  if(act==='e129'){ ui.tab='e129'; Q=null; e129St(); render(); window.scrollTo({top:0}); return; }
+  if(act==='e129-tab'){ e129St().tab=el.dataset.v; render(); window.scrollTo({top:0}); return; }
+  if(act==='e129-thset'){ const s=e129St(); s.thSet=el.dataset.v; s.thUnit='전체'; render(); window.scrollTo({top:0}); return; }
+  if(act==='e129-thunit'){ e129St().thUnit=el.dataset.v; render(); return; }
+  if(act==='e129-th-open'){ e129ThOpen(el.dataset.v); return; }
+  if(act==='e129-th-go'){ e129ThGo(); return; }
+  if(act==='e129-exset'){ const s=e129St(); s.exSet=el.dataset.v; s.exPart='전체'; render(); window.scrollTo({top:0}); return; }
+  if(act==='e129-expart'){ e129St().exPart=el.dataset.v; render(); return; }
+  if(act==='e129-ex-open'){ e129ExOpen(el.dataset.part, el.dataset.ref); return; }
+  if(act==='e129-ex-go'){ e129ExGo(); return; }
+  if(act==='e129-back'){ e129Back(); return; }
   if(act==='timer'){
     if(!TIMER.started){ TIMER.left=TIMER.total; timerStart(); try{ toast('⏱️ 실전 60분 타이머를 시작했어요'); }catch(e){} }
     else { timerStart(); if(ui.tab==='report') render(); }
@@ -6435,7 +6750,7 @@ document.addEventListener('click',e=>{
     if(Q.queue && Q.qpos>0){
       const nq=Q.queue, np=Q.qpos-1, nx=nq[np];
       const nm=(nx && nx.m)?nx.m:Q.mode, ni=(nx && nx.m)?nx.i:nx;
-      openQuiz(nm, ni, nq, np, Q.qlabel);
+      openQuiz(nm, ni, nq, np, Q.qlabel, Q.back);
     } else if(!Q.queue && Q.idx>0){
       openQuiz(Q.mode, Q.idx-1);
     }
@@ -6590,7 +6905,7 @@ document.addEventListener('click',e=>{
       if(Q.qpos+1 < Q.queue.length){
         const nq=Q.queue, np=Q.qpos+1, nx=nq[np];
         const nm=(nx && nx.m)?nx.m:Q.mode, ni=(nx && nx.m)?nx.i:nx;
-        openQuiz(nm,ni,nq,np,Q.qlabel);
+        openQuiz(nm,ni,nq,np,Q.qlabel,Q.back);
       }
       else { toast('세션 완료!'); const lastFav=(Q.qlabel==='⭐ 즐겨찾기'); Q=null; if(lastFav) ui.fav.grid=true; render(); window.scrollTo({top:0}); }
     } else {
@@ -6618,9 +6933,9 @@ document.addEventListener('click',e=>{
   if(act==='sq-next'){ sqNext(); return; }
   if(act==='memo-open'){ memoOpenRow(el.dataset.jump||''); return; }
   if(act==='export'){
-    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},bm:S.bm||[],bmDel:S.bmDel||{},basics:S.basics||'learn',examDate:S.examDate,vow:S.vow,v6:1,v7:1,v33:1,ver:'v33',
+    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},bm:S.bm||[],bmDel:S.bmDel||{},basics:S.basics||'learn',examDate:S.examDate,vow:S.vow,v6:1,v7:1,v33:1,v34:1,ver:'v34',
       th:TH,ck:CK,note:NOTE,ac:AC,vq:VQ,lq:LQ,tq:TQ,sq:{best:SQBEST,star:SQSTAR,rec:SQREC},pr:{rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star},
-      exportedAt:new Date().toISOString(),build:'v33-2026-12-04'};
+      exportedAt:new Date().toISOString(),build:'v34-2026-12-04'};
     const blob=new Blob([JSON.stringify(dump,null,1)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='전산회계-학습기록-'+todayKey()+'.json'; a.click(); URL.revokeObjectURL(a.href);
