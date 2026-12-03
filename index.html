@@ -2333,7 +2333,7 @@ function e129ThOpen(id){
   const ids = e129ThList(); if(!ids.length) return;
   const pos = ids.indexOf(id);
   const t = ui.th;
-  t.queue = ids; t.queueLabel = '🎯 129회 대비 · ' + e129SetLabel(e129St().thSet);
+  t.queue = ids; t.queueLabel = e129SetLabel(e129St().thSet);
   t.sub = 'quiz'; t.scope = 'unit'; t.unit = '전체'; t.onlyWrong = false; t.onlyStar = false; t.diff = '전체';
   t.cls = 'diff'; t.grid = false; t.idx = pos < 0 ? 0 : pos;
   t.sel = null; t.reveal = false; t.hint = false; t.chipOpen = null; t.e129 = 1;
@@ -4590,7 +4590,7 @@ function viewTheory(){
   <div class="qhead" style="margin-bottom:8px">
     <button class="back" data-act="${t.e129?'e129-back':'th-list'}">${t.e129?'‹ 129회 대비':'‹ 번호표'}</button>
     <div class="l">${t.queue?esc(t.queueLabel||'관련 기출'):'기출'} · <span class="qnum">${ui.th.idx+1} / ${st.n}</span></div>
-    <div style="display:flex;align-items:center;gap:5px">${t.queue?`<button class="back" data-act="${t.e129?'e129-back':'th-queue-close'}">${t.e129?'129회 대비':'계산으로'}</button>`:''}</div>
+    <div style="display:flex;align-items:center;gap:5px">${(t.queue&&!t.e129)?`<button class="back" data-act="th-queue-close">계산으로</button>`:''}</div>
   </div>
   <div class="thq">
     <div class="thtop">
