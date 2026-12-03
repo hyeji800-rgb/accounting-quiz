@@ -1568,7 +1568,7 @@ html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
 :where(html.light) .e129note{color:#5c6c7e}
 :where(html.light) .e129note b{color:#12202e}
 .cellfire{position:absolute;bottom:0;left:1px;font-size:8px;line-height:1;pointer-events:none}
-.e129banner{background:rgba(29,111,243,.08);border:1px solid rgba(29,111,243,.35);border-radius:12px;padding:9px 12px;margin-bottom:9px;font-size:12px;line-height:1.6;color:#c9dcf2;font-weight:700}
+.e129banner{background:rgba(29,111,243,.08);border:1px solid rgba(29,111,243,.35);border-radius:12px;padding:9px 12px;margin-bottom:9px;font-size:11.5px;line-height:1.65;color:#c9dcf2;font-weight:600}
 .e129banner b{color:#fff}
 :where(html.light) .e129banner{background:#eaf2ff;border-color:#c3d9ff;color:#22405f}
 </style>
@@ -2438,7 +2438,7 @@ function e129Back(){
   render(); window.scrollTo({top:0});
 }
 function e129BannerHTML(name){
-  return `<div class="e129banner">🎯 <b>129회 대비 · ${esc(name)}</b> 세트로 이어서 푸는 중이에요. 아래 <b>‹ 이전 / 다음 ›</b> 으로 세트 안을 이동하고, 위 <b>‹ 129회 대비</b> 로 목록에 돌아와요.</div>`;
+  return `<div class="e129banner"><b>🎯 129회 대비 · ${esc(name)}</b> 세트로 이어서 푸는 중이에요.<br>아래 <b>이전 / 다음</b> 으로 세트 안을 이동하고, 위 <b>129회 대비</b> 를 누르면 목록으로 돌아와요.</div>`;
 }
 function e129CellHTML(attrs, rec, star, memo, fire, no, sub, label){
   const c = rec ? (rec.ok ? 'ok' : 'no') : '';
