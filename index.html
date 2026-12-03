@@ -5677,6 +5677,7 @@ function songModeCycle(){
 function songLyrics(){
   ui.song=ui.song||{lyr:false};
   ui.song.lyr=!ui.song.lyr;
+  if(ui.song.lyr){ document.querySelectorAll('[data-songlyr]').forEach(el=>{ try{ el.setAttribute('data-li',''); }catch(e){} }); }
   songSync();
 }
 /* 이전/다음 곡 — 지금 재생 중이면 그대로 이어서 재생한다 */
@@ -5797,6 +5798,8 @@ function render(){
   $('#view').innerHTML=html;
   navAfterRender();
   try{ renderPin(); syncBmFab(); }catch(e){}
+  /* v30: 화면을 새로 그려도(탭 이동·멈춤 상태) 가사 노래방 위치를 지금 재생 지점에 맞춘다 */
+  try{ if(ui.song&&ui.song.lyr) songLyricSync(SONG.cur||0, songDur()); }catch(e){}
 }
 
 /* ---------------- 이벤트 ---------------- */
