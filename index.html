@@ -3265,7 +3265,11 @@ function gradeNow(){
   const p=cur();
   const r=grade(p,Q.dr,Q.cr);
   Q.graded=true; Q.res=r; Q.reveal=false; Q.open=!r.ok;
+  /* v32: 스스로 채점했던 문항도 `채점하기`로 다시 채점하면 일반 채점 기록이 되어,
+     거래처 안내 같은 오답 사유(notes)가 결과 상자에 그대로 보인다. */
+  Q.self=null;
   const k=Q.idx, rec=S.rec[Q.mode][k]||{tries:0};
+  delete rec.self;
   rec.tries=(rec.tries||0)+1; rec.ok=r.ok; rec.ts=Date.now();
   /* v13: 내가 입력한 차변·대변 답안과 채점 결과(오답 설명)도 함께 저장해 다시 열 때 그대로 복원한다 */
   const pack=a=>a.filter(l=>(l.a||num(l.v))).map(l=>({a:l.a||'',p:l.p||'',v:num(l.v)}));
