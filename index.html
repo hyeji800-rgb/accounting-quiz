@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
 <title>혜지의 전산회계 1급</title>
-<meta name="app-build" content="v30-2026-12-03">
+<meta name="app-build" content="v31-2026-12-03">
 <script>try{var t=localStorage.getItem("jh_theme_v1");if(t==="light"){document.documentElement.className="light";document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1524,6 +1524,16 @@ html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
 .songnone{color:#9dbce0;line-height:1.7}
 :where(html.light) .songnone{color:#2c5f9e}
 
+/* ===== v31: 파트 기록 삭제 3버튼 1줄 + ↩ 되돌리기 ===== */
+.partdel3{display:flex;gap:5px;margin-top:10px;padding-top:9px;border-top:1px dashed #24303f}
+.partdel3 .btn.p3{flex:1 1 0;min-width:0;width:auto;font-size:11px;padding:8px 1px;letter-spacing:-.06em;white-space:nowrap;text-align:center;font-weight:800}
+.undorow{display:flex;align-items:center;gap:7px;margin-top:7px}
+.undorow .btn.undo{flex:0 0 auto;font-size:11.5px;padding:7px 11px;border-radius:10px;font-weight:900;background:rgba(250,204,21,.16);border:1px solid #b8891a;color:#f6d36b;letter-spacing:-.02em}
+.undorow span{flex:1 1 auto;font-size:10.5px;line-height:1.45;color:#8fa0b3;word-break:keep-all}
+:where(html.light) .partdel3{border-top-color:#e2e8f0}
+:where(html.light) .undorow .btn.undo{background:#fff7db;border-color:#dcae2a;color:#8a6206}
+:where(html.light) .undorow span{color:#5c6c7e}
+
 /* ===== v29: 정답 보기 뒤 스스로 채점 ===== */
 .selfgrade{margin:10px 0 2px;border:1px solid #2f4055;border-radius:13px;padding:10px 11px 11px;background:#101a26}
 .selfgrade .sgl{font-size:11.5px;font-weight:700;color:#9dbce0;line-height:1.55;word-break:keep-all}
@@ -2243,7 +2253,7 @@ function viewHome(){
   </div>
   ${songHTML('home')}
   <div class="foot">학습 기록은 이 기기에 자동 저장됩니다</div>
-  <div class="ver">버전 : 261203.v30</div>`;
+  <div class="ver">버전 : 261203.v31</div>`;
 }
 function last10(){
   const out=[]; const names=['일','월','화','수','목','금','토'];
@@ -2753,22 +2763,79 @@ function solveRoundOf(p){
   const m=/^(\d+)\s*회/.exec(String((p&&p.src)||''));
   return m?Number(m[1]):0;
 }
-function partDelHTML(){
-  const m=S.mode, nm=modeName(m), conf=ui.solve.del;
-  if(conf==='general'||conf==='closing'){
-    const n=Object.keys(S.rec[conf]||{}).length;
-    return `<div class="delconf">
-      <div class="dc"><b>${esc(modeName(conf))}</b> 풀이 기록 <b>${n}문제</b>를 지울까요?<br>정답·오답 색과 오답 목록만 사라지고 ⭐·📝 메모는 그대로 남아요.</div>
-      <div class="btnrow">
-        <button class="btn del sm" data-act="clear-mode-go" data-mode="${esc(conf)}">${n?'기록 지우기':'지울 기록이 없어요'}</button>
-        <button class="btn ghost sm" data-act="clear-mode-cancel">취소</button>
-      </div>
-    </div>`;
+/* ===== v31: 파트마다 1줄 3버튼 — 전체푼거삭제 · 전체오답삭제 · 별표오답삭제 + ↩ 되돌리기(1회) =====
+   지우는 것은 그 파트의 풀이 기록(rec)뿐이고 ⭐·📝 메모는 그대로 둔다.
+   삭제 직전 상태를 한 번만 담아 두었다가 ↩ 되돌리기로 그대로 되살린다. */
+const PART_LABEL={general:'일반분개', closing:'결산분개', th:'필기 기출', vou:'매입매출전표', ledg:'장부조회'};
+function partStore(part){
+  if(part==='general'||part==='closing'){
+    if(!S.rec[part]) S.rec[part]={};
+    return {rec:S.rec[part], save:save, starOf:function(k){ return !!(S.fav&&S.fav[favKey(part,Number(k))]); }};
   }
-  return `<div class="partdel">
-    <button class="btn ghost del sm" data-act="clear-mode" data-mode="general" ${Object.keys(S.rec.general||{}).length?'':'disabled'}>🧹 일반분개만 기록 삭제 (${Object.keys(S.rec.general||{}).length})</button>
-    <button class="btn ghost del sm" data-act="clear-mode" data-mode="closing" ${Object.keys(S.rec.closing||{}).length?'':'disabled'}>🧹 결산분개만 기록 삭제 (${Object.keys(S.rec.closing||{}).length})</button>
-  </div>`;
+  if(part==='th') return {rec:TH.rec, save:saveTH, starOf:function(k){ return !!(TH.star&&TH.star[k]); }};
+  if(part==='vou') return {rec:VQ.rec, save:saveVQ, starOf:function(k){ return !!(VQ.star&&VQ.star[k]); }};
+  return {rec:LQ.rec, save:saveLQ, starOf:function(k){ return !!(LQ.star&&LQ.star[k]); }};
+}
+function partWrongKeys(part){
+  const st=partStore(part);
+  return Object.keys(st.rec).filter(function(k){ const r=st.rec[k]; return !(r&&r.ok); });
+}
+function partStarWrongKeys(part){
+  const st=partStore(part);
+  return Object.keys(st.rec).filter(function(k){ const r=st.rec[k]; return !(r&&r.ok) && st.starOf(k); });
+}
+function partDelBar(part){
+  const st=partStore(part);
+  const n=Object.keys(st.rec).length, w=partWrongKeys(part).length, sw=partStarWrongKeys(part).length;
+  const u=(ui.delUndo&&ui.delUndo.part===part)?ui.delUndo:null;
+  return `<div class="partdel3">
+    <button class="btn ghost del p3" data-act="part-del" data-part="${part}" data-kind="all" ${n?'':'disabled'}>전체푼거삭제</button>
+    <button class="btn ghost del p3" data-act="part-del" data-part="${part}" data-kind="wrong" ${w?'':'disabled'}>전체오답삭제</button>
+    <button class="btn ghost del p3" data-act="part-del" data-part="${part}" data-kind="starwrong" ${sw?'':'disabled'}>별표오답삭제</button>
+  </div>${u?`<div class="undorow"><button class="btn undo" data-act="part-undo" data-part="${part}">↩ 되돌리기</button><span>${esc(u.label)} 기록 ${u.n}개를 지웠어요 · 누르면 그대로 되살아나요</span></div>`:''}`;
+}
+function partDelClear(part){
+  if(part==='general'||part==='closing'){ Q=null; }
+  else if(part==='th'){ ui.th.grid=true; ui.th.sel=null; ui.th.reveal=false; ui.th.hint=false; }
+  else if(part==='vou'){ vouClear(); }
+  else { ui.ledg.sel=null; ui.ledg.reveal=false; ui.ledg.hint=false; }
+}
+function partDelRun(part,kind){
+  const st=partStore(part);
+  const keys=Object.keys(st.rec);
+  if(!keys.length){ toast('지울 풀이 기록이 없어요'); return; }
+  const before={};
+  keys.forEach(function(k){ before[k]=JSON.parse(JSON.stringify(st.rec[k])); });
+  let n=0;
+  keys.forEach(function(k){
+    const r=st.rec[k];
+    if(kind==='all'){ delete st.rec[k]; n++; return; }
+    if(r&&r.ok) return;                       /* 맞힌 기록은 오답삭제·별표오답삭제에서 그대로 */
+    if(kind==='starwrong' && !st.starOf(k)) return;
+    delete st.rec[k]; n++;
+  });
+  if(!n){ toast(kind==='starwrong'?'⭐ 켠 문제에 오답 기록이 없어요':'지울 오답 기록이 없어요'); return; }
+  if((part==='general'||part==='closing') && S.last) S.last[part]=0;
+  ui.delUndo={part:part, kind:kind, rec:before, n:n, at:Date.now(),
+    label:PART_LABEL[part]+(kind==='all'?' 전체푼거':(kind==='wrong'?' 전체오답':' 별표오답'))};
+  bulkSave(st.save);   /* 지운 기록이 다른 탭·localStorage 병합으로 되살아나지 않게 */
+  partDelClear(part);
+  render();
+  toast(PART_LABEL[part]+' 기록 '+n+'개를 지웠어요 · ⭐·📝 메모는 그대로예요');
+}
+function partUndoRun(part){
+  const u=ui.delUndo;
+  if(!u||u.part!==part){ toast('되돌릴 삭제 기록이 없어요'); return; }
+  const st=partStore(part);
+  Object.keys(st.rec).forEach(function(k){ delete st.rec[k]; });
+  Object.keys(u.rec).forEach(function(k){ st.rec[k]=u.rec[k]; });
+  const n=u.n; ui.delUndo=null;
+  bulkSave(st.save);
+  render();
+  toast(n+'개 기록을 되돌렸어요');
+}
+function partDelHTML(){
+  return partDelBar(S.mode==='closing'?'closing':'general');
 }
 function solveGroups(){
   const m=S.mode, list=DATA[m];
@@ -4025,6 +4092,7 @@ function thGridHTML(){
         <span>색 없는 번호는 아직 안 푼 문제</span>
       </div>`:''}
     </div>
+    ${partDelBar('th')}
     ${statLine(st)}
     <div class="foot">번호를 누르면 그 문제부터 이어서 풀려요 · 길게 누르거나(PC는 오른쪽 클릭) ⭐를 켜고 끌 수 있어요<br>분류를 바꾸면 번호표가 유형별·난이도별·회차별로 다시 묶여요</div>`;
 }
@@ -4847,7 +4915,7 @@ function vouGridGroups(){
 }
 function vouGridHTML(){
   const v=ui.vou, o=vouBuild(), st=vouStats(), gs=vouGridGroups();
-  if(!o.length) return `<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
+  if(!o.length) return `<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+partDelBar('vou')+statLine(st);
   return `${v.cls==='round'?roundBarHTML('vou'):''}<div class="btnrow" style="margin-bottom:9px">
       <button class="btn" data-act="vou-go">${st.done>=st.n?'처음부터 다시 풀기':'이어서 풀기'}</button>
     </div>
@@ -4859,6 +4927,7 @@ function vouGridHTML(){
         <span>색 없는 번호는 아직 안 푼 문제</span>
       </div>
     </div>
+    ${partDelBar('vou')}
     ${statLine(st)}
     <div class="foot">번호를 누르면 그 전표 문제가 열려요 · 길게 누르거나(PC는 오른쪽 클릭) ⭐를 켜고 끌 수 있어요<br>분류를 바꾸면 유형별·난이도별·회차별로 다시 묶여요 · ⭐·📝 배지도 함께 보여요</div>`;
 }
@@ -5060,7 +5129,7 @@ function ledgBoard(it,graded,picked){
 function ledgCellSub(it){ return it.diff==='쉬움'?'기본':it.diff==='보통'?'중급':it.diff==='도전'?'심화':(it.diff||'장부'); }
 function ledgGridHTML(){
   const l=ui.ledg, o=ledgBuild(), st=ledgStats();
-  if(!o.length) return `<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+statLine(st);
+  if(!o.length) return `<div class="card" style="text-align:center;color:var(--dim2);font-size:12.5px">이 조건에 맞는 문제가 없어요. 필터를 풀어 보세요.</div>`+partDelBar('ledg')+statLine(st);
   /* v28: 바로 앞 묶음만 비교하면 회차 순서 때문에 같은 장부가 매번 새 묶음이 된다(84문제 → 78묶음).
      장부별로 map 에 모은 뒤 LEDGCATS 순서로 꺼내 6묶음으로 보여 준다. */
   const map={}, gs=[];
@@ -5088,6 +5157,7 @@ function ledgGridHTML(){
         <span>색 없는 번호는 아직 안 푼 문제</span>
       </div>
     </div>
+    ${partDelBar('ledg')}
     ${statLine(st)}
     <div class="foot">번호를 누르면 그 장부 문제가 열려요 · 문제 화면에서 <b>‹ 번호표</b>를 누르면 여기로 돌아와요<br>같은 장부 묶음끼리 모아 두었어요</div>`;
 }
@@ -5423,7 +5493,45 @@ const SONGS=[
     '[Outro]',
     '열세 쌍, 헷갈릴 일 끝! 전산회계 일급, 합격이다!'
   ]},
-  {id:'bakery', title:'회계가 빵집이라면', chip:'빵집', file:'./audio/bakery-terms.mp3', len:132, lyr:[]},
+  {id:'bakery', title:'회계가 빵집이라면', chip:'빵집', file:'./audio/bakery-terms.mp3', len:132, lyr:[
+      '[Verse 1 – 빵 팔고 남긴 돈]',
+      '매출액은 손님에게 빵 팔아 받은 돈',
+      '매출원가는 팔려 나간 빵 떼어온 원래 값',
+      '손님 돈에서 떼어온 값 빼면 남는 마진 매출총이익',
+      '빵 팔고 외상한 건 상품이니까 외상매출금',
+      '중고 오븐 팔고 아직 못 받은 돈은 미수금',
+      '[Verse 2 – 먼저 준 돈과 맡아둔 돈]',
+      '밀가루 사려고 계약금 먼저 준 건 선급금',
+      '보험료 일 년 치 기간 비용 미리 낸 건 선급비용',
+      '알바생 월급 줄 때 세금 떼서 맡아둔 돈 예수금',
+      '통장에 찍혔는데 출처 모르는 돈은 가수금',
+      '[Verse 3 – 빵집 주방의 두 가지 원가]',
+      '기본원가는 밀가루와 제빵사의 뼈대 원가',
+      '가공원가는 제빵사와 오븐 가스비 변신 원가',
+      '직접노무비 제빵사는 둘 다 들어가는 양다리',
+      '빵 많이 구울수록 더 나오는 가스비 변동간접비',
+      '빵을 안 구워도 매달 똑같은 월세 고정간접비',
+      '가스비와 월세를 영수증에 합치면 총제조간접원가',
+      '[Verse 4 – 총제조원가와 제품제조원가]',
+      '당기총제조원가 오늘 주방에 새로 쏟아부은 돈',
+      '당기제품제조원가 오늘 완성되어 진열대로 나간 빵',
+      '어제 남은 덜 익은 빵에 오늘 투입한 돈 더하고',
+      '오늘 밤 아직 덜 구워진 기말 빵을 쏙 빼면',
+      '오늘 다 구워져 완성된 당기제품제조원가',
+      '[Verse 5 – 탄 빵과 가스비 고지서]',
+      '어쩔 수 없이 조금 탄 빵은 원가에 얹는 정상공손',
+      '실수로 몽땅 태워먹은 빵은 잡손실 비정상공손',
+      '예상 가스비를 실제보다 적게 잡으면 부족한 과소배부',
+      '예상 가스비를 실제보다 많이 잡으면 넘쳐난 과대배부',
+      '과소배부는 원가에 더해주고 과대배부는 원가에서 빼줘',
+      '[Chorus – 시험장에서 안 헷갈려]',
+      '총제조원가는 주방에 투입한 돈',
+      '제품제조원가는 완성된 빵의 몸값',
+      '상품 외상은 외상매출금 기계 외상은 미수금',
+      '가스비는 변동 월세는 고정 합치면 총간접비',
+      '빵집 주방 머릿속에 떠올리면 헷갈릴 게 없네',
+      '단어 뜻 완벽하게 잡고 전산회계 합격하자!'
+    ]},
   {id:'d2', title:'시험이 낼모레 정리', chip:'낼모레', file:'./audio/d2-mistakes.mp3', len:152, lyr:[
     '[Intro] 헷갈리는 오답들, 한 번에 끝!',
     '[Verse 1 · 매입매출전표]',
@@ -5464,11 +5572,215 @@ const SONGS=[
     '거래처원장 조회할 때, 외상매입금이 얼마야? 하면 대변이야!',
     '외상매입금은 줄 돈이고, 빚은 오른쪽이니까!'
   ]},
-  {id:'closing', title:'결산 무조건 왼쪽오른쪽', chip:'왼쪽오른쪽', file:'./audio/closing-song.mp3', len:99, lyr:[]},
-  {id:'cost1', title:'원가회계 ① 개념', chip:'원가①', file:'./audio/cost1.mp3', len:177, lyr:[]},
-  {id:'cost2', title:'원가회계 ②', chip:'원가②', file:'./audio/cost2.mp3', len:149, lyr:[]},
-  {id:'vat1', title:'부가세 ①', chip:'부가세①', file:'./audio/vat1.mp3', len:170, lyr:[]},
-  {id:'vat2', title:'부가세 ②', chip:'부가세②', file:'./audio/vat2.mp3', len:149, lyr:[]}
+  {id:'closing', title:'결산 무조건 왼쪽오른쪽', chip:'왼쪽오른쪽', file:'./audio/closing-song.mp3', len:99, lyr:[
+      '[Verse 1 - 소모품·보험료·임대료]',
+      '자산 소모품은 쓴 돈! 왼쪽 소모품비, 오른쪽 소모품!',
+      '비용 소모품비는 남은 돈! 왼쪽 소모품, 오른쪽 소모품비!',
+      '비용 보험료는 내년 치! 왼쪽 선급비용, 오른쪽 보험료!',
+      '수익 임대료도 내년 치! 왼쪽 임대료, 오른쪽 선수수익!',
+      '[Chorus - 외화·유동성]',
+      '결산엔 무조건 환산, 평가 글자!',
+      '손해면! 왼쪽 외화환산손실, 오른쪽 매출·차입금!',
+      '이득면! 왼쪽 매출·차입금, 오른쪽 외화환산이익!',
+      '만기 도래면! 왼쪽 장기차입금, 오른쪽 유동성장기부채!',
+      '[Verse 2 - 현금과부족·부가세]',
+      '현금과 부족은 시산표 확인!',
+      '모자라면! 왼쪽 잡손실, 오른쪽 현금과부족!',
+      '남았으면! 왼쪽 현금과부족, 오른쪽 잡이익!',
+      '부가세 정리는! 왼쪽 예수금, 오른쪽 대급금!',
+      '낼 돈은! 오른쪽 미지급세금!',
+      '받을 돈은! 왼쪽 미수금!',
+      '[Outro]',
+      '무조건 왼쪽 먼저, 오른쪽 나중, 결산 분개 끝!'
+    ]},
+  {id:'cost1', title:'원가회계 ① 개념', chip:'원가①', file:'./audio/cost1.mp3', len:177, lyr:[
+      '[Verse 1 - 원가 흐름과 T계정]',
+      '원가의 3요소는, 직접재료비, 직접노무비, 제조간접비!',
+      '당기총제조원가는 이 셋을 모두 더한 것!',
+      '재고자산 원가 흐름은 원리 하나!',
+      '기초 더하기, 이번 달 새로 넣은 것, 빼기 기말은, 나간 것!',
+      '원재료는 기초 더하기 매입, 빼기 기말은 투입 원재료!',
+      '재공품은 기초 더하기 총제조원가, 빼기 기말은 제품제조원가!',
+      '제품은 기초 더하기 제품제조원가, 빼기 기말은 매출원가!',
+      '[Chorus - 제조원가명세서와 원가개념]',
+      '제조원가명세서는 재료비부터 재공품까지!',
+      '기초제품, 기말제품, 매출원가는 절대 없다!',
+      '직접원가는 직접 추적! 간접원가는 공통이라 배분!',
+      '기회원가는 포기한 것 중 최대 가치!',
+      '매몰원가는 이미 쓴 옛날 돈, 의사결정 무시!',
+      '[Verse 2 - 보조부문 배분법]',
+      '공통원가 배분 공식, 각 배분 기준 나누기 기준 합!',
+      '배분할 총액 곱하면 배부 금액 나온다!',
+      '직접배분법은 보조부문끼리 무시, 가장 간단!',
+      '단계배분법은 순서 정해 차례대로!',
+      '먼저 배분한 부문은, 나중 부문한테 안 받아!',
+      '상호배분법은 서로 주고받는 용역 전부 반영, 가장 정확!',
+      '[Verse 3 - 예정배부와 배부차이]',
+      '예정배부율은, 예정 제조간접비 나누기 예정 배부기준!',
+      '예정배부액은, 예정배부율 곱하기 실제 배부기준!',
+      '배부차이는 실제 발생액 빼기 예정배부액!',
+      '실제발생액 크면 과소배부!',
+      '예정배부액 크면 과대배부!',
+      '매출원가로 전액 조정하면, 과소는 더하고!',
+      '매출원가로 전액 조정하면, 과대는 빼고!',
+      '[Final Chorus - 핵심 반복]',
+      '제조원가명세서는 재료비부터 재공품까지!',
+      '기초제품, 기말제품, 매출원가는 절대 없다!',
+      '당기총제조원가, 세 가지 원가를 더해!',
+      '기초재공품 더하고, 기말재공품 빼면!',
+      '당기제품제조원가!',
+      '당기제품제조원가에, 기초제품 더하고, 기말제품 빼면!',
+      '매출원가가 나온다!',
+      '기회원가는 최대 가치, 매몰원가는 무시!',
+      '직접배분, 단계배분, 상호배분!',
+      '과소는 더하고, 과대는 빼고!',
+      '원가회계 핵심 개념, 이제는 잊지 말자! 끝!'
+    ]},
+  {id:'cost2', title:'원가회계 ②', chip:'원가②', file:'./audio/cost2.mp3', len:149, lyr:[
+      '[Verse 1 - 고정비와 변동비]',
+      '고정비는, 많이 만들어도 총액은 똑같다!',
+      '대신 한 개당 원가는 점점 내려간다! 반비례!',
+      '변동비는, 많이 만들수록 총액이 올라간다!',
+      '대신 한 개당 원가는 항상 똑같다! 일정!',
+      '준변동비는 기본요금 더하기 사용료!',
+      '준고정비는 구간마다 계단 모양!',
+      '[Chorus - 개별원가 vs 종합원가]',
+      '개별원가는 다품종 소량 주문 생산!',
+      '제품마다 원가 추적, 간접비는 배부!',
+      '정확한 원가 계산, 개별원가의 장점!',
+      '종합원가는 소품종 대량 연속 생산!',
+      '완성품 환산량이 핵심, 대량생산에 적합!',
+      '[Verse 2 - 완성품환산량과 공손품]',
+      '재료가 공정 초기에 전량 투입되면!',
+      '기말 재료비 완성도는 백 퍼센트!',
+      '가공비 완성도는 따로 계산해!',
+      '기말재공품 개수 곱하기 가공비 진행률!',
+      '평균법은 완성품 수량 더하기 기말 환산량!',
+      '기초재공품 원가와 당기 원가 함께 평균!',
+      '선입선출법은 당기 작업량만 계산!',
+      '완성품 수량 더하기 기말 환산량!',
+      '거기서 기초재공품 환산량 빼기!',
+      '정상공손은 제품 원가에 포함!',
+      '비정상공손은 당기 비용으로 처리!',
+      '[Verse 3 - 완성품환산량 공식]',
+      '평균법 단위당 원가는!',
+      '기초재공품 원가 더하기 당기발생원가!',
+      '나누기 완성품 환산량!',
+      '선입선출법 단위당 원가는!',
+      '당기발생원가 나누기 당기 환산량!',
+      '재료비와 가공비는 각각 따로!',
+      '각각의 원가 나누기 각각의 환산량!',
+      '[Verse 4 - 제조간접비 배부]',
+      '예정 제조간접비 나누기 예정 배부기준!',
+      '이것이 바로 예정배부율!',
+      '예정배부율 곱하기 실제 배부기준!',
+      '예정배부액이 나온다!',
+      '실제 제조간접비 나누기 실제 배부기준!',
+      '실제배부율 계산할 때 사용하는 공식!',
+      '[Final Chorus - 반복]',
+      '고정비는 총액 일정, 개당 원가 감소!',
+      '변동비는 총액 증가, 개당 원가 일정!',
+      '개별원가는 다품종 소량, 간접비 배부!',
+      '종합원가는 소품종 대량, 완성품 환산량!',
+      '평균법은 기초원가 함께 평균!',
+      '선입선출법은 당기 원가만 계산!',
+      '정상공손은 제품 원가!',
+      '비정상공손은 당기 비용!',
+      '원가회계 핵심 개념, 이제는 잊지 말자! 끝!'
+    ]},
+  {id:'vat1', title:'부가세 ①', chip:'부가세①', file:'./audio/vat1.mp3', len:170, lyr:[
+      '[Verse 1 - 특징과 재화의 공급]',
+      '우리나라 부가세는, 전단계 세액공제법, 간접세!',
+      '사업상 증여, 개인적 공급, 폐업 시 잔존재화!',
+      '면세전용도 간주공급! 재화의 공급 맞다!',
+      '담보 제공, 조세 물납, 사업 포괄양도는',
+      '재화의 공급 아니다! 과세하지 않는다!',
+      '[Chorus - 면세 vs 영세 함정]',
+      '생수는 과세! 수돗물은 면세!',
+      '토지 팔 땐 면세! 건물 없는 토지 임대는 과세!',
+      '국민주택 규모 이하 분양은 면세!',
+      '주택 임대는 크기 상관없이 면세!',
+      '미가공 식료품은 면세! 가공식품은 과세!',
+      '영세율은 완전면세! 매출세액 영, 매입세액 공제 환급 가능!',
+      '면세는 불완전면세! 매입세액 공제 불가!',
+      '[Verse 2 - 공급시기와 사업장]',
+      '일반 재화는, 인도되거나 이용 가능할 때!',
+      '장기할부, 완성도기준, 중간지급 조건부는',
+      '대가의 각 부분을 받기로 한 때!',
+      '무인자판기는 현금을 인출할 때!',
+      '상품권은 실제 재화나 용역을 공급할 때!',
+      '주사업장 총괄납부는 납부만 본점!',
+      '신고와 세금계산서는 각 사업장!',
+      '사업자 단위 과세는 신고와 납부를 본점에서!',
+      '세금계산서도 사업자 단위로 발급한다!',
+      '사업자 등록은 사업개시일부터 20일 이내!',
+      '일반과세자 1기는 1월부터 6월!',
+      '2기는 7월부터 12월!',
+      '1기 확정신고 7월 25일!',
+      '2기 확정신고 다음 해 1월 25일!',
+      '[Verse 3 - 세율과 납부세액]',
+      '일반세율은 십 퍼센트! 영세율은 영 퍼센트!',
+      '부가세 포함 금액, 일 점 일로 나누면 공급가액!',
+      '공급가액 곱하기 십 퍼센트, 매출세액!',
+      '매출세액 빼기 공제 매입세액, 납부세액!',
+      '[Final Chorus - 반복]',
+      '생수는 과세! 수돗물은 면세!',
+      '토지 팔 땐 면세! 주택 임대는 크기 상관없이 면세!',
+      '영세율은 완전면세, 매입세액 공제 환급 가능!',
+      '면세는 불완전면세, 매입세액 공제 불가!',
+      '일반세율 십 퍼센트! 영세율 영 퍼센트! 끝!'
+    ]},
+  {id:'vat2', title:'부가세 ②', chip:'부가세②', file:'./audio/vat2.mp3', len:149, lyr:[
+      '[Verse 1 - 과세표준]',
+      '과세표준에서 빼는 것!',
+      '에누리, 환입, 도달 전 파손!',
+      '공급과 직접 관련 없는 국고보조금!',
+      '연체이자, 조기결제 할인도 제외!',
+      '과세표준에 포함하는 것!',
+      '공급대가에 포함되는 모든 대가!',
+      '판매장려금은 공급가액에서 빼지 않는다!',
+      '할부이자, 운송비, 포장비, 하역비!',
+      '공급대가에 해당하면 포함한다!',
+      '봉사료는 구분해서 받아 종업원에게 지급하면 제외!',
+      '국고보조금은 공급과 직접 관련 있는지 확인!',
+      '[Chorus - 세금계산서와 발급 면제]',
+      '간주임대료, 폐업 시 잔존재화, 사업상 증여는',
+      '세금계산서 발급 의무 없다!',
+      '직수출은 영세율 세금계산서 발급 면제!',
+      '소매업, 택시, 미용업은 법정 발급 예외 확인!',
+      '내국신용장, 구매확인서 영세율!',
+      '요건을 갖추면 영세율 세금계산서 발급한다!',
+      '[Verse 2 - 매입세액 불공제 6가지]',
+      '불공제 여섯 가지 기억하자!',
+      '세금계산서 없거나 필요적 기재사항 부실!',
+      '매입처별 합계표 미제출, 부실 기재!',
+      '사업과 직접 관련 없는 지출!',
+      '개별소비세 대상 승용차 구입, 임차, 유지!',
+      '접대비 관련 매입세액!',
+      '면세사업 관련 매입세액!',
+      '토지 관련 매입세액!',
+      '운수업, 자동차 관련 업종의 법정 예외!',
+      '사업에 직접 사용하는 경우는 따로 확인!',
+      '[Verse 3 - 실기 전표 연결]',
+      '세금계산서 매입, 불공제 사유 확인!',
+      '매입매출전표 54번 불공!',
+      '과세 매입은 거래 유형에 맞게 입력!',
+      '51번은 과세 매입 유형 기억하자!',
+      '카드와 현금영수증 매입은 증빙 확인!',
+      '세금계산서 매입과 전표 구분!',
+      '불공제라고 모두 54번은 아니다!',
+      '거래와 증빙에 맞게 전표 선택!',
+      '전자세금계산서 발급 기한!',
+      '원칙적으로 공급시기에 발급!',
+      '월합계 등 특례는 다음 달 10일까지!',
+      '[Final Chorus - 반복]',
+      '에누리, 환입, 도달 전 파손은 제외!',
+      '공급과 무관한 보조금, 연체이자도 제외!',
+      '사업 무관, 승용차, 접대비, 면세사업!',
+      '토지 관련 매입세액 불공제!',
+      '내국신용장, 구매확인서 영세율!',
+      '불공제 여섯 가지 기억하자! 끝!'
+    ]}
 ];
 /* v29: 재생 모드 — 한곡듣기(one) · 한곡반복(oneLoop) · 전체듣기(all) · 전체반복(allLoop) */
 const SONG_MODES=[['one','한곡듣기'],['oneLoop','한곡반복'],['all','전체듣기'],['allLoop','전체반복']];
@@ -5891,16 +6203,8 @@ document.addEventListener('click',e=>{
   if(act==='ledg-bar'){ const v=el.dataset.v; ui.ledg.chipOpen=(ui.ledg.chipOpen===v)?null:v; render(); return; }
   if(act==='ledg-answer'){ ui.ledg.reveal=true; render(); toCard('.thq'); return; }
   if(act==='solve-view'){ ui.solve.view=el.dataset.v; ui.solve.del=null; render(); return; }
-  if(act==='clear-mode'){ ui.solve.del=el.dataset.mode||null; render(); return; }
-  if(act==='clear-mode-cancel'){ ui.solve.del=null; render(); return; }
-  if(act==='clear-mode-go'){
-    const m=el.dataset.mode, n=Object.keys(S.rec[m]||{}).length;
-    if(!n){ ui.solve.del=null; render(); toast('지울 풀이 기록이 없어요'); return; }
-    S.rec[m]={}; if(S.last) S.last[m]=0;
-    bulkSave(save);   /* 지운 기록이 다른 탭·localStorage 병합으로 되살아나지 않게 */
-    Q=null; ui.solve.del=null; render();
-    toast(modeName(m)+' 풀이 기록 '+n+'문제를 지웠어요 · ⭐·메모는 그대로예요'); return;
-  }
+  if(act==='part-del'){ partDelRun(el.dataset.part, el.dataset.kind); return; }
+  if(act==='part-undo'){ partUndoRun(el.dataset.part); return; }
   if(act==='solve-group'){ const k=el.dataset.g, gs=solveGroups(), g=gs.filter(x=>x.key===k)[0]; if(!g||!g.items.length){ toast('이 뭸음에 문제가 없어요'); return; } openQuiz(S.mode, g.items[0], g.items.slice(), 0, g.label); return; }
   if(act==='solve-exp'){ if(!Q) return; Q.open=!Q.open; render(); if(Q.open) toCard('.ttl'); return; }
   if(act==='reveal'){ if(!Q) return; Q.reveal=true; Q.graded=false; Q.res=null; render(); toCard('.qcard'); return; }
@@ -6227,9 +6531,9 @@ document.addEventListener('click',e=>{
   if(act==='sq-next'){ sqNext(); return; }
   if(act==='memo-open'){ memoOpenRow(el.dataset.jump||''); return; }
   if(act==='export'){
-    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},bm:S.bm||[],bmDel:S.bmDel||{},basics:S.basics||'learn',examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v30',
+    const dump={rec:S.rec,days:S.days,last:S.last,mode:S.mode,fav:S.fav,favAt:S.favAt||{},memo:S.memo||{},memoAt:S.memoAt||{},bm:S.bm||[],bmDel:S.bmDel||{},basics:S.basics||'learn',examDate:S.examDate,vow:S.vow,v6:1,v7:1,ver:'v31',
       th:TH,ck:CK,note:NOTE,ac:AC,vq:VQ,lq:LQ,tq:TQ,sq:{best:SQBEST,star:SQSTAR,rec:SQREC},pr:{rec:PR.rec,right:PR.right,tries:PR.tries,star:PR.star},
-      exportedAt:new Date().toISOString(),build:'v30-2026-12-03'};
+      exportedAt:new Date().toISOString(),build:'v31-2026-12-03'};
     const blob=new Blob([JSON.stringify(dump,null,1)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='전산회계-학습기록-'+todayKey()+'.json'; a.click(); URL.revokeObjectURL(a.href);
