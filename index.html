@@ -2408,14 +2408,19 @@ function e129ExOpen(part, ref){
   if(part === 'vou'){
     const q = e129Refs('vou'), v = ui.vou;
     v.e129Q = q; v.filter = '전체'; v.diff = '전체'; v.cls = 'diff'; v.view = 'quiz'; v.grid = false; v.chipOpen = null;
-    v.idx = Math.max(0, q.indexOf(i));
+    v.order = [];            /* 세트로 새로 묶는다 */
+    vouBuild(true);
+    v.idx = Math.max(0, q.indexOf(i));   /* 누른 칸의 문항부터 */
     vouClear();
     ui.exec.sub = 'vou'; ui.tab = 'exec'; render(); window.scrollTo({top:0}); return;
   }
   if(part === 'ledg'){
     const q = e129Refs('ledg'), l = ui.ledg;
     l.e129Q = q; l.cat = '전체'; l.filter = '전체'; l.diff = '전체'; l.grid = false; l.chipOpen = null;
-    l.idx = Math.max(0, q.indexOf(i)); l.sel = null; l.hint = false; l.reveal = false;
+    l.order = [];            /* 세트로 새로 묶는다 */
+    ledgBuild(true);
+    l.idx = Math.max(0, q.indexOf(i));   /* 누른 칸의 문항부터 */
+    l.sel = null; l.hint = false; l.reveal = false;
     ui.exec.sub = 'ledg'; ui.tab = 'exec'; render(); window.scrollTo({top:0}); return;
   }
   const q = e129Refs(part).map(function(x){ return {m:part, i:x}; });
