@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v37 390px 확인용</title>
+<style>
+  html,body{margin:0;background:#0a0f16;color:#93a4b7;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif}
+  .wrap{display:flex;gap:18px;align-items:flex-start;padding:14px}
+  .phone{width:390px;height:844px;border:0;border-radius:18px;overflow:hidden;background:#0d131a;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .note{font-size:12px;line-height:1.7}
+  .note b{color:#dbe7f4}
+</style></head>
+<body>
+<div class="wrap">
+  <iframe class="phone" id="f" src="./preview-v37-app.html" title="전산회계 1급 문제집 v37 390px 미리보기"></iframe>
+  <div class="note"><b>v37 390×844 실화면 확인용</b><br>해시로 화면을 고릅니다 —
+    <code>#vou126-2</code> · <code>#th125-3</code> · <code>#gen109-4</code><br>확인 뒤 이 파일은 지웁니다.</div>
+</div>
+<script>
+  var m=(location.hash||'').slice(1);
+  if(m) document.getElementById('f').src='./preview-v37-app.html#'+m;
+</script>
+</body></html>
