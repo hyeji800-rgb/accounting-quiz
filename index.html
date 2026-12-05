@@ -1591,6 +1591,16 @@ html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
 .e130head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 0 8px}.e130head b{font-size:13.5px;letter-spacing:-.02em}.e130head span{font-size:10.5px;color:#8fa0b3;font-weight:800;white-space:nowrap}
 :where(html.light) .e130head span{color:#5c6c7e}
 .e130note{font-size:11.5px;line-height:1.6;color:#8fa0b3;font-weight:700;margin:0 0 4px}
+.celltag{position:absolute;bottom:0;left:1px;font-size:8px;line-height:1;pointer-events:none}
+.e130whybtn{margin:8px 0 2px}
+.e130why{padding:8px 12px 10px}
+.e130wrow{display:flex;gap:6px;align-items:flex-start;padding:5px 0;border-top:1px dashed #24303f;font-size:11.5px;line-height:1.5}
+.e130wrow:first-child{border-top:0}
+.e130wrow b{flex:none;font-size:11px;width:12px;text-align:center}
+.e130wmeta{flex:none;color:#8fa0b3;font-weight:800;white-space:nowrap;font-size:11px}
+.e130wtx{flex:1;min-width:0;color:var(--txt);word-break:keep-all}
+:where(html.light) .e130wrow{border-top-color:#e9eef5}
+:where(html.light) .e130wmeta{color:#5c6c7e}
 .e130note b{color:#cfe0f2}
 :where(html.light) .e130note{color:#5c6c7e}
 :where(html.light) .e130note b{color:#12202e}
@@ -1883,7 +1893,7 @@ function migrateV38(){
   }catch(e){ return false; }
 }
 /* ===== v38 보정(MIG_V38_MEMO): 101~112회를 지우면서 가리킬 문항이 없어진 📝 메모를 정리한다.
-   · 이미 S.v38=1 이 찍힌 기기에서도 한 번 돌아야 해서 v38 과 따로 S.v38m 으로 표시한다.
+   · 이미 S.v38=1 이 찍힌 기기에서도 남지 않게, 앱을 열 때마다 확인해 지운다(S.v38m 은 정리를 한 번이라도 돌렸다는 표시).
    · 필기 TH.memo — 101~112회 id(101-2 등)와 앱에 없는 id
    · 매입매출 VQ.memo · 장부조회 LQ.memo — 앱에 없는 id
    · 분개 S.memo — 이제 없는 번호(일반 102 이상 · 결산 53 이상 · 오류수정 10 이상)
@@ -1920,10 +1930,9 @@ function purgeV38Memos(){
 }
 function migrateV38Memo(){
   try{
-    if(S.v38m===1) return false;
-    purgeV38Memos();
-    S.v38m=1; bulkSave(save);
-    return true;
+    const n=purgeV38Memos();   /* 매번 돌아도 지울 것이 없으면 아무것도 하지 않는다(가리킬 문항이 없는 메모만 지움) */
+    if(S.v38m!==1){ S.v38m=1; bulkSave(save); }
+    return n>0;
   }catch(e){ return false; }
 }
 function migrateV33(){
@@ -2391,7 +2400,7 @@ function renderTabs(){
    · E130 안의 값은 전부 실제 기출의 인덱스(일반·오류수정·결산) 와 id(필기·매입매출·장부조회)다. 창작 0.
    · 풀이는 기존 화면(필기 기출 · 분개 · 매입매출전표 · 장부조회)을 그대로 열어
      기록(TH · S.rec · VQ · LQ)과 ⭐·📝 메모를 100% 같이 쓴다. */
-const E130 = {"th":{"hot":{"ids":["129-7","129-6","129-5","129-4","128-2","127-8","127-5","127-1","124-8","123-2","115-8","129-2","128-5","127-7","127-2","122-6","121-1","129-8","127-3","126-4","125-3","116-3","128-8","123-6","128-6","128-4","126-7","126-5","129-12","129-11","129-10","129-9","128-12","128-11","128-10","128-9","127-12","127-11","127-10","127-9","125-11","124-11","129-15","129-14","129-13","128-15","128-14","128-13","127-15","127-14","127-13","125-13","122-15","128-7","127-4","120-8","129-3","128-3","127-6","125-6","117-6","129-1","128-1","119-1","116-4"]},"core":{"ids":["129-2","129-5","129-6","129-8","129-11","129-12","129-14","129-15","129-4","129-10","128-1","128-15"]}},"ex":{"all":{"general":[22,37,44,50,74,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101],"vou":[7,20,58,62,80,82,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101],"correction":[6,7,8,9],"closing":[14,21,39,41,42,43,44,45,46,50,51,52],"ledg":[34,36,38,39,40,41,42,43,44,45,46,47,48,49,50]},"core":{"general":[96,97,98,99,100,101,91],"vou":[90,96,97,98,101],"correction":[8,9],"closing":[50,51,52,45],"ledg":[48,49,50]}}};
+const E130 = {"th":{"hot":{"ids":["129-7","129-6","129-5","129-4","128-2","127-8","127-5","127-1","124-8","123-2","115-8","129-2","128-5","127-7","127-2","122-6","121-1","129-8","127-3","126-4","125-3","116-3","128-8","123-6","128-6","128-4","126-7","126-5","129-12","129-11","129-10","129-9","128-12","128-11","128-10","128-9","127-12","127-11","127-10","127-9","125-11","124-11","129-15","129-14","129-13","128-15","128-14","128-13","127-15","127-14","127-13","125-13","122-15","128-7","127-4","120-8","129-3","128-3","127-6","125-6","117-6","129-1","128-1","119-1","116-4"]},"core":{"ids":["129-2","129-9","129-13","129-7","129-3","129-5","129-11","129-15","126-5","128-4","128-8","125-11"]}},"ex":{"all":{"general":[22,37,44,50,74,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101],"vou":[7,20,58,62,80,82,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101],"correction":[6,7,8,9],"closing":[14,21,39,41,42,43,44,45,46,50,51,52],"ledg":[34,36,38,39,40,41,42,43,44,45,46,47,48,49,50]},"core":{"general":[96,97,98,99,100,101,91],"vou":[86,96,97,100,101],"correction":[8,9],"closing":[50,51,52,42],"ledg":[48,49,50]}},"tag":{"theory":{"123-6":"🔄","124-11":"🔄","125-11":"🔄","126-5":"🔄","126-7":"🔄","127-1":"🔥","127-10":"🔥","127-11":"🔥","127-12":"🔥","127-13":"🔥","127-14":"🔥","127-2":"🔥","127-3":"🔥","127-5":"🔥","127-6":"🔥","127-7":"🔥","127-8":"🔥","127-9":"🔥","128-10":"🔥","128-11":"🔥","128-12":"🔥","128-13":"🔥","128-15":"🔥","128-2":"🔥","128-3":"🔥","128-4":"🔄","128-5":"🔥","128-6":"🔄","128-8":"🔄","128-9":"🔥","129-10":"🔥","129-11":"📌","129-12":"📌","129-13":"🔥","129-14":"📌","129-15":"📌","129-2":"📌","129-3":"🔥","129-4":"📌","129-5":"📌","129-6":"🔥","129-7":"🔥","129-8":"🔥","129-9":"🔥"},"general":{"84":"🔄","87":"🔥","88":"🔥","89":"🔥","90":"🔥","91":"🔄","92":"🔄","94":"🔥","95":"🔄","96":"📌","97":"📌","98":"📌","99":"📌","100":"📌","101":"📌"},"closing":{"39":"🔥","41":"🔄","42":"🔄","44":"🔄","45":"🔄","46":"🔥","50":"📌","51":"📌","52":"🔥"},"correction":{"6":"🔥","7":"🔥","8":"📌","9":"📌"},"vou":{"82":"🔄","84":"🔥","86":"🔄","87":"🔥","88":"🔥","89":"🔥","90":"🔥","92":"🔥","94":"🔥","95":"🔥","96":"🔥","97":"🔥","99":"🔥","100":"🔥","101":"📌"},"ledg":{"36":"🔄","38":"🔄","42":"🔥","43":"🔄","44":"🔥","45":"🔄","46":"🔥","47":"🔥","48":"🔥","49":"🔥","50":"🔥"}},"why":{"theory":{"123-6":"로테이션 — 129회에 빠진 무형(17회 중 7회)","124-11":"로테이션 — 129회에 빠진 부문(17회 중 11회)","125-11":"로테이션 — 129회에 빠진 부문(17회 중 11회)","126-5":"로테이션 — 129회에 빠진 유가증권(17회 중 10회)","126-7":"로테이션 — 129회에 빠진 유가증권(17회 중 10회)","127-1":"단골 — 17회 중 16회","127-10":"단골 — 17회 중 12회","127-11":"단골 — 17회 중 13회","127-12":"단골 — 17회 중 17회","127-13":"단골 — 17회 중 13회","127-14":"단골 — 17회 중 17회","127-2":"단골 — 17회 중 10회","127-3":"단골 — 17회 중 8회","127-5":"단골 — 17회 중 16회","127-6":"단골 — 17회 중 14회","127-7":"단골 — 17회 중 10회","127-8":"단골 — 17회 중 9회","127-9":"단골 — 17회 중 17회","128-10":"단골 — 17회 중 17회","128-11":"단골 — 17회 중 17회","128-12":"단골 — 17회 중 12회","128-13":"단골 — 17회 중 17회","128-15":"단골 — 17회 중 13회","128-2":"단골 — 17회 중 9회","128-3":"단골 — 17회 중 14회","128-4":"로테이션 — 129회에 빠진 부채(17회 중 9회)","128-5":"단골 — 17회 중 10회","128-6":"로테이션 — 129회에 빠진 부채(17회 중 9회)","128-8":"로테이션 — 129회에 빠진 무형(17회 중 7회)","128-9":"단골 — 17회 중 13회","129-10":"단골 — 17회 중 12회","129-11":"신유형 — 129회 완성품환산","129-12":"신유형 — 129회 배부차이","129-13":"단골 — 17회 중 17회","129-14":"신유형 — 129회 간주공급","129-15":"신유형 — 129회 가산세","129-2":"신유형 — 129회 감모","129-3":"단골 — 17회 중 14회","129-4":"신유형 — 129회 기업업무추진비","129-5":"신유형 — 129회 질적","129-6":"단골 — 17회 중 9회","129-7":"단골 — 17회 중 16회","129-8":"단골 — 17회 중 8회","129-9":"단골 — 17회 중 17회"},"general":{"84":"로테이션 — 129회에 빠진 현금·예금·수표(17회 중 7회)","87":"단골 — 17회 중 16회","88":"단골 — 17회 중 11회","89":"단골 — 17회 중 7회","90":"단골 — 17회 중 16회","91":"로테이션 — 129회에 빠진 적요 8번(4회)","92":"로테이션 — 129회에 빠진 대손충당금(17회 중 8회)","94":"단골 — 17회 중 11회","95":"로테이션 — 129회에 빠진 비용구분(제·판)(17회 중 10회)","96":"신유형 — 129회 관세","97":"신유형 — 129회 어음","98":"신유형 — 129회 비상장","99":"신유형 — 129회 외환","100":"신유형 — 129회 장기차입금","101":"신유형 — 129회 DC"},"closing":{"39":"단골 — 17회 중 5회","41":"로테이션 — 129회에 빠진 외화환산(17회 중 7회)","42":"로테이션 — 129회에 빠진 선급·선수(17회 중 9회)","44":"로테이션 — 129회에 빠진 미수·미지급(17회 중 7회)","45":"로테이션 — 129회에 빠진 외화환산(17회 중 7회)","46":"단골 — 17회 중 6회","50":"신유형 — 129회 단기매매","51":"신유형 — 129회 선납세금","52":"단골 — 17회 중 5회"},"correction":{"6":"단골 — 17회 중 3회","7":"단골 — 17회 중 3회","8":"신유형 — 129회 카과","9":"신유형 — 129회 자본적"},"vou":{"82":"로테이션 — 129회에 빠진 57.카과(17회 중 10회)","84":"단골 — 17회 중 8회","86":"로테이션 — 129회에 빠진 12.영세(17회 중 8회)","87":"단골 — 17회 중 11회","88":"단골 — 17회 중 8회","89":"단골 — 17회 중 13회","90":"단골 — 17회 중 8회","92":"단골 — 17회 중 11회","94":"단골 — 17회 중 12회","95":"단골 — 17회 중 8회","96":"단골 — 17회 중 11회","97":"단골 — 17회 중 8회","99":"단골 — 17회 중 13회","100":"단골 — 17회 중 8회","101":"신유형 — 129회 개별소비세"},"ledg":{"36":"로테이션 — 129회에 빠진 총계정원장(17회 중 6회)","38":"로테이션 — 129회에 빠진 세금계산서합계표(17회 중 6회)","42":"단골 — 17회 중 11회","43":"로테이션 — 129회에 빠진 일계표(월계표)(17회 중 5회)","44":"단골 — 17회 중 11회","45":"로테이션 — 129회에 빠진 일계표(월계표)(17회 중 5회)","46":"단골 — 17회 중 11회","47":"단골 — 17회 중 11회","48":"단골 — 17회 중 11회","49":"단골 — 17회 중 4회","50":"단골 — 17회 중 11회"}}};
 const E130_EXPARTS = [['general','일반분개'],['vou','매입매출'],['correction','오류수정'],['closing','결산정리'],['ledg','장부조회']];
 const VOUCHMAP = {}; VOUCH.forEach(function(x){ VOUCHMAP[x.id] = x; });
 const LEDGMAP = {}; LEDG.forEach(function(x){ LEDGMAP[x.id] = x; });
@@ -2403,6 +2412,7 @@ function e130St(){
   if(!s.thUnit) s.thUnit = '전체';
   if(!s.exSet || !E130.ex[s.exSet]) s.exSet = 'all';
   if(!s.exPart) s.exPart = '전체';
+  if(s.why === undefined) s.why = false;
   return s;
 }
 function e130SetLabel(k){ return k === 'core' ? '🔥 핵심 대표' : '📚 최빈출 전체'; }
@@ -2669,18 +2679,40 @@ function e130Back(){
 function e130BannerHTML(name){
   return `<div class="e130banner"><b>🎯 130회 대비 · ${esc(name)}</b> 세트로 이어서 푸는 중이에요.<br>아래 <b>이전 / 다음</b> 으로 세트 안을 이동하고, 위 <b>130회 대비</b> 를 누르면 목록으로 돌아와요.</div>`;
 }
-function e130CellHTML(attrs, rec, star, memo, fire, no, sub, label){
+/* v38: 130회 대비 문항별 선정 이유 — 🔥 단골 · 🔄 130회 로테이션 · 📌 신유형 */
+function e130TKey(part){ return part === 'th' ? 'theory' : part; }
+function e130Tag(part, ref){ const m = (E130.tag && E130.tag[e130TKey(part)]) || {}; return m[String(ref)] || ''; }
+function e130Why(part, ref){ const m = (E130.why && E130.why[e130TKey(part)]) || {}; return m[String(ref)] || ''; }
+function e130WhyHTML(tab){
+  const s = e130St();
+  const items = tab === 'th' ? e130ThIds() : e130ExList();
+  const cnt = {'🔥':0, '🔄':0, '📌':0};
+  const rows = items.map(function(it){
+    const part = tab === 'th' ? 'th' : it.part, ref = tab === 'th' ? it : it.ref;
+    const tag = e130Tag(part, ref); if(!tag) return '';
+    if(cnt[tag] != null) cnt[tag]++;
+    let meta = '';
+    if(tab === 'th'){ const x = THMAP[ref]; meta = x ? ('제' + x.r + '회 ' + x.n + '번 · ' + x.u) : ''; }
+    else { const m = e130ExMeta(part, ref) || {}; meta = e130PartLabel(part) + ' ' + (m.sub || ''); }
+    return '<div class="e130wrow"><b>' + tag + '</b><span class="e130wmeta">' + esc(meta) + '</span><span class="e130wtx">' + esc(e130Why(part, ref)) + '</span></div>';
+  }).join('');
+  const open = !!s.why;
+  return '<button class="selbar e130whybtn" data-act="e130-why">🎯 선정 이유 <span class="cv">🔥 ' + cnt['🔥'] + ' · 🔄 ' + cnt['🔄'] + ' · 📌 ' + cnt['📌'] + '</span> ' + (open ? '▴' : '▾') + '</button>'
+    + (open ? '<div class="card e130why">' + (rows || '<div class="favempty">표시할 선정 이유가 없어요.</div>')
+      + '<div class="foot" style="padding:8px 0 0;text-align:left">🔥 113~129회 빈도 상위 단골 · 🔄 129회에 빠져 130회에 나올 차례 · 📌 127~129회 최신 흐름·신유형·개정 용어</div></div>' : '');
+}
+function e130CellHTML(attrs, rec, star, memo, fire, no, sub, label, tag){
   const c = rec ? (rec.ok ? 'ok' : 'no') : '';
   return '<button class="cell hasub ' + c + '" ' + attrs + ' aria-label="' + esc(String(label)) + '">'
     + (star ? '<span class="cellfav" aria-hidden="true">⭐</span>' : '')
     + (memo ? '<span class="cellmemo" aria-hidden="true"><svg viewBox="0 0 12 12" width="9" height="9" focusable="false"><rect x=".55" y=".55" width="10.9" height="10.9" rx="2.7" fill="#2f7bea"/><path d="M3.5 4.15h5M3.5 6h5M3.5 7.85h3.1" stroke="#fff" stroke-width="1.25" stroke-linecap="round"/></svg></span>' : '')
-    + (fire ? '<span class="cellfire" aria-hidden="true">🔥</span>' : '')
+    + (tag ? '<span class="celltag" aria-hidden="true">' + tag + '</span>' : (fire ? '<span class="cellfire" aria-hidden="true">🔥</span>' : ''))
     + '<span class="cellnum">' + no + '</span><span class="cellsub">' + esc(String(sub)) + '</span></button>';
 }
 function e130SetBtnHTML(act, key, label, on, n, done){
   return `<button class="${on?'on':''}" data-act="${act}" data-v="${key}"><b>${label}</b><small>${n}문제 · 푼 ${done}</small></button>`;
 }
-function e130Legend(){ return `<div class="legend"><span><em style="background:var(--green)"></em>정답</span><span><em style="background:var(--red)"></em>오답</span><span>색 없는 번호는 아직 안 푼 문제</span><span>🔥 = 핵심 대표</span></div>`; }
+function e130Legend(){ return `<div class="legend"><span><em style="background:var(--green)"></em>정답</span><span><em style="background:var(--red)"></em>오답</span><span>색 없는 번호는 아직 안 푼 문제</span><span>🔥 단골 · 🔄 130회 로테이션 · 📌 신유형</span></div>`; }
 function viewE130(){
   const s = e130St();
   const head = `<div class="e130head"><b>🎯 130회 대비</b><span>제130회 · 2027-01-30</span></div>`;
@@ -2701,9 +2733,10 @@ function e130ThHTML(){
     ${e130SetBtnHTML('e130-thset','hot','📚 최빈출 전체', s.thSet==='hot', hotN, hotSt.done)}
     ${e130SetBtnHTML('e130-thset','core','🔥 핵심 대표', s.thSet==='core', coreN, coreSt.done)}
   </div>`;
+  const whyBox = s.thSet === 'core' ? e130WhyHTML('th') : '';
   const note = s.thSet === 'core'
-    ? `<div class="e130note">130회(2027-01-30)에 가장 나올 법한 단골 유형별 대표 <b>${coreN}제</b>예요. 129회 신유형(감모손실·질적특성·결산누락·완성품환산량·배부차이·간주공급·전자세금계산서 가산세)까지 넣은 실제 기출입니다.</div>`
-    : `<div class="e130note">113~129회 실제 기출에서 주제별 최근 2문항 + 최근 3회(127~129회) 전체를 모은 <b>${hotN}제</b>예요. 단원 칩으로 골라 풀 수 있어요.</div>`;
+    ? `<div class="e130note">130회(2027-01-30) 대비 핵심 <b>${coreN}제</b>예요. 113~129회 빈도 상위 <b>🔥 단골</b> + 129회에 빠져 130회에 나올 차례인 <b>🔄 로테이션</b> + 127~129회 최신 흐름·개정 용어 <b>📌 신유형</b>을 4·4·4로 고루 담았어요. 아래 <b>🎯 선정 이유</b>에서 문항별 한 줄을 볼 수 있어요.</div>`
+    : `<div class="e130note">113~129회 실제 기출에서 주제별 최근 2문항 + 최근 3회(127~129회) 전체를 모은 <b>${hotN}제</b>예요. 단원 칩으로 골라 풀 수 있고, 칸의 🔥·🔄·📌 로 선정 이유를 바로 볼 수 있어요.</div>`;
   const chips = `<div class="chips filterchips">
     <button class="chipbtn ${s.thUnit==='전체'?'on':''}" data-act="e130-thunit" data-v="전체">전체 ${ids.length}</button>
     ${units.map(function(u){
@@ -2726,10 +2759,10 @@ function e130ThHTML(){
         const x = THMAP[it.id];
         return e130CellHTML('data-act="e130-th-open" data-v="' + esc(it.id) + '"',
           TH.rec[it.id] || null, !!TH.star[it.id], memoHas(TH, it.id), !!coreMap[it.id],
-          it.no, x.r + '·' + x.n, '제' + x.r + '회 ' + x.n + '번 ' + x.u);
+          it.no, x.r + '·' + x.n, '제' + x.r + '회 ' + x.n + '번 ' + x.u, e130Tag('th', it.id));
       }).join('')}</div></div>`;
   }).join('');
-  return setBar + note + chips
+  return setBar + note + chips + whyBox
     + `<div class="btnrow solvebtnrow" style="margin-bottom:9px">
       <button class="btn" data-act="e130-th-go" ${list.length?'':'disabled'}>${(st.n && st.done>=st.n) ? '처음부터 다시 풀기' : '바로 풀기'}</button>
       <button class="btn stockbtn" data-act="e130-th-star" ${starN?'':'disabled'}>⭐ 별표만 풀기 (${starN})</button>
@@ -2755,9 +2788,10 @@ function e130ExHTML(){
     ${e130SetBtnHTML('e130-exset','all','📚 예상 전체', s.exSet==='all', e130ExTotal('all'), allSt.done)}
     ${e130SetBtnHTML('e130-exset','core','🔥 핵심 대표', s.exSet==='core', e130ExTotal('core'), coreSt.done)}
   </div>`;
+  const whyBox = s.exSet === 'core' ? e130WhyHTML('ex') : '';
   const note = s.exSet === 'core'
-    ? `<div class="e130note">130회 실기 한 회차 구성에 맞춘 대표 <b>${e130ExTotal('core')}제</b> — 일반 7 · 매입매출 5 · 오류수정 2 · 결산 4 · 장부조회 3(129회 신유형인 일반전표→57.카과 전환·자본적지출 수정·단기매매증권 평가·선납세금/미지급세금·DC 퇴직연금·3,000cc 불공 포함). 결산은 130회 예상 1~4순위(선급·선수 / 미수·미지급 / 감가·무형상각 / 부가세정리)로 골랐어요.</div>`
-    : `<div class="e130note">최근 3회(127~129회) 전체 + 113~126회 유형별 최근 문항으로 파트별 고루 모은 <b>${e130ExTotal('all')}제</b> — 일반 ${(set.general||[]).length} · 매입매출 ${(set.vou||[]).length} · 오류수정 ${(set.correction||[]).length} · 결산 ${(set.closing||[]).length} · 장부조회 ${(set.ledg||[]).length}. 전부 실제 기출입니다.</div>`;
+    ? `<div class="e130note">130회 실기 한 회차 구성에 맞춘 핵심 <b>${e130ExTotal('core')}제</b> — 일반 7 · 매입매출 5 · 오류수정 2 · 결산 4 · 장부조회 3. 129회 신유형(📌)에 129회에 빠져 130회에 나올 차례인 <b>🔄 로테이션</b> — 적요 8번(128)·12.영세(127)·선급·선수 결산(127)을 더했어요. 아래 <b>🎯 선정 이유</b>에서 문항별 한 줄을 볼 수 있어요.</div>`
+    : `<div class="e130note">최근 3회(127~129회) 전체 + 113~126회 유형별 최근 문항으로 파트별 고루 모은 <b>${e130ExTotal('all')}제</b> — 일반 ${(set.general||[]).length} · 매입매출 ${(set.vou||[]).length} · 오류수정 ${(set.correction||[]).length} · 결산 ${(set.closing||[]).length} · 장부조회 ${(set.ledg||[]).length}. 전부 실제 기출이고, 칸의 🔥·🔄·📌 로 선정 이유를 볼 수 있어요.</div>`;
   const chips = `<div class="chips filterchips">
     <button class="chipbtn ${s.exPart==='전체'?'on':''}" data-act="e130-expart" data-v="전체">전체 ${total}</button>
     ${E130_EXPARTS.map(function(p){
@@ -2779,10 +2813,10 @@ function e130ExHTML(){
         const m = e130ExMeta(it.part, it.ref) || {sub:'', label:''};
         return e130CellHTML('data-act="e130-ex-open" data-part="' + it.part + '" data-ref="' + it.ref + '"',
           e130Rec(it.part, it.ref), e130Star(it.part, it.ref), e130Memo(it.part, it.ref),
-          !!coreMap[it.part + ':' + it.ref], it.no, m.sub, e130PartLabel(it.part) + ' ' + m.label);
+          !!coreMap[it.part + ':' + it.ref], it.no, m.sub, e130PartLabel(it.part) + ' ' + m.label, e130Tag(it.part, it.ref));
       }).join('')}</div></div>`;
   }).join('');
-  return setBar + note + chips
+  return setBar + note + chips + whyBox
     + `<div class="btnrow solvebtnrow" style="margin-bottom:9px">
       <button class="btn" data-act="e130-ex-go" ${list.length?'':'disabled'}>${(st.n && st.done>=st.n) ? '처음부터 다시 풀기' : '바로 풀기'}</button>
       <button class="btn stockbtn" data-act="e130-ex-star" ${starN?'':'disabled'}>⭐ 별표만 풀기 (${starN})</button>
@@ -6875,6 +6909,7 @@ document.addEventListener('click',e=>{
   if(act==='e130-tab'){ e130St().tab=el.dataset.v; render(); window.scrollTo({top:0}); return; }
   if(act==='e130-thset'){ const s=e130St(); s.thSet=el.dataset.v; s.thUnit='전체'; render(); window.scrollTo({top:0}); return; }
   if(act==='e130-thunit'){ e130St().thUnit=el.dataset.v; render(); return; }
+  if(act==='e130-why'){ const s=e130St(); s.why=!s.why; render(); return; }
   if(act==='e130-th-open'){ e130ThOpen(el.dataset.v); return; }
   if(act==='e130-th-go'){ e130ThGo(); return; }
   if(act==='e130-th-star'){ e130ThStarGo(); return; }
@@ -7287,8 +7322,7 @@ document.addEventListener('change',e=>{
       if(!S.v33) migrateV33();
       S.v38=o.v38?1:0;
       if(!S.v38) migrateV38();
-      S.v38m=o.v38m?1:0;
-      if(!S.v38m) migrateV38Memo();
+      migrateV38Memo();   /* 불러온 백업에 없어진 회차 메모가 있어도 바로 정리 */
       bulkSave(()=>{ save(); saveTH(); saveCK(); saveTQ(); saveVQ(); saveLQ(); saveAC(); saveSQ(); saveNOTE(); savePR(); });
       render(); toast('전체 기록을 불러왔어요');
     }catch(err){ toast('파일을 읽지 못했어요'); } };
@@ -8224,7 +8258,7 @@ loadStore(VQKEY,VQ); loadStore(LQKEY,LQ); loadStore(TQKEY,TQ);
 loadPR();
 migrateV33();   /* v32 → v33: 일반분개에 섞여 있던 오류수정·매입매출 기록을 제자리로 */
 migrateV38();   /* v37 → v38: 101~112회 삭제로 밀린 일반분개·결산 번호를 기존 기록에 맞춤 */
-migrateV38Memo();   /* v38 보정: 없어진 101~112회 문항에 달린 메모를 한 번 지움 */
+migrateV38Memo();   /* v38 보정: 없어진 101~112회 문항에 달린 메모를 매번 확인해 지움 */
 ui.tab='home';
 ui.basics=(S.basics==='accounts')?'accounts':'learn';
 if(!ui.pairOpen['0-0']) PAIRS.forEach((p,pi)=>p.rows.forEach((r,ri)=>{ui.pairOpen[pi+'-'+ri]=true;}));
