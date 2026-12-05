@@ -3820,7 +3820,7 @@ function resultHTML(p){
   const detail = `<div class="ttl">모범 답안</div>
   <div class="ans"><table class="anstbl"><thead><tr><th>구분</th><th>차변</th><th style="text-align:right">대변</th></tr></thead><tbody>${drRows}${crRows}</tbody></table></div>
   <div class="balcheck">차변 합계 ${fmt(dt)}원 = 대변 합계 ${fmt(ct)}원</div>
-  ${p.kep?`<div class="ledbox kepbox"><b>🖥 케이렙 입력 경로 · 확정답안 원문</b>${[].concat(p.kep).map(l=>`<span>${esc(l)}</span>`).join('')}</div>`:''}
+  ${p.kep?`<div class="ledbox kepbox"><b>💻 케이렙 입력 경로 · 확정답안 원문</b>${[].concat(p.kep).map(l=>`<span>${esc(l)}</span>`).join('')}</div>`:''}
   ${p.jeok?`<div class="jeokline ${Q.jeok?'ok':'no'}"><b>적요 8번 (타계정 대체) ${Q.jeok?'✔ 선택했어요':'✘ 선택하지 않았어요'}</b><br>대변 계정(${esc((p.cr[0]&&p.cr[0][0])||'제품·원재료')})을 매출이 아닌 곳으로 옮기는 거래예요. 원문 정답에도 <b>(적요 8. 타계정으로 대체)</b>로 표시돼 있어요.</div>`:''}
   <div class="ttl">왜 이렇게 분개할까요?</div>
   ${p.exp?`<div class="exp">${String(p.exp).split('\n').map(l=>`<div class="exl">${esc(l)}</div>`).join('')}</div>`:''}
