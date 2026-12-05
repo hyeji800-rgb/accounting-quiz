@@ -4562,7 +4562,7 @@ const THMAP = {};
 THEORY.forEach(x=>{THMAP[x.id]=x;});
 const THUNIT = ['당좌자산·현금','재고자산','채권·대손','유가증권','유형자산','무형자산','부채·충당','자본','수익·비용·결산','원가회계','부가가치세'];
 function thUnitCount(u){ return THEORY.filter(x=>x.u===u).length; }
-function thRounds(){ const o=[]; for(let r=101;r<=128;r++) o.push(r); return o; }
+function thRounds(){ const s={}; THEORY.forEach(x=>{s[x.r]=1;}); return Object.keys(s).map(Number).sort((a,b)=>a-b); }
 function thFiltered(){
   const t=ui.th;
   let arr=thBaseFiltered();
