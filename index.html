@@ -6027,6 +6027,7 @@ function zoomOpen(src,cap){
   const img=el.querySelector('.zstage img');
   ZV.on=true; ZV.ptrs.clear(); ZV.pinch=null;
   document.body.style.overflow='hidden';
+  navModalOpened();
   img.onload=()=>{ ZV.nat={w:img.naturalWidth||1,h:img.naturalHeight||1}; zFit(); };
   img.src=src;
   if(img.complete&&img.naturalWidth){ ZV.nat={w:img.naturalWidth,h:img.naturalHeight}; zFit(); }
@@ -6036,6 +6037,10 @@ function zoomClose(){
   el.classList.add('hidden');
   el.querySelector('.zstage img').removeAttribute('src');
   ZV.on=false; document.body.style.overflow='';
+  navModalClosed();
+}
+function zoomIsOpen(){
+  try{ return !!(typeof ZV!=='undefined' && ZV && ZV.on); }catch(e){ return false; }
 }
 (function zoomBind(){
   const el=zEl(); if(!el) return;
@@ -8378,9 +8383,9 @@ function navModalClosed(){
 function backOnPop(){
   try{
     if(NAV.silent>0){ NAV.silent--; return; }
-    if(NAV.modal || backModalOpen()){
+    if(NAV.modal || backModalOpen() || zoomIsOpen()){
       NAV.modal=0;
-      backCloseModal();
+      if(zoomIsOpen()) zoomClose(); else backCloseModal();
       return;                       /* 창 몫 항목을 소비했다 — 화면은 그대로 */
     }
     if(NAV.stack.length){
