@@ -1887,7 +1887,14 @@ function migrateV38(){
    · 필기 TH.memo — 101~112회 id(101-2 등)와 앱에 없는 id
    · 매입매출 VQ.memo · 장부조회 LQ.memo — 앱에 없는 id
    · 분개 S.memo — 이제 없는 번호(일반 102 이상 · 결산 53 이상 · 오류수정 10 이상)
+   · 🔖 북마크 — 메모를 적어 둔 것 중 가리킬 문항이 사라진 것(필기 101-2 등, 일반·결산 번호 범위 밖)
    · 지운 자리에 memoAt=지금 시각을 남겨, 기기에 남은 옛 사본(mergeSFromDisk)이 되살리지 못하게 한다. */
+function bmTargetGone(b){
+  if(!b) return false;
+  if(b.tab==='theory' && b.qid) return !THMAP[b.qid];
+  if(b.tab==='solve' && b.idx!=null){ const arr=DATA[b.mode||'general']; if(!arr) return false; return b.idx>=arr.length; }
+  return false;
+}
 function purgeV38Memos(){
   let n=0;
   const now=Date.now();
@@ -1898,6 +1905,15 @@ function purgeV38Memos(){
   try{ const cut=/^(general|closing|correction)-(\d+)$/;
     Object.keys(S.memo||{}).forEach(k=>{ const m=cut.exec(k); if(!m) return;
       if(+m[2]<((DATA[m[1]]||[]).length)) return; delete S.memo[k]; if(S.memoAt) S.memoAt[k]=now; n++; });
+  }catch(e){}
+  try{   /* 🔖 메모를 적어 둔 북마크 중 가리킬 문항이 사라진 것은 지운다(빈 메모 북마크는 그대로) */
+    const all=S.bm||[];
+    const keep=all.filter(x=>{
+      if(!x || !String(x.note||'').trim()) return true;
+      if(!bmTargetGone(x.b)) return true;
+      S.bmDel=S.bmDel||{}; S.bmDel[x.id]=Math.max(+S.bmDel[x.id]||0, Date.now()); n++; return false;
+    });
+    if(keep.length!==all.length) S.bm=keep;
   }catch(e){}
   if(n) bulkSave(()=>{ save(); saveTH(); saveVQ(); saveLQ(); });
   return n;
@@ -4166,7 +4182,7 @@ function viewReport(){
 function memoRowsAll(){
   const rows=[];
   bmList().forEach(b=>{
-    const n=String((b&&b.note)||'').trim(); if(!n) return;
+    const n=String((b&&b.note)||'').trim(); if(!n) return; if(bmTargetGone(b&&b.b)) return;
     rows.push({at:+b.at||0, label:'🔖 '+bmLabel(b.b), text:n, jump:'bm:'+b.id});
   });
   Object.keys(S.memo||{}).forEach(k=>{
