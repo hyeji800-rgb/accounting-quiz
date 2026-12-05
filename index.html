@@ -5971,17 +5971,7 @@ function taccHTML(item,c){
   </div>`;
 }
 
-/* ---------- 이벤트 (v2) ---------- */
-document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-act]');
-  if(!el) return;
-  const act=el.dataset.act;
-  if(act==='zoom'){ zoomOpen(el.dataset.src, el.dataset.cap); return; }
-  if(act==='zoom-close'){ zoomClose(); return; }
-  if(act==='zoom-in'){ zStep(1.6); return; }
-  if(act==='zoom-out'){ zStep(1/1.6); return; }
-  if(act==='zoom-fit'){ zFit(); return; }
-  if(act==='song-pick'){ songPick(el.dataset.i); return; }
+
 /* ══ 원본 시험지 그림 + 확대 (핀치 줌·더블탭·드래그) ══ */
 function examFigHTML(x){
   const src='assets/exam/'+x.img, cap=x.cap||('제'+x.r+'회 '+x.n+'번 원본');
@@ -6095,7 +6085,17 @@ function zoomClose(){
   window.addEventListener('keydown',e=>{ if(ZV.on&&e.key==='Escape') zoomClose(); });
   let rt; window.addEventListener('resize',()=>{ if(!ZV.on) return; clearTimeout(rt); rt=setTimeout(zFit,150); });
 })();
-
+/* ---------- 이벤트 (v2) ---------- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el) return;
+  const act=el.dataset.act;
+  if(act==='zoom'){ zoomOpen(el.dataset.src, el.dataset.cap); return; }
+  if(act==='zoom-close'){ zoomClose(); return; }
+  if(act==='zoom-in'){ zStep(1.6); return; }
+  if(act==='zoom-out'){ zStep(1/1.6); return; }
+  if(act==='zoom-fit'){ zFit(); return; }
+  if(act==='song-pick'){ songPick(el.dataset.i); return; }
   if(act==='song-mode'){ songMode(el.dataset.v); return; }
   if(act==='song-mode-cycle'){ songModeCycle(); return; }
   if(act==='song-rate-cycle'){ songRateCycle(); return; }
